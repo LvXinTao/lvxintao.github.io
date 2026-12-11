@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="拆解同用户分组 GRPO、奖励校准和四组生产试验，区分相对传统 ML 与相对 GRPO 的增幅。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-11/cure-2612-04785/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="SK Telecom CURE：真实域内行为，怎样给跨域伪标签当锚？ · Indigo"><meta property="og:description" content="拆解同用户分组 GRPO、奖励校准和四组生产试验，区分相对传统 ML 与相对 GRPO 的增幅。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-11/cure-2612-04785/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-11T00:00:00.000Z"><title>SK Telecom CURE：真实域内行为，怎样给跨域伪标签当锚？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报 · 跨域推荐 · 强化学习</div><h1>SK Telecom CURE：真实域内行为，怎样给跨域伪标签当锚？</h1><p class="article-description">拆解同用户分组 GRPO、奖励校准和四组生产试验，区分相对传统 ML 与相对 GRPO 的增幅。</p><div class="article-meta"><time datetime="2026-12-11T00:00:00.000Z">2026.12.11</time><span>·</span><span>约 7 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-工业场景可以迁移的是线索不是用户标签">1. 工业场景：可以迁移的是线索，不是用户标签</a><a href="#2-训练信号是怎样来的">2. 训练信号是怎样来的？</a><a href="#3-grpo-的改变是分组和相对奖励不是增加一条真实监督">3. GRPO 的改变是分组和相对奖励，不是增加一条真实监督</a><a href="#4-上线成本和试验怎么读">4. 上线成本和试验怎么读？</a><a href="#5-我的判断先看跨域先验能不能补少量有效信号">5. 我的判断：先看跨域先验能不能补少量有效信号</a></nav></details></aside><article class="prose article-body"><p>当用户没有目标域历史时，CURE 让大模型先造跨域监督，再把它和同一用户已有的真实域内记录放在一个训练组。标题里的高增幅有一个重要口径：比传统 ML 的 CTR 相对涨约 56%，比同样展示理由的 GRPO 版涨约 9%。<a href="https://arxiv.org/html/2612.04785v1#S5.T4">表 4</a>与<a href="https://arxiv.org/html/2612.04785v1#A9">附录 I</a>必须一起读。</p>
+<p><strong>原文</strong>：<a href="https://arxiv.org/abs/2612.04785">CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users</a> · SK Telecom、KAIST · arXiv v1 提交于 2026-12-03 UTC，12-04 列入 cs.IR，公告窗口补录。</p>
+<h2 id="1-工业场景可以迁移的是线索不是用户标签">1. 工业场景：可以迁移的是线索，不是用户标签</h2>
+<p>假设只观察到某用户在服务 A 的消费历史，却要在服务 B 排候选。协同过滤需要能连通两个域的人或物；对没有目标域交互的那部分用户，只能靠语义、迁移先验或探索。把 LLM 当在线跨域专家又会将多轮推理、检索和审查搬进主链路。作者拆成两段：昂贵模型在离线提供近似标签，小模型线上做决策，并持续吸收后来真正得到的反馈。试验发生于 SK Telecom 真实业务，论文未指明产品名或给出平台全部用户数；表内给的是试验曝光量，不是用户数。</p>
+<h2 id="2-训练信号是怎样来的">2. 训练信号是怎样来的？</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>同一源域历史</span></span>
+<span class="line"><span>  ├─ 域内：真实下一项 → 保留真实标签，补生成理由</span></span>
+<span class="line"><span>  └─ 跨域：目标域检索 → 生成候选与理由 → 打分及复核 → 伪标签</span></span>
+<span class="line"><span>             ↓</span></span>
+<span class="line"><span>      域内 SFT → 同一用户两类提示采样 → 校准奖励、合组更新</span></span>
+<span class="line"><span>             ↓</span></span>
+<span class="line"><span>       较小的服务版模型线上出一项与简短理由</span></span></code></pre>
+<p><a href="https://arxiv.org/html/2612.04785v1#S3.SS1">§3.1</a>的域内候选包含真实下一项与随机负项；跨域候选先由检索工具取得，再由生成器选择一个并解释。另两个模型分别打分和做最终一致性判断，不合格则返回再生成。作者报告元评审与人工多数意见的一致率为 75.0%；这是对输出合理性的检查，不是“75% 的伪标签会被真实用户选中”。做离线实验时还要分清“老师挑得有道理”和“在独立真实目标域留出行为中命中”两件事。</p>
+<h2 id="3-grpo-的改变是分组和相对奖励不是增加一条真实监督">3. GRPO 的改变是分组和相对奖励，不是增加一条真实监督</h2>
+<p><a href="https://arxiv.org/html/2612.04785v1#S3.SS2">§3.2</a>对每个用户分别从域内、跨域提示采样。单个输出奖励是命中标签与符合输出格式的两个指示量之和；跨域命中的对象是伪标签。“可验证”指能自动比对标签，不保证标签反映真实偏好。令 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span> 为跨域原始奖励，论文用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>r</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">ar+b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> 对齐到域内奖励的均值与尺度，然后将两类输出一并按组均值和标准差算优势。直观上，未经校准时，某类奖励如果整体偏高，就可能因为量纲而占据更大更新权重。</p>
+<p>这里有一个值得额外验证的数学问题。若每个用户组都精确对齐两域的样本均值、方差，并用等权总体方差且忽略数值稳定项，那么池化均值和方差也分别等于这两组的共同值。标准化优势在这个理想化条件下会接近各自标准化，不能从“合到一个组”形式就断言每一步都产生很强的额外耦合。实际区别可能来自有限样本、退化奖励、数值稳定项、采样和优化实现。作者对校准后奖励给出的偏导，不能单独替代对整个校准链路的消融。要复用方法，应该至少比较同一伪标签和采样预算下的独立、合组、合组加校准。</p>
+<h2 id="4-上线成本和试验怎么读">4. 上线成本和试验怎么读？</h2>
+<p>多模型生成和审核只在离线运行，作者给出的平均伪样本生成成本约 0.023 美元；是否划算要算重生成和内容更新频率。线上使用适配业务约束的模型，每次展示一项和一段简短解释。表 4 报告 CURE 约 138 ms/次、GRPO 约 132 ms/次、传统 ML 约 120 ms/次，没有声明它们是 P99，不能套作尾延迟 SLA。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>比较</th><th>报告结果</th><th>归因边界</th></tr></thead><tbody><tr><td>离线 <a href="https://arxiv.org/html/2612.04785v1#S5">§5</a></td><td>Amazon Reviews 和 MovieLens 跨域与域内评估；另在不同域对上检查伪标签 HR@1，例如 Fashion→Clothing 25.00%、Clothing→Fashion 14.88%。</td><td>方向间差异大；不是说伪标签等价于用户真实互动。</td></tr><tr><td>生产 vs 传统 ML，<a href="https://arxiv.org/html/2612.04785v1#S5.T4">表 4</a></td><td>CTR 9.04% → 14.07%，+5.03 个百分点，即约 +55.7% 相对；两组分别约 17.74 万与 11.28 万曝光。</td><td>不是单独打开“奖励耦合”的 A/B；模型和解释体验都可能不同。</td></tr><tr><td>生产 vs GRPO，<a href="https://arxiv.org/html/2612.04785v1#A9">附录 I</a></td><td>CTR 12.88% → 14.07%，作者报告相对 +9.24%，绝对差约 1.18 个百分点、95% CI 0.48 至 1.88 个百分点；GRPO 约 9,550 曝光。</td><td>两组都展示理由，是更有说服力的对照。仍不能分离同一改法里的每项训练机制。</td></tr></tbody></table>
+<p>试验在 2025 年 8–12 月，使用稳定用户哈希分到四桶，各桶流量不均；CVR 的分母是曝光，作者报告 CURE 为 2.90%，传统 ML 为 1.93%。主文的 CTR 推断用比例 z 检验；若同一个用户贡献多次曝光，最好补看访客层聚合或聚类稳健区间，作者未在这两处报告。<strong>实践可信度：高（整体生产对照）；单项机制归因有限。</strong> 比起摘要里的相对涨幅，我更重视两个同样展示理由的组。</p>
+<h2 id="5-我的判断先看跨域先验能不能补少量有效信号">5. 我的判断：先看跨域先验能不能补少量有效信号</h2>
+<p>选择真正缺目标域历史的队列，用用户级时间切分固定候选、展示方式和推理预算。训练比较真实数据对照、伪标签独立训练、伪标签和真实信号校准合组，分开看无目标历史、少量历史和成熟用户。上线评估的主指标是同一曝光资格规则下的完成订单或目标动作，而非点击理由卡；记录取消、重复曝光、请求尾延迟。若相同候选、理由和预算下，合组没有超过独立训练，或真实少样本一到便完全替代伪标签，就应将复杂训练限制在目标域几乎无行为的桶，而不是全量推广。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-11/content-engagement-2612-14174/"><span>← 更新一篇</span><strong>Meta 短视频冷启动：内容向量何时输给早期行为？</strong></a></div><div><a href="/posts/paper-digest/2026-12-11/directed-upstream-2612-04678/"><span>更早一篇 →</span><strong>Meta DUL：不动生产排序器，怎样让内容编码器补它的盲点？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

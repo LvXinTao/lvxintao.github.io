@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="冻结推荐骨干，用可回退的残差接口和两个锚点避免上游语义被点击目标覆盖。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-11/directed-upstream-2612-04678/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Meta DUL：不动生产排序器，怎样让内容编码器补它的盲点？ · Indigo"><meta property="og:description" content="冻结推荐骨干，用可回退的残差接口和两个锚点避免上游语义被点击目标覆盖。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-11/directed-upstream-2612-04678/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-11T00:00:00.000Z"><title>Meta DUL：不动生产排序器，怎样让内容编码器补它的盲点？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报 · 多模态 · 排序</div><h1>Meta DUL：不动生产排序器，怎样让内容编码器补它的盲点？</h1><p class="article-description">冻结推荐骨干，用可回退的残差接口和两个锚点避免上游语义被点击目标覆盖。</p><div class="article-meta"><time datetime="2026-12-11T00:00:00.000Z">2026.12.11</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-冻的是下游参数不是每个请求的最终分">1. 冻的是下游参数，不是每个请求的最终分</a><a href="#2-推荐目标负责转向两个锚负责限制转弯幅度">2. 推荐目标负责转向，两个锚负责限制转弯幅度</a><a href="#3-用固定候选和探针分别问排序与表示问题">3. 用固定候选和探针，分别问排序与表示问题</a><a href="#4-线上代价与证据等级">4. 线上代价与证据等级</a><a href="#5-我的判断下一版主模型也能吃到增益才算学了通用上游">5. 我的判断：下一版主模型也能吃到增益，才算学了通用上游</a></nav></details></aside><article class="prose article-body"><p>有成熟排序模型时，新增的图片分有两种失败方式：完全独立训练，信号可能和原模型重复；直接端到端改图像塔，又可能把可复用的内容语义压成只对这一个排序器有用的修正项。DUL 选择冻结下游、调整上游，但要求上游同时记得原来擅长什么。<a href="https://arxiv.org/html/2612.04678v1#S3.SS3">图 3</a>交代训练流向，<a href="https://arxiv.org/html/2612.04678v1#S4.T1">表 1</a>要结合语义探针一起读。</p>
+<p><strong>原文</strong>：<a href="https://arxiv.org/abs/2612.04678">Directed Upstream Learning: Steering Auxiliary Models for Frozen Recommenders</a> · Meta、宾夕法尼亚大学、弗吉尼亚理工 · arXiv v1 提交于 2026-12-02 UTC，12-04 列入 cs.IR。本研究的规模口径是离线基准，不是 Meta 生产实验。</p>
+<h2 id="1-冻的是下游参数不是每个请求的最终分">1. 冻的是下游参数，不是每个请求的最终分</h2>
+<p>基础排序器 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span> 只读历史商品 ID，给候选 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> 打出 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">d(u,v)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">d</span><span class="mopen">(</span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose">)</span></span></span></span>。图像塔把封面变成 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold">z</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf z_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5944em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，用户侧将历史内容向量池化为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold">h</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf h_u</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。两者的余弦打分经过可训练融合，会作为残差加回基础分。<a href="https://arxiv.org/html/2612.04678v1#S3.SS1">§3.1</a>给的是接口级改动：残差设为零可还原原始分，却不意味着开启残差后排名、概率校准、曝光或下游阈值自然不变。这里的“冻结”主要是减少改动的训练及部署面。</p>
+<p>想象图像塔原来知道「面条和拌饭是两类菜」，点击目标为了适配某版排序器，可能将两者压进一个“深夜快餐”的方向。它对这一次排序未必没用，但复用到菜单聚类或换城市后未必合理。文章的问题是：能否保留原来的内容概念，再让点击信号在其上做有限转向？</p>
+<h2 id="2-推荐目标负责转向两个锚负责限制转弯幅度">2. 推荐目标负责转向，两个锚负责限制转弯幅度</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>图像与标题 → 预训练上游 → 缓存原始向量</span></span>
+<span class="line"><span>原排序保持冻结 + 上游保持冻结 → 先训融合头</span></span>
+<span class="line"><span>联合阶段 → 只动上游与新增头</span></span>
+<span class="line"><span>          ├─ 下一项排序损失</span></span>
+<span class="line"><span>          ├─ 自身图文配对损失</span></span>
+<span class="line"><span>          └─ 向原表征方向回拉</span></span></code></pre>
+<p><a href="https://arxiv.org/html/2612.04678v1#S3.SS3">§3.3</a>中，语义锚保留图片到标题的对比目标：同商品标题是正例，同批其他标题是负例；它防止图像向量完全忘记预训练任务。几何锚则直接惩罚新旧单位向量夹角，避免模型仅靠更新内容头“绕开”语义约束。两项不同：语义可线性读出，不代表邻居一定保留；几何几乎不动，也不保证某个细粒度语义任务能做对。作者的工程目标是排序损失 + 两个加权软惩罚，不是严格保证每个物品都在一个固定角度以内。</p>
+<p>论文还给了相似度漂移上界。设某物品的新旧方向损失为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>z</mi><mo separator="true">,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\delta=1-\cos(z,z_0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">cos</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>，其单位向量的欧氏漂移就是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>2</mn><mi>δ</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{2\delta}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1078em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9322em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span><span style="top:-2.8922em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1078em;"><span></span></span></span></span></span></span></span></span>。一对物品的新旧余弦差可由两端漂移之和界住。这解释了为何限制单点转动能约束近邻几何；但均值约束仍允许少数长尾物品转得非常远，软惩罚也不自动给出业务上的最坏情况保证。</p>
+<h2 id="3-用固定候选和探针分别问排序与表示问题">3. 用固定候选和探针，分别问排序与表示问题</h2>
+<p>在 13 个有图有标题的离线目录（约 2,000 至 200 万用户、1,600 至 14.4 万物品）上，每用户末次行为测试、倒数第二次验证，测全目录下一项排名。主要比较无上游、只用推荐目标微调上游，以及同样接口加双锚；另有冻结上游等消融。语义探针从编码向量拟合标题向量，在独立留出的 20% 物品上做标题 Top-1 检索，是“还能否线性读出标题”的代理，不覆盖所有业务语义。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>观察</th><th>原文</th><th>如何看</th></tr></thead><tbody><tr><td>四类冻结骨干 × 十三个目录</td><td><a href="https://arxiv.org/html/2612.04678v1#S4.T1">表 1</a>中，DUL 在 52 个组合都好于无上游，在其中 45 个好于直接微调。</td><td>组合共享数据和架构，不能当成 52 次独立生产试验。</td></tr><tr><td>只训推荐是否伤到原能力</td><td><a href="https://arxiv.org/html/2612.04678v1#S3.SS2">图 2 / §3.2</a>中，直接微调的排序改善不稳且标题探针接近零。</td><td>足以提示退化，但探针不直接量用户满意度。</td></tr><tr><td>还能否给别的上游或下游用</td><td><a href="https://arxiv.org/html/2612.04678v1#S4">§4.4–4.5</a>报告跨骨干复用、行为图上游和组合试验。</td><td>证明了若干离线迁移设置，不代表任意业务免调参。</td></tr></tbody></table>
+<h2 id="4-线上代价与证据等级">4. 线上代价与证据等级</h2>
+<p>图像向量可以预计算，训练的对比损失和锚点不用在请求中执行。仍要算向量存储与读取、用户历史池化、额外打分和融合，也要协调编码版本以免一条请求混用不同向量空间。没有披露生产 P99、缓存命中率、订单或 A/B。<strong>实践可信度：有限</strong>。相比整体重训是低侵入接口，不等于部署零代价；图片或标题稀缺的目录可能要保留原分回退。</p>
+<h2 id="5-我的判断下一版主模型也能吃到增益才算学了通用上游">5. 我的判断：下一版主模型也能吃到增益，才算学了通用上游</h2>
+<p>固定候选与原始排序快照，做无残差、冻结上游加融合、直接微调、双锚四组。除了同一时间切分的 GAUC/校准，增加第二个冻结排序快照，只重新定标融合头，测收益能否复用；对新商家以及图片更换前后分别看邻居稳定性。如果双锚只在第一版基础模型有效，或订单指标的离线代理提升靠目录中少量同图商品支撑，就不认作可迁移能力。真做灰度时以全流量完成订单为主，监控取消、缓存错配和延迟。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-11/cure-2612-04785/"><span>← 更新一篇</span><strong>SK Telecom CURE：真实域内行为，怎样给跨域伪标签当锚？</strong></a></div><div><a href="/posts/paper-digest/2026-12-11/evousr-2612-13269/"><span>更早一篇 →</span><strong>同花顺联合研究 EvoUSR：少量行为标签，先用来改老师还是直接训学生？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

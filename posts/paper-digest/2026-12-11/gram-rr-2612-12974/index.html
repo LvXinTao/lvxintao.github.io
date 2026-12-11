@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="类目 token 是分支锚点，不是商品编码。拆解离线蒸馏、并行 ANN 召回与九天线上 A/B。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-11/gram-rr-2612-12974/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="京东 GRAM-RR：用多路连续意图把召回和排序接起来 · Indigo"><meta property="og:description" content="类目 token 是分支锚点，不是商品编码。拆解离线蒸馏、并行 ANN 召回与九天线上 A/B。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-11/gram-rr-2612-12974/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-11T00:00:00.000Z"><title>京东 GRAM-RR：用多路连续意图把召回和排序接起来 · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报 · 召回 · 电商搜索</div><h1>京东 GRAM-RR：用多路连续意图把召回和排序接起来</h1><p class="article-description">类目 token 是分支锚点，不是商品编码。拆解离线蒸馏、并行 ANN 召回与九天线上 A/B。</p><div class="article-meta"><time datetime="2026-12-11T00:00:00.000Z">2026.12.11</time><span>·</span><span>约 7 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-它在替换什么">1. 它在替换什么？</a><a href="#2-训练让老师看到答案但不让学生带答案上考场">2. 训练：让老师看到答案，但不让学生带答案上考场</a><a href="#3-线上一次挑出分支再复用请求缓存">3. 线上：一次挑出分支，再复用请求缓存</a><a href="#4-三类证据分别回答什么">4. 三类证据分别回答什么？</a><a href="#5-哪些地方会失效">5. 哪些地方会失效？</a><a href="#6-我的判断先测分支是否真的补到不同供给">6. 我的判断：先测分支是否真的补到不同供给</a></nav></details></aside><article class="prose article-body"><p>京东没有放弃生成式召回，而是换了生成对象：模型只需选出几个意图分支，真正到索引里找商品的是连续向量。一轮线上实验同时改了召回与排序，因此能说明组合有效，不能说明哪一个组件贡献了多少。先看<a href="https://arxiv.org/html/2612.12974v1#S3.F2">图 2</a>理解部署链路，再看<a href="https://arxiv.org/html/2612.12974v1#S4">表 4 与表 6</a>分清延迟实验和线上收益。</p>
+<p><strong>原文</strong>：<a href="https://arxiv.org/abs/2612.12974">GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search</a> · 京东（JD.COM） · arXiv v1 提交于 2026-12-08 UTC，12-09 列入 cs.IR；原文标注 WSDM 2027。</p>
+<h2 id="1-它在替换什么">1. 它在替换什么？</h2>
+<p>在电商搜索里，召回看的是“相关商品有没有进池”，排序看的是“已经进池的商品谁该排在前面”。对同一个请求，关键词、向量召回和 DIN 排序分别训练，未必对“当前用户究竟想买哪种东西”达成一致。单向量容易折中：比如用户搜索「露营装备」，历史又同时有防水外套和炊具信号，向量可能落在两个意图之间；同一条搜索的多个商品意图却不一定需要互斥。Semantic ID 可以生成多条路径，但码本把连续差异压成有限 ID，线上还要逐步解码并把编码映射回商品。</p>
+<p>这里的类目 token 不是商品 ID，也不是检索硬过滤。它只规定“从哪个角度理解同一个请求”。例如同样是「鞋」分支，针对雨天通勤和周末越野，条件向量仍然不同；每条分支仍可搜完整索引。这解释了为何方法可以保留跨类目相关商品，也解释了分支名不能当线上意图标签直接解读。</p>
+<h2 id="2-训练让老师看到答案但不让学生带答案上考场">2. 训练：让老师看到答案，但不让学生带答案上考场</h2>
+<p><a href="https://arxiv.org/html/2612.12974v1#S3">§3.2–3.4</a>的边界是：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>离线：训练日志的历史与本次交互 → 教师总结理由</span></span>
+<span class="line"><span>      截至请求时刻的历史 + 查询 → 学生蒸馏 → 缓存理由</span></span>
+<span class="line"><span>联合训练：有/无理由两种输入 → 类目分支 → 召回对齐 + 排序</span></span>
+<span class="line"><span>线上：只读历史和查询 → 并行生成连续向量 → 索引检索、去重合并 → 分支条件排序</span></span></code></pre>
+<p>论文用约 1,000 万条交互做理由蒸馏、约 1.19 亿条经过相关性过滤的曝光做检索与排序实验。后者约 215 万次用户—查询上下文，七天中前六天训练、末日测试；请求历史早于该请求。训练里的点击及购买后续信息用于构造监督，不作为线上特征直接读取。大教师和理由学生都不在线上运行。作者训练时以请求为单位随机掩掉整段理由，使线上直接走空理由路径并非临时删能力。</p>
+<p>每个点击商品按叶类目归入对应分支；同类可以有多个正例，每个正例单独进对比项，避免一个容易命中的商品替整类拿到低损失。用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">z_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 表示类目分支向量，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">e_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 表示目录商品向量，对比项可理解为让点击商品 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 的相似度指数项，相对于它与同请求未点曝光、其他请求点击构成的竞争池更大；本请求的点击不会因在其他请求出现而被纳为负例。另有成对相对偏好损失，约束同一分支内正例排过负例。相比全库随机负例，曝光未点更接近真实竞争，但位置低或用户已经买到东西也会导致“不点”，因此不能把这个标签解释成纯偏好。</p>
+<h2 id="3-线上一次挑出分支再复用请求缓存">3. 线上：一次挑出分支，再复用请求缓存</h2>
+<p>空理由输入先产生类目分布，取 Top-N，一次选中多条分支；各分支在同一上下文后加一个独立 token，复用上下文的 KV 缓存并批处理。投影到 128 维后分别查预计算的商品向量索引，再合并去重。排序共享这些意图状态，用候选与分支关系提供更有针对性的打分。训练中召回由点击类目监督，排序端则看到模型自己预测的分支，这是对线上分支预测偏差的一层防护。新增成本包括请求模型、并行索引查询、合并和商品索引更新；没有理由文本并不等于免费。</p>
+<h2 id="4-三类证据分别回答什么">4. 三类证据分别回答什么？</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>问题</th><th>对照与观察</th><th>可以得出的结论</th></tr></thead><tbody><tr><td>端到端离线有效吗？<a href="https://arxiv.org/html/2612.12974v1#S4.T2">表 2</a></td><td>末日离线对比含生产级联回放及 Semantic ID；4 路 GRAM-RR 的 R@100 为 0.7457、GAUC 为 0.6456；生产回放分别为 0.7246、0.6238。</td><td>同输出数控制接口宽度，不保证同计算量、候选集合或索引逻辑。</td></tr><tr><td>必须在线生成理由吗？<a href="https://arxiv.org/html/2612.12974v1#S4.T4">表 4</a></td><td>同一已训练骨干，显式理由与空理由的 R@100 为 0.7583 对 0.7457，GAUC 为 0.6528 对 0.6456；受控 P99 为 460.8 对 41.0 ms。</td><td>跳过文本有可量化的质量损失；41 ms 不是整页端到端线上 P99。</td></tr><tr><td>整套上线有收益吗？<a href="https://arxiv.org/html/2612.12974v1#S4.T6">表 6</a></td><td>京东搜索 9 天、合计 5% 线上流量，请求级随机；对照为关键词及稠密召回加优化版 DIN。CTR +0.30%、CPC +0.51%、广告收入 +1.15%，均为相对变化；另报告曝光 +0.32%。</td><td>召回与排序一同替换，不能把收入提升归给蒸馏或多分支中的某一个。</td></tr></tbody></table>
+<p><a href="https://arxiv.org/html/2612.12974v1#S4.T5">表 5</a>更值得读的是边际收益：增加分支会扩大相关商品覆盖，也会让分支检索结果重复，作者在自己的验证条件下选 4 路。这里同时随分支数调整保留的训练正例上限，不是只改线上并发的纯消融。线上显著性用九对按天统计；论文未给具体请求数、转化或长期用户收益，广告收入也不能等同商品成交。</p>
+<h2 id="5-哪些地方会失效">5. 哪些地方会失效？</h2>
+<p><strong>实践可信度：高（整套系统）；单模块线上归因有限。</strong> 场景明确，有生产对照和随机化。论文披露的是训练日志和实验流量占比，并非京东全站日活或全部搜索 QPS。对类目混用、强地理约束或库存变化频繁的任务，如果向量检索先召回一堆无效候选，分支数越多未必越好。索引刷新滞后也会抵掉新鲜供给的收益。</p>
+<h2 id="6-我的判断先测分支是否真的补到不同供给">6. 我的判断：先测分支是否真的补到不同供给</h2>
+<p>在有明确意图的本地生活查询里，先固定地域、营业、履约规则、候选总数与下游排序，用单分支、大单向量召回预算和多分支三组比较。三组的最终可用候选预算相同，按时间切分，并在同样的履约可达集合内计算订单正例召回。先看多分支是否增加唯一有效召回，再看不同候选是否在头部曝光形成差异；如能上线，主看每个合格搜索会话的完成订单，护栏放在取消率、不可用候选率和 P99。如果多分支只在未去重前拉高覆盖，或只在放宽候选预算时有收益，就推翻“意图分支解决了表示瓶颈”这个判断。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-11/evousr-2612-13269/"><span>← 更新一篇</span><strong>同花顺联合研究 EvoUSR：少量行为标签，先用来改老师还是直接训学生？</strong></a></div><div><a href="/posts/paper-digest/2026-12-11/quizlet-rerank-2612-08491/"><span>更早一篇 →</span><strong>Quizlet 搜索重排：相关性已经打平，怎么排才能让人真的学？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

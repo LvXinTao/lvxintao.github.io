@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="拆开规则搜索、伪标签蒸馏和用户级切分，判断推荐模拟器的离线可信度。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-11/evousr-2612-13269/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="同花顺联合研究 EvoUSR：少量行为标签，先用来改老师还是直接训学生？ · Indigo"><meta property="og:description" content="拆开规则搜索、伪标签蒸馏和用户级切分，判断推荐模拟器的离线可信度。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-11/evousr-2612-13269/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-11T00:00:00.000Z"><title>同花顺联合研究 EvoUSR：少量行为标签，先用来改老师还是直接训学生？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报 · 用户模拟 · 蒸馏</div><h1>同花顺联合研究 EvoUSR：少量行为标签，先用来改老师还是直接训学生？</h1><p class="article-description">拆开规则搜索、伪标签蒸馏和用户级切分，判断推荐模拟器的离线可信度。</p><div class="article-meta"><time datetime="2026-12-11T00:00:00.000Z">2026.12.11</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-角色是预测选择不是决定该展示什么">1. 角色是“预测选择”，不是“决定该展示什么”</a><a href="#2-冻结老师只改它怎么用证据">2. 冻结老师，只改它怎么用证据</a><a href="#3-标签怎么数比较才公平">3. 标签怎么数，比较才公平？</a><a href="#4-工程边界老师不在线代价仍需要算">4. 工程边界：老师不在线，代价仍需要算</a><a href="#5-我的判断只让模拟器帮助淘汰明显差的方案">5. 我的判断：只让模拟器帮助淘汰明显差的方案</a></nav></details></aside><article class="prose article-body"><p>推荐模拟器的价值不在于把用户描述写得多像人，而在于能不能做出接近真实用户的选择。EvoUSR 比较两种花标签的方法：直接喂给小模型，或先用来校准大模型老师，再让老师给更多场景打标签。<a href="https://arxiv.org/html/2612.13269v1#S4">表 2 与表 3</a>必须对照读，否则很容易把伪标注条数误算成真实标签优势。</p>
+<p><strong>原文</strong>：<a href="https://arxiv.org/abs/2612.13269">EvoUSR: Self-Evolving Expert Teachers for Low-Resource User Simulation in Recommender Systems</a> · HiThink Research、北京交通大学 · arXiv v1 提交于 2026-12-08 UTC。这里验证公开推荐选择任务，不是同花顺金融产品生产实验。</p>
+<h2 id="1-角色是预测选择不是决定该展示什么">1. 角色是“预测选择”，不是“决定该展示什么”</h2>
+<p>输入是一段用户历史、可用属性和已给出的备选项，输出预测用户会选哪一项。推荐器的目标则通常是选择最终展示候选并争取改变行为。两者目标不同：一个把日志中的既定选择复现得更好，并不保证能回答换了曝光策略以后会发生什么。文中是在候选和环境固定时替代少量人工或历史标注，不是仿真环境的因果验证。</p>
+<h2 id="2-冻结老师只改它怎么用证据">2. 冻结老师，只改它怎么用证据</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>少量标签 → 同域示例与人群统计 → 冻结大模型作匹配老师</span></span>
+<span class="line"><span>        → 在拟合集找误判 → 提议规则 → 筛选 → 验证集定规则</span></span>
+<span class="line"><span>        → 为未读答案的场景做伪标注 → 蒸馏较小学生</span></span>
+<span class="line"><span>        → 留出用户的已知选择只用于评估</span></span></code></pre>
+<p><a href="https://arxiv.org/html/2612.13269v1#S4">§4.2–4.3</a>中，老师看到同域、不同用户的四个检索示例，及候选在拟合集中的出现和被选次数。人群先验是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>k</mi><mi>i</mi></msub><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msub><mi>n</mi><mi>i</mi></msub><mo>+</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(k_i+1)/(n_i+5)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord">/</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">5</span><span class="mclose">)</span></span></span></span>，其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">k_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 是被选次数，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">n_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 是出现次数。这不是当前用户的校准概率；它只是低样本时别让一次点击变成“百分之百”的参照。教师的模型权重、候选顺序、示例和统计不变，改的是每个域的一小组自然语言规则。例如对电影可区分用户高评分与低评分历史，而不把所有历史观看都当喜欢。</p>
+<p>提议器看拟合集里的一些正确和错误案例，重写规则后执行评估，优先保留能修复错误、又少产生新错的规则。没有在反馈里直接展示的用户另做检查，但这批仍来自适应过程中使用的拟合集，不等同最终测试集。验证集参与选择，不能当独立证据。最后学生只看原始场景，不再在线查这四个示例或用教师进行规则搜索。</p>
+<h2 id="3-标签怎么数比较才公平">3. 标签怎么数，比较才公平？</h2>
+<p><a href="https://arxiv.org/html/2612.13269v1#S5">§5</a>使用 11 个域（含 Amazon Reviews、KuaiRec、MIND、MovieLens 等），最终评分 6,400 个场景、3,127 名用户。拟合、验证、未标注池与最终评估按用户分开；拟合及验证各 1,100 条，10,000 个待打标签场景的原始答案不提供给老师或筛选器。三个蒸馏组固定场景与学生训练配方，只改教师，才知道何种伪标签更有用。宏平均让小域和大域等权，微平均则按场景计数；域分布不均时两者不能混用。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>问题</th><th>对照及结果</th><th>能说明什么</th></tr></thead><tbody><tr><td>规则让老师更准吗？<a href="https://arxiv.org/html/2612.13269v1#S4.T1">表 1</a></td><td>固定检索和统计后，宏准确率 47.54% → 49.41%，论文用未四舍五入数报告 +1.88 个百分点、配对 95% 区间 1.01–2.77。</td><td>是匹配教师与规则教师的对比，不是推荐上线收益。</td></tr><tr><td>学生能吃到收益吗？<a href="https://arxiv.org/html/2612.13269v1#S4.T2">表 2</a></td><td>同一万个伪标注场景，匹配教师与规则教师学生的宏准确率均值为 41.36% 与 42.13%；只用拟合标签直接 SFT 为 39.24%。</td><td>伪标签评价没换真实结果；直接训与蒸馏对照的监督来源不同。</td></tr><tr><td>用了多少真实标签？<a href="https://arxiv.org/html/2612.13269v1#S4.T3">表 3</a></td><td>主要规则蒸馏用 1,100 拟合与 1,100 验证场景，此外生成一万个标签。</td><td>论文说明种子规则的早期搜索成本不算在内；不能报告成总成本。</td></tr></tbody></table>
+<p>消融显示不给规则提议器完整上下文的损失比减少一个父候选策略更可见，但主搜索每法只做一轮独立结果；模型和搜索耗费并未完全对齐，不能叫绝对最优。不同域的池大小也不均匀，例如稀疏域没有在总场景量上享有平均水平。</p>
+<h2 id="4-工程边界老师不在线代价仍需要算">4. 工程边界：老师不在线，代价仍需要算</h2>
+<p>规则搜索需要重复实际调用冻结教师；每条未标注场景还要另跑教师。固定预算时，建议记录教师请求总量、失败率和推断 token，不只计真实标签。文中没有生产 p99 或真实 A/B；作者也说明方法设计部分看过同一个公开评估基准，外部未接触数据会更干净。<strong>实践可信度：有限。</strong> 这支持做有控制的小样本仿真辅助，不支持把模拟器当线上实验的替代。</p>
+<h2 id="5-我的判断只让模拟器帮助淘汰明显差的方案">5. 我的判断：只让模拟器帮助淘汰明显差的方案</h2>
+<p>固定候选、标签定义和观察窗口，用较早的几次真实实验作校准，再在完全没有用于规则设计的未来实验上比较不同模拟器对实验方向、排序和量级的判断。先选“能否识别负向的大改动”作主指标，监控按用户经验、品类和持久性切片的漏检。若模拟器离线选项准确率变好，却不能区分真实流量上相反的处理，或者仅复现已有曝光偏好，就把它留作数据检查，不给流量决策权。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-11/directed-upstream-2612-04678/"><span>← 更新一篇</span><strong>Meta DUL：不动生产排序器，怎样让内容编码器补它的盲点？</strong></a></div><div><a href="/posts/paper-digest/2026-12-11/gram-rr-2612-12974/"><span>更早一篇 →</span><strong>京东 GRAM-RR：用多路连续意图把召回和排序接起来</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
