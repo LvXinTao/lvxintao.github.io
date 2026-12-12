@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="拆解三层模型搜索、固定试验预算和隔离复验，区别已生产采纳与未披露 A/B。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-12/recthry-2612-16576/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Google RecThry：让推荐模型搜索留下假设、代码和失败记录 · Indigo"><meta property="og:description" content="拆解三层模型搜索、固定试验预算和隔离复验，区别已生产采纳与未披露 A/B。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-12/recthry-2612-16576/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-12T00:00:00.000Z"><title>Google RecThry：让推荐模型搜索留下假设、代码和失败记录 · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报 · 模型研发 · 序列推荐</div><h1>Google RecThry：让推荐模型搜索留下假设、代码和失败记录</h1><p class="article-description">拆解三层模型搜索、固定试验预算和隔离复验，区别已生产采纳与未披露 A/B。</p><div class="article-meta"><time datetime="2026-12-12T00:00:00.000Z">2026.12.12</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-它优化的是推荐模型不是让-agent-替用户推荐">1. 它优化的是推荐模型，不是让 Agent 替用户推荐</a><a href="#2-让尝试有来处也让实现失败别毁掉研究结论">2. 让尝试有来处，也让实现失败别毁掉研究结论</a><a href="#3-公开实验证据怎么读">3. 公开实验证据怎么读</a><a href="#4-最值得看的是一次错误归因">4. 最值得看的是一次错误归因</a><a href="#5-我的判断先验证实验利用率再扩大预算">5. 我的判断：先验证实验利用率再扩大预算</a></nav></details></aside><article class="prose article-body"><p>让智能体反复改模型，最难的不是让它报出更高的指标，而是知道这一步究竟改了什么、为什么得分高、换一批用户后还成立吗。RecThry 的做法是把“待验证的假设”和“修改后的代码”分开跟踪，使用固定的评估器。先看<a href="https://arxiv.org/html/2612.16576v1#S3">图 1 与 §3</a>，再看<a href="https://arxiv.org/html/2612.16576v1#S5.T7">表 7</a>与<a href="https://arxiv.org/html/2612.16576v1#S6">局限</a>。</p>
+<p><strong>原文</strong>：<a href="https://arxiv.org/abs/2612.16576">Open-Ended Autonomous Model Research for Recommendation Systems</a> · Google · arXiv v1 提交于 2026-12-10 UTC。公司论文披露用于其跨场景用户序列模型的研发流程，未公开产品和流量规模。</p>
+<h2 id="1-它优化的是推荐模型不是让-agent-替用户推荐">1. 它优化的是推荐模型，不是让 Agent 替用户推荐</h2>
+<p>底层任务还是下一项预测和观看时长估计；智能体只在训练研发阶段尝试架构和训练改动。打分驱动的搜索容易在原模型附近贪心增强，也可能总尝试同一方向。论文让高层维护研究组合，而不把几百条实验日志压成“最好分数”。假设比如“时间间隔比顺序位置更有用”，实现可以是几种时间编码，配置则是具体尺寸或系数。同一假设在一条分支失败，不代表别的实现或基座也必然失败。</p>
+<h2 id="2-让尝试有来处也让实现失败别毁掉研究结论">2. 让尝试有来处，也让实现失败别毁掉研究结论</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>实验记录 → 管理假设（扩展、暂停、重启）</span></span>
+<span class="line"><span>        → 写建模方案（探索、细化、组合、调参）</span></span>
+<span class="line"><span>        → 沙盒产出候选 diff 与训练配置</span></span>
+<span class="line"><span>        → 成批训练、固定评估器记分 → 更新谱系</span></span></code></pre>
+<p><a href="https://arxiv.org/html/2612.16576v1#S3">§3.2–3.4</a>把上述三层分别对应研究意图、模型改法、可运行的候选。细化以已有分支为基座，组合可以连接不同父版本，调参不随意重新设计架构。谱系记录父版本、改动和结果，所以可以审计「只把某门控加回旧模型时还有效吗」。计算在隔离评估环境发生，不使失败代码改写评估器。若某候选因形状错误无法训练，把它的失败计入搜索成本，但别和一个科学假设被公平证伪混为一谈。</p>
+<p>生产验证也采用同样分层：先在缩小代理上搜索，再将候选提升到全规模流程复验。文中举出被采纳的时间感知位置编码、按场景条件化的混合专家和分组门控特征交叉；没有公布相同线上随机对照下通过该流程研发和人工研发的收益差。所以“这个改动进入生产”和“Agent 本身提高了业务指标”是两种不同叙述。</p>
+<h2 id="3-公开实验证据怎么读">3. 公开实验证据怎么读</h2>
+<p><a href="https://arxiv.org/html/2612.16576v1#S4">§4</a>比较同为 Gemini 3.5 Flash 与 TPU v5e-4 环境的基线；每种协议 25 批、每批 10 个有效试验，基础设施失败或指标完全重复的尝试不扣预算，生成代码失败会扣。还与随机超参方案对照。看的指标是公开日志上的下一项 R/N 或时长 XAUC、MAE 的组合分数，不能把两个任务组合分数直接横比。数据切分一致不代表搜索不反复利用评分反馈；选出冠军后从头训练的五折复验，是另一级证据。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>问题</th><th>结果</th><th>边界</th></tr></thead><tbody><tr><td><a href="https://arxiv.org/html/2612.16576v1#S5.T1">KuaiRand-1K，表 1</a></td><td>最佳候选组合分 2.949，基座 2.268；冠军出现在第 229 次。</td><td>这是搜索中胜出分，不是独立新流量效果。</td></tr><tr><td><a href="https://arxiv.org/html/2612.16576v1#S5.SS2">KuaiRand-27K，§5.2</a></td><td>最终搜索分 1.918、初始 1.613；随机调参是重要竞争对照。</td><td>后期胜出不代表预算很低时同样划算。</td></tr><tr><td><a href="https://arxiv.org/html/2612.16576v1#S5.T7">独立重训五折，表 7</a></td><td>27K 的组合分 1.828±0.066，随机调参 1.798±0.102；KuaiRec 时长任务中仍是进化智能体领先。</td><td>前两套按用户分，时长任务按交互分，泛化边界不同。</td></tr></tbody></table>
+<h2 id="4-最值得看的是一次错误归因">4. 最值得看的是一次错误归因</h2>
+<p>作者发现，某个冠军解释强调一个依赖负样本数的缩放项，但评估固定负样本数为 128 时该项恒为 1，因而不可能是解释中的效果来源。另一个候选的实现漏了一个因子，意外改变了两部分损失的相对权重。固定评估器可以告诉你“这版得分是真的”，不能告诉你“写在文字里的因果解释也是真的”。这也是保留提交谱系和 diff 的价值。单次运行、分支上基座随时间变强、反复看同一分割都意味着：大部分“学到某原理”的说法仍需对单因素重跑。</p>
+<p><strong>实践可信度：中。</strong> 有同预算公开对照和生产研发采纳证据；没有生产训练总成本、覆盖面、用户 A/B 或 p99，不能作上线收益承诺。</p>
+<h2 id="5-我的判断先验证实验利用率再扩大预算">5. 我的判断：先验证实验利用率再扩大预算</h2>
+<p>固定序列样本与目标、可用算力、可动模块和 serving 预算。比较人工优先级清单、简单分数驱动搜索、显式谱系搜索三组，各自产出少量候选。预留一段日后日志，直到候选冻结才开评分；对前三名单独复验并逐项回滚改动。主指标是每千加速器小时能复验的等 SLA 改进数，另记无效训练、回归长尾用户、训练时长和线上延迟。若搜索冠军无法在后验时间窗复验，或者详尽的谱系并未减少重复实验，就不该把更多模型改动权限交给自动研发。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-12/onemodel-2612-16518/"><span>← 更新一篇</span><strong>网易云音乐 OneModel：合并两套查歌系统，为什么只奖励扩展字段？</strong></a></div><div><a href="/posts/paper-digest/2026-12-12/sparsecore-2612-15081/"><span>更早一篇 →</span><strong>Google SparseCore：推荐模型的大嵌入表，慢在数据搬运而不是乘法</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

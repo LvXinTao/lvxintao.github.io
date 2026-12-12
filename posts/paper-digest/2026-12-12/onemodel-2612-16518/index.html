@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="拆解四字段查询协议、带检索反馈的 GRPO 与两场不能互相替代的线上实验。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-12/onemodel-2612-16518/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="网易云音乐 OneModel：合并两套查歌系统，为什么只奖励扩展字段？ · Indigo"><meta property="og:description" content="拆解四字段查询协议、带检索反馈的 GRPO 与两场不能互相替代的线上实验。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-12/onemodel-2612-16518/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-12T00:00:00.000Z"><title>网易云音乐 OneModel：合并两套查歌系统，为什么只奖励扩展字段？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报 · 查询理解 · 检索</div><h1>网易云音乐 OneModel：合并两套查歌系统，为什么只奖励扩展字段？</h1><p class="article-description">拆解四字段查询协议、带检索反馈的 GRPO 与两场不能互相替代的线上实验。</p><div class="article-meta"><time datetime="2026-12-12T00:00:00.000Z">2026.12.12</time><span>·</span><span>约 7 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-为什么不能用同一种搜索逻辑">1. 为什么不能用同一种搜索逻辑？</a><a href="#2-同一输出协议两种监督">2. 同一输出协议，两种监督</a><a href="#3-grpo查询真的跑进目录奖励才有意义">3. GRPO：查询真的跑进目录，奖励才有意义</a><a href="#4-把训练消融和两个线上入口分开读">4. 把训练消融和两个线上入口分开读</a><a href="#5-生产成本与证据缺口">5. 生产成本与证据缺口</a><a href="#6-我的判断只在模糊查询尝试扩大候选">6. 我的判断：只在模糊查询尝试扩大候选</a></nav></details></aside><article class="prose article-body"><p>网易云音乐把关键词主搜和对话式 MusicMind 接到同一个 4B 模型上。关键不只是“用 LLM 理解查询”，而是把<strong>必须准确的解析</strong>和<strong>允许探索的扩展</strong>拆开，给它们不同训练信号。先看<a href="https://arxiv.org/html/2612.16518v1#S1">图 1</a>与<a href="https://arxiv.org/html/2612.16518v1#S4.T6">表 6</a>：表里的两块数据来自不同入口和不同对照，不能相加。</p>
+<p><strong>原文</strong>：<a href="https://arxiv.org/abs/2612.16518">One Model, Two Query Worlds</a> · 网易云音乐 · arXiv v1 提交于 2026-12-10 UTC，12-11 列入 cs.IR。论文明确给出网易云音乐主搜和 MusicMind 两个生产入口；论文披露实验流量占比，并未据此推断平台全部搜索量。</p>
+<h2 id="1-为什么不能用同一种搜索逻辑">1. 为什么不能用同一种搜索逻辑？</h2>
+<p>“周杰伦 晴天”主要考查解析：人物、曲名是否被正确区分，能不能命中目录中的对应实体。换成“适合下雨天写代码的纯音乐”，目录没有精确实体，单纯按词替换很容易把“下雨”当曲名，或只召回带这几个字的歌。对话入口中宽泛需求更多，主搜处理精确查询的历史日志却更丰富。一个合并模型如果让模型自由改写每个字段，很可能提高探索覆盖的同时伤到精确匹配。因此作者用同一种协议装不同类型问题，而不规定每条请求都要扩展。</p>
+<h2 id="2-同一输出协议两种监督">2. 同一输出协议，两种监督</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>请求 + 实体候选 + 经过门控的消费先验</span></span>
+<span class="line"><span>  → 领域预训练 + 分来源课程微调</span></span>
+<span class="line"><span>  → 意图 / 结构化约束 / 核心词 / 扩展路径</span></span>
+<span class="line"><span>                         ↓</span></span>
+<span class="line"><span>              训练时执行扩展召回并和历史消费比对</span></span>
+<span class="line"><span>  → 线上由一个模型生成结构，再交现有检索链路执行</span></span></code></pre>
+<p>静态协议 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi mathvariant="script">C</mi><mo separator="true">,</mo><mi mathvariant="script">K</mi><mo separator="true">,</mo><mi mathvariant="script">P</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y=(i,\mathcal C,\mathcal K,\mathcal P)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathcal" style="margin-right:0.0583em;">C</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathcal" style="margin-right:0.0144em;">K</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathcal" style="margin-right:0.0822em;">P</span><span class="mclose">)</span></span></span></span> 分别装意图、结构化约束、核心词、扩展路径。主搜精确请求可以正常输出空扩展；宽泛样本借对话端标注流程产生候选约束和路径，只有通过既有关键词一致性及覆盖检查才用于监督。比如“伤感纯音乐”，可以尝试钢琴、影视配乐、慢节奏等检索路径，但不应把“纯音乐”丢掉。这不是把词改得越多就越好，而是在保留约束时找其他有效候选。</p>
+<p><a href="https://arxiv.org/html/2612.16518v1#S2.SS1">§2.1</a>将历史主搜消费作为对话请求的<strong>先验而非该请求结果</strong>。优先精确查询匹配，否则用 TF-IDF、稠密召回与 RRF；最高位在特征完整性重排前后不一致，或宽泛请求被匹配成非宽泛，便不注入该先验。这个拒绝比多一路召回更重要：给“童年电视主题曲”强接同名歌曲的消费，模型会听见一条稳定但错误的信号。</p>
+<p><a href="https://arxiv.org/html/2612.16518v1#S2.SS2">§2.2</a>用约 27.3 亿 token 做音乐领域继续预训练。监督训练首轮读原始混合数据，再看核心字段的模型置信度：难例优先，疑似标注噪声降权而非直接扔掉，给不同入口留独立配额。作者没有用同一套探针判断扩展“对错”，因为扩展本来就不只有一个标准字符串。</p>
+<h2 id="3-grpo查询真的跑进目录奖励才有意义">3. GRPO：查询真的跑进目录，奖励才有意义</h2>
+<p><a href="https://arxiv.org/html/2612.16518v1#S3">§3</a>对每条查询采样 8 个模型输出，最多执行前 5 条规范化扩展路径。各路候选取并集再算消费命中，重复捞到一首歌不会拿多份信用。历史消费频率给匹配结果赋权；另一项惩罚与未扩展基线重叠，并约束噪声等失败项。如果五路扩展只是把最热门的同一张歌单捞五次，覆盖没增长，检索开销却更多。这里拿过去实际消费过的曲目当训练代理，仍包含旧排序的曝光偏差。</p>
+<p>训练策略梯度与相对于监督模型的 KL 约束都只在扩展 token 上直接计入；当核心解析偏离参考输出时，另对该轨迹施加惩罚。<strong>这不等于冻结共享权重或证明核心字段永远不变</strong>：共享模型仍可能间接漂移，作者需要在两个场景上复核。这种约束还会把监督模型原有错误当成参照，不应替代线上硬资格校验。</p>
+<h2 id="4-把训练消融和两个线上入口分开读">4. 把训练消融和两个线上入口分开读</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>检验</th><th>对照与结果</th><th>可以归因给什么</th></tr></thead><tbody><tr><td><a href="https://arxiv.org/html/2612.16518v1#S4">核心解析，§4.1–4.3</a></td><td>主搜人工测试 15,629 条，两种抽样混合；MusicMind 留出 5,000 条为外部教师标注。主搜意图准确率 87.63% → 93.20%。</td><td>前者是部署 BERT 与完整模型的比较；不同入口标注方式不同。</td></tr><tr><td><a href="https://arxiv.org/html/2612.16518v1#S4.T4">扩展消融，表 4</a></td><td>1,000 条宽泛查询，SFT→加 GRPO 后扩展消费覆盖 13.68%→19.65%，+5.97 个百分点。</td><td>离线，测训练设计对覆盖的影响，不是订单或用户端点击。</td></tr><tr><td><a href="https://arxiv.org/html/2612.16518v1#S4.T6">主搜线上，表 6</a></td><td>14 天、10% 主搜流量，相对 BERT 整体 CTR +0.32%、CVR +0.35%；宽泛查询 +3.30%、+1.92%。</td><td>宽泛是子集；完整主搜替换，不把子集提升当全量。</td></tr><tr><td><a href="https://arxiv.org/html/2612.16518v1#S4.T6">MusicMind 线上，表 6</a></td><td>同为 14 天，覆盖该入口 50% 流量。按推荐卡曝光计有效消费，原提示链 28.37%，OneModel SFT 32.60%，GRPO 版本 33.81%。</td><td>+19.18% 是 33.81% 相对原链，不是单独上 RL 的收益。</td></tr></tbody></table>
+<h2 id="5-生产成本与证据缺口">5. 生产成本与证据缺口</h2>
+<p>主搜自托管 INT4 模型的<strong>平均实时推理</strong>是 196.52 ms，BERT 是 3.63 ms；头部和重复请求依赖 T+1 预计算及在线缓存消化成本。不能把 196.52 ms 写成整页 P99，也不能从平均量推断冷门请求时限。MusicMind 则替换原跨阶段提示链，作者报告约 500 ms，原外部模型链路约 1–2 秒另有主搜校验。<strong>实践可信度：高</strong>，两个业务入口和流量比例清楚，但论文未披露整页尾延迟和各桶流量分母的更细切分。</p>
+<h2 id="6-我的判断只在模糊查询尝试扩大候选">6. 我的判断：只在模糊查询尝试扩大候选</h2>
+<p>固定商家营业、配送资格、排序器、总候选预算，比较同一解析器开关语义扩展。时间留出评估应确保历史消费先验在请求时已可用，分模糊/明确查询、缓存命中/未命中统计后续完成订单商家的召回率、无效候选率与新增毫秒。线上以每个合格搜索会话的完成订单为主，监控取消、硬约束违例与 p99；如果宽泛覆盖涨了但精准查询受伤，或候选翻倍才拿到收益，就先不推广。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-12/hsrl-2612-15929/"><span>← 更新一篇</span><strong>Meta HSRL：广告召回先算稳定语义，再给创意算残差</strong></a></div><div><a href="/posts/paper-digest/2026-12-12/recthry-2612-16576/"><span>更早一篇 →</span><strong>Google RecThry：让推荐模型搜索留下假设、代码和失败记录</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

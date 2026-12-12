@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="拆开粗细语义层、蒸馏桥接和计算预算，分辨召回、稳定性与创意精排的实验口径。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-12/hsrl-2612-15929/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Meta HSRL：广告召回先算稳定语义，再给创意算残差 · Indigo"><meta property="og:description" content="拆开粗细语义层、蒸馏桥接和计算预算，分辨召回、稳定性与创意精排的实验口径。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-12/hsrl-2612-15929/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-12T00:00:00.000Z"><title>Meta HSRL：广告召回先算稳定语义，再给创意算残差 · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报 · 召回 · 广告排序</div><h1>Meta HSRL：广告召回先算稳定语义，再给创意算残差</h1><p class="article-description">拆开粗细语义层、蒸馏桥接和计算预算，分辨召回、稳定性与创意精排的实验口径。</p><div class="article-meta"><time datetime="2026-12-12T00:00:00.000Z">2026.12.12</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-不同粒度的信号不应同价">1. 不同粒度的信号不应同价</a><a href="#2-不是把两个预测器简单平均">2. 不是把两个预测器简单平均</a><a href="#3-怎样衡量稳怎样省算">3. 怎样衡量“稳”，怎样省算？</a><a href="#4-离线消融和线上结果各自怎么读">4. 离线消融和线上结果各自怎么读</a><a href="#5-局限与我的判断">5. 局限与我的判断</a></nav></details></aside><article class="prose article-body"><p>同一个广告系列生成几十种创意，如果每个变体都用原始 ID 从头算，召回预算和稀疏标签会同时变糟；但把这些广告完全合并，又看不出哪张素材更匹配用户。Meta HSRL 把“哪些信息值得跨广告共享”和“哪些变化只在细层修正”分成两件事。先看<a href="https://arxiv.org/html/2612.15929v1#S4.SS2">§4.2 的图 3</a>和<a href="https://arxiv.org/html/2612.15929v1#S4.SS3">§4.3</a>；文中的“回测”是一种线上对照，不是离线日志回放。</p>
+<p><strong>原文</strong>：<a href="https://arxiv.org/abs/2612.15929">From Stable Semantics to Fine-grained Signals</a> · Meta · arXiv v1 提交于 2026-12-10 UTC，12-11 列入 cs.IR。工业关联为 Meta Ads 真实召回及创意排序，未披露请求规模。</p>
+<h2 id="1-不同粒度的信号不应同价">1. 不同粒度的信号不应同价</h2>
+<p>设两个广告商品与目标一样，只换了图或生成了不同语言版本。如果原始 ID 各自承载短期反馈，低曝光变体的预估可能剧烈分化，系统还要为高度重复的语义反复算。双塔可以预计算广告向量，但当目录长尾和素材数量都变大时，不能自动压制这种波动。一刀切的聚类又可能抹掉值得保留的创意差异。论文的关键选择是将成本集中的高容量层用在低基数的长期语义上，高基数部分走较轻的细化层。</p>
+<h2 id="2-不是把两个预测器简单平均">2. 不是把两个预测器简单平均</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>广告语义分组 ─→ 粗层 f：较重，预测稳定语义</span></span>
+<span class="line"><span>                          ↓ 蒸馏</span></span>
+<span class="line"><span>广告细层特征 ─→ 轻量代理 f′ 与细层 g 交互</span></span>
+<span class="line"><span>    最终得分 ← 生产粗层分数与残差层按权重组合</span></span></code></pre>
+<p>对广告召回，粗层 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">T_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 表达相对长期的广告语义，细层 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">T_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 接入素材相关变化。直接独立训两个层，组合只得到集成正则；把完整粗层输出直接塞进细层，效果未必更好，也使两个层发布版本耦合。作者在细层内部放轻量代理 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span>, 蒸馏粗层 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>T</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(T_1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> 的输出（可为分数、概率或向量），用代理与 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g(T_2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> 交互，再让线上最终组合保持简单。这样细层能识别已经由粗层解释的部分，有机会专注于补充信息；论文不是说任何复杂非线性交互都该放弃，而是在这个简单加权推断场景里，增加表达能力也可能损害稳定。</p>
+<p>训练信号不是公开目录标签：线上业务对应广告反馈，作者用生产对照和曝光级 NE 评价，但未披露可复刻的正负采样、完整训练窗口或用户切分。层级信号消融还提示，细层适量加入自己的广告细粒度特征可能改善表现；将粗层特征也送到细层，则会侵蚀互补性。用同一语义各自学一遍不一定是“更多特征更强”。</p>
+<h2 id="3-怎样衡量稳怎样省算">3. 怎样衡量“稳”，怎样省算？</h2>
+<p><a href="https://arxiv.org/html/2612.15929v1#S4.SS1">算法 2</a>构造同一请求下语义相同或近似、原始 ID 不同的广告对。用两分绝对差除以两分平均衡量相对分歧。比如 0.020 与 0.018 的分歧约 10.5%。这不是分桶流量监控中常说的 A/A 实验，也不是要把所有广告给成一样的分数。该测量依赖对“同语义”的定义；拿掉素材约束时，分数一起变平也可以让指标漂亮，却可能错过真实创意差异。因此必须同时看召回和点击或转化质量。</p>
+<p><a href="https://arxiv.org/html/2612.15929v1#S3">§3.4</a>的聚类在请求之前构建；先按语义合并，如果超过系统容量，再在语义簇表示上做预算约束的合并。线上的重计算可在低基数簇复用，残差只补细粒度。作者的生产实例是 DSNN-GPU 与 SlimDSNN-CPU 的组合。注意两条成本口径：匹配 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>5000</mn></mrow><annotation encoding="application/x-tex">K=5000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5000</span></span></span></span> 的比较关心同预算质量；另一个缩簇对比关心服务成本，报告减少 24% 簇及 14% GPU、延迟中性。不能把后一个数字解释成每次请求缩短 14%。</p>
+<h2 id="4-离线消融和线上结果各自怎么读">4. 离线消融和线上结果各自怎么读</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>对照</th><th>披露结果</th><th>不能推出什么</th></tr></thead><tbody><tr><td><a href="https://arxiv.org/html/2612.15929v1#S4.SS3">召回离线，表 2</a></td><td>等权时简单组合 NE 相对 +0.01%、Recall +0.34%；细层内加蒸馏桥接 NE −0.11%、Recall +0.19%。</td><td>NE 和召回不是同一目标；提案不占据两个指标的所有最优值。</td></tr><tr><td><a href="https://arxiv.org/html/2612.15929v1#S4.SS3">稳定性，表 4</a></td><td>粗细权重 0.9/0.1 时 A/A 变化 −15.59%；0.5/0.5 时 −6.30%，0.1/0.9 时约 +0.03%。</td><td>这是模型成对分歧，不等于用户看到的排序波动减少同等比例。</td></tr><tr><td><a href="https://arxiv.org/html/2612.15929v1#S4.SS3">召回线上，§4.3</a></td><td>候选配置对当前生产的预试顶线指标 +0.33%；上线配置对历史基线的线上对照 +0.40%，相对变化。另报告新广告达到稳定所需时间少 3.15%。</td><td>两个对照分母不同，不能相加；顶线未展开，不写成收入或 CTR。</td></tr><tr><td><a href="https://arxiv.org/html/2612.15929v1#S4.SS4">创意排序，§4.4</a></td><td>同一广告下选择不同创意的另一个生产试验，顶线相对 +0.16%。</td><td>不是前一项召回增益的一部分。</td></tr></tbody></table>
+<h2 id="5-局限与我的判断">5. 局限与我的判断</h2>
+<p><strong>实践可信度：中。</strong> Meta Ads 的生产栈、两个角色和对照方向明确，但论文没有展开关键线上指标名称、分流比例或实验周期，也没有独立隔离每个部件的全部线上收益。粗语义过时、素材质量真有大差异、用户改口味快的请求，都可能是过度共享的失效点。</p>
+<p>我的判断：对本地生活可以先把同类餐品或同店多个展示素材当粗细两层，不能把配送时间和营业状态这类硬约束压进共享语义。固定资格、候选数、延迟预算及最终排序器，比较现有双塔、无残差共享、粗细残差三组；做后置时间留出，单列新商家、营业状态突变、几乎同款内容。看同语义内容预估稳定性与未来订单候选召回，再以完成订单/会话作为线上主指标，取消、无法履约、尾延迟为护栏。如果分数更平滑却损失新商家或强意图订单，稳定度不能作为上线理由。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div></div><div><a href="/posts/paper-digest/2026-12-12/onemodel-2612-16518/"><span>更早一篇 →</span><strong>网易云音乐 OneModel：合并两套查歌系统，为什么只奖励扩展字段？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

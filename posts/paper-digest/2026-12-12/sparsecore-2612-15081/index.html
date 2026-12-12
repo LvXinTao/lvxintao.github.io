@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="从热点 ID、片上缓冲和尾部负载拆解生产训练步时最高 2.3 倍加速的来源。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-12/sparsecore-2612-15081/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Google SparseCore：推荐模型的大嵌入表，慢在数据搬运而不是乘法 · Indigo"><meta property="og:description" content="从热点 ID、片上缓冲和尾部负载拆解生产训练步时最高 2.3 倍加速的来源。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-12/sparsecore-2612-15081/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-12T00:00:00.000Z"><title>Google SparseCore：推荐模型的大嵌入表，慢在数据搬运而不是乘法 · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报 · 训练系统 · 稀疏嵌入</div><h1>Google SparseCore：推荐模型的大嵌入表，慢在数据搬运而不是乘法</h1><p class="article-description">从热点 ID、片上缓冲和尾部负载拆解生产训练步时最高 2.3 倍加速的来源。</p><div class="article-meta"><time datetime="2026-12-12T00:00:00.000Z">2026.12.12</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-推荐特征不是让每块卡做同一份工作">1. 推荐特征不是让每块卡做同一份工作</a><a href="#2-跨芯片能不搬就不搬必须搬就别空等">2. 跨芯片：能不搬就不搬，必须搬就别空等</a><a href="#3-片上行长不均时固定窗口浪费在哪里">3. 片上：行长不均时，固定窗口浪费在哪里？</a><a href="#4-三组数字不是同一个分母">4. 三组数字不是同一个分母</a><a href="#5-我的判断先找等待最慢谁再选优化">5. 我的判断：先找“等待最慢谁”，再选优化</a></nav></details></aside><article class="prose article-body"><p>训练大推荐模型时，能让芯片晚完工的不是一个特别大的矩阵乘，而是少数请求挤向同一块分片，另一些计算核只好等。Google 把这个问题拆到三层：芯片间通信、片上内存、芯片内任务分布。<a href="https://arxiv.org/html/2612.15081v1#S1">图 1</a>给了整体步时上界案例，<a href="https://arxiv.org/html/2612.15081v1#S3.T1">表 1</a>更适合看瓶颈和手段怎么对应。</p>
+<p><strong>原文</strong>：<a href="https://arxiv.org/abs/2612.15081">Software Techniques to Accelerate Sparse Layers in Very Large Embedding Models</a> · Google · arXiv v1 提交于 2026-12-09 UTC。工业场景是 Google 数据中心 TPU 上的大规模推荐嵌入训练。论文论及 TB 级表和实测表宽，但未点名具体产品或用户流量。</p>
+<h2 id="1-推荐特征不是让每块卡做同一份工作">1. 推荐特征不是让每块卡做同一份工作</h2>
+<p>一个 batch 的每条样本需要查用户、物品和交叉特征的若干 ID。表太大，只能按词表把不同 ID 交给不同设备存，样本又分给不同设备算，因此多次查找要跨设备。用矩阵记法，前向可视作 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>X</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">A=XE</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span> 是样本到 ID 的稀疏索引，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> 是按 ID 存储的稠密表；反向求表梯度类似 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi mathvariant="normal">⊤</mi></msup><msub><mi mathvariant="normal">∇</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">X^\top \nabla_A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9991em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mord"><span class="mord">∇</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，仍要找到对应行并聚合。这里优化的是同一批样本的执行和搬运，不是换点击标签、负采样或时间切分。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>样本特征 ID → 本地压掉重复请求</span></span>
+<span class="line"><span>          → 跨芯片取分片向量，尽量与本地任务重叠</span></span>
+<span class="line"><span>          → 按可放进片上缓冲的窗口聚合，工作队列分载</span></span>
+<span class="line"><span>          → 稠密层；反向聚合后更新对应表行</span></span></code></pre>
+<h2 id="2-跨芯片能不搬就不搬必须搬就别空等">2. 跨芯片：能不搬就不搬，必须搬就别空等</h2>
+<p><a href="https://arxiv.org/html/2612.15081v1#S3.SS1">§3.1</a>展示的请求分布极偏：样本里约 0.01% 的唯一 ID 对应约 80% 的查找次数。设本设备对某一行重复请求 100 次，先只向持有分片查一次，再在本地分发就行。反向可先在本地合并对同一行的梯度，再跨设备累积。去重不是免费，会引入索引映射和本地重排；热度较平时收益会下降。另一方面，热门 ID 如果还是聚在同一目标芯片，去重后也会形成热点，作者增加分片与路由设计，让样本分布而不仅仅是网络拓扑影响负载。</p>
+<p>最后剩下的网络搬运，用嵌入感知的编译调度与独立计算交叠。若串行代价是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>+</mo><msub><mi>t</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">t_\mathrm{comm}+t_\mathrm{comp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathrm mtight">comm</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9012em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathrm mtight">comp</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>，理想下界约为二者最大值，不是通信代价归零。以论文表里的通信受限配置为例，50.3 ms 串行步时调到 30.4 ms，离 26.7 ms 理论下界还有 3.7 ms。把这部分网络调度收益和查表核局部速度相乘，会重复算已经被隐藏的等待。</p>
+<h2 id="3-片上行长不均时固定窗口浪费在哪里">3. 片上：行长不均时，固定窗口浪费在哪里？</h2>
+<p><a href="https://arxiv.org/html/2612.15081v1#S3">§3.2–3.3</a>区分固定窗口和动态窗口。固定方案有稳定分块、可预排双缓冲的好处，也能稳妥处理超出片上缓冲的大行；为短行按长行统一预留却会填充和搬空数据。动态窗口按每行真实尺寸在循环缓冲推进，并据训练运行时剖析得到的行大小边界，为表选择动态或静态路径；不是所有行都硬塞进快速内存。更大的归约缓冲还有按维分割的选项，以多趟处理换取容量。</p>
+<p>芯片内另有最慢一块的问题：如果每个计算分块领相同行数，而其中一个领到大量长行，每个模块结束都要等它。给线程组共享小任务队列，有空就领取下一个，而不是固定按行放分片。这对高度偏斜的表更有价值；均匀短行上要评估同步开销是否抵消收益。论文并没有把核心工具换成所有 GPU 都能直接移植的可执行实现。</p>
+<h2 id="4-三组数字不是同一个分母">4. 三组数字不是同一个分母</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>证据</th><th>作者实测</th><th>边界</th></tr></thead><tbody><tr><td><a href="https://arxiv.org/html/2612.15081v1#S1">生产训练步时，图 1</a></td><td>套用优化后的 Google 生产模型，最高约 2.3× 加速。</td><td>不是全模型统一平均，也不是线上请求加速。</td></tr><tr><td><a href="https://arxiv.org/html/2612.15081v1#S3.T1">调度消融，表 1</a></td><td>通信受限 50.3→30.4 ms；计算重的测试配置 102.1→70.9 ms。</td><td>是不同瓶颈配置各自的串行对照；不可相加。</td></tr><tr><td><a href="https://arxiv.org/html/2612.15081v1#S3.SS3">窗口与任务队列，§3.3</a></td><td>动态窗口对固定窗口在 45 张生产表上几何均值 1.64×；高度偏斜表的共享队列最高约 1.8×。</td><td>局部路径和表级吞吐不等于整次训练步时，更不等于推荐效果。</td></tr></tbody></table>
+<p><strong>实践可信度：中。</strong> 有生产部署与多类实测配置，适合判断硬件瓶颈。没有用户 A/B，不能从这里推断 CTR 或业务订单；不同 Scatter/Gather 实现、特征宽度、通信拓扑下也不能照搬比值。去重和累积次序改变时，还要检查浮点误差及优化器更新语义。</p>
+<h2 id="5-我的判断先找等待最慢谁再选优化">5. 我的判断：先找“等待最慢谁”，再选优化</h2>
+<p>固定模型、样本重放顺序、batch、数据切分、硬件和目标质量，做静态方案、启用去重、只调通信重叠、加动态分载四组。收集每步 p50/p95、跨设备字节、最热分片和训练能耗，分时段看新供给涌入时 ID 长尾是否变形。主指标可设为达到同一留出 GAUC 的训练时间，记录收敛、更新延迟、峰值显存和运维回退作为护栏；必要时再做新模型发布对照，不先变更线上流量。若平均步时降低但跨餐段尾部更糟，或提升来自顺手减少了样本，不能算系统优化成功。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-12/recthry-2612-16576/"><span>← 更新一篇</span><strong>Google RecThry：让推荐模型搜索留下假设、代码和失败记录</strong></a></div><div><a href="/posts/paper-digest/2026-12-12/wise-grpo-2612-16666/"><span>更早一篇 →</span><strong>小红书 WISE-GRPO：判断商品相关性，让别的模型检查理由能否推出答案</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
