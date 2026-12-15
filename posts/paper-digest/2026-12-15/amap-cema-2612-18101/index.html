@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="拆解高德将笔记、地点和商品对齐的两阶段训练，以及首页新增召回通道的五天 A/B。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-15/amap-cema-2612-18101/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="高德 CEMA：看完一篇早餐笔记，怎样召回另一家店的相似体验？ · Indigo"><meta property="og:description" content="拆解高德将笔记、地点和商品对齐的两阶段训练，以及首页新增召回通道的五天 A/B。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-15/amap-cema-2612-18101/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-15T00:00:00.000Z"><title>高德 CEMA：看完一篇早餐笔记，怎样召回另一家店的相似体验？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报 · 本地生活 · 召回</div><h1>高德 CEMA：看完一篇早餐笔记，怎样召回另一家店的相似体验？</h1><p class="article-description">拆解高德将笔记、地点和商品对齐的两阶段训练，以及首页新增召回通道的五天 A/B。</p><div class="article-meta"><time datetime="2026-12-15T00:00:00.000Z">2026.12.15</time><span>·</span><span>约 9 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-模型放在哪里相关的不一定是同一家店">1. 模型放在哪里：相关的不一定是同一家店</a><a href="#2-先把三类实体的意思讲通再用行为决定谁该靠近">2. 先把三类实体的意思讲通，再用行为决定谁该靠近</a><a href="#3-大模型不在请求里跑但算力没有消失">3. 大模型不在请求里跑，但算力没有消失</a><a href="#4-核对证据离线命中下一次点击不等于多一次完成订单">4. 核对证据：离线命中下一次点击，不等于多一次完成订单</a><a href="#5-我的判断外卖先测跨店召回有没有带来可履约的新供给">5. 我的判断：外卖先测跨店召回有没有带来可履约的新供给</a></nav></details></aside><article class="prose article-body"><p>高德没有用大模型在请求里逐条读笔记，而是让同一个编码器离线理解笔记、地点和商品，再用会话行为纠正向量的近邻关系。上线时新增一路召回，沿用已有排序；五天 A/B 中，首页卡片曝光级 CTR 相对提高 2.94%。先看<a href="https://arxiv.org/html/2612.18101v1#S3">图 2</a>的训练与检索分工，再看<a href="https://arxiv.org/html/2612.18101v1#S4.SS5">表 IV</a>的指标分母。</p>
+<p><strong>原文</strong>：<a href="https://arxiv.org/abs/2612.18101">CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP</a> · 作者来自高德（阿里巴巴集团） · arXiv v1 于 2026-12-11 UTC 提交，12 月 14 日列入 cs.IR 公告。</p>
+<h2 id="1-模型放在哪里相关的不一定是同一家店">1. 模型放在哪里：相关的不一定是同一家店</h2>
+<p>这是高德首页发现、同城、附近信息流的候选生成，不是搜索结果精排，也不是店铺或商品直接召回。触发物是近期看过的笔记或互动过的地点（POI），目标是取出一批体验笔记。论文称高德服务数亿用户，但未给本次受试用户数；工程描述的“数千万”是笔记与地点的处理规模，离线评测另用 303 万篇笔记。</p>
+<p>论文举的例子是宿迁本地早餐：看过鸡蛋饼的用户，接着点了另一家店的辣汤和煎包。两条笔记的词、图和店名都不同，却可能对应同一个消费场景。同店规则覆盖不到；TF–IDF 看文字，遗漏场景；会话共点方法 Swing 能捕获已有共现，但新品和低频跨店路径缺边。通用图文向量则更容易按画面或字面相似来聚类，不保证符合用户下一跳。这里不是为了废掉这些来源，而是补它们覆盖不到的候选。</p>
+<h2 id="2-先把三类实体的意思讲通再用行为决定谁该靠近">2. 先把三类实体的意思讲通，再用行为决定谁该靠近</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>笔记图文 + 地点属性与位置码 + 商品／服务描述</span></span>
+<span class="line"><span>  → 六个生成式任务适配视觉语言底座</span></span>
+<span class="line"><span>  → 同一编码器独立编码各实体，投影成 512 维单位向量</span></span>
+<span class="line"><span>  → 会话点击、商品点击、导航作正例；地理和类目约束采负例</span></span>
+<span class="line"><span>  → 离线建近邻表 → 线上按触发 ID 查候选 → 过滤、合并、精排</span></span></code></pre>
+<p><strong>第一阶段是语义适配。</strong> <a href="https://arxiv.org/html/2612.18101v1#S3.SS2">§III-A/B</a>把笔记图文和关联位置、地点名称/类目/地址/照片、商品名称/类别/图文等序列化进同一种提示格式，坐标以文本 Plus Code 表示。六个任务分别练习笔记推地点、地点归纳笔记主题、从正文复原被隐藏的位置码前缀、笔记推商品特征、商品推适合的笔记类型、同店多项商品里识别实际提到的服务。最后一项尤其有用：同一家修理店的几项服务共享地点信息，模型必须读懂内容才能选对。训练只在目标回答的 token 计算损失；线上不运行这六个生成任务。</p>
+<p><strong>第二阶段才把语义变成检索几何。</strong> <a href="https://arxiv.org/html/2612.18101v1#S3.SS3">§III-C，式 3–5</a>用底座最后一个有效 token 的隐状态，经共享线性层投影并做 L2 归一化得到向量 z(x)，点积就是余弦相似度。同设备同会话内，先后点两篇不同笔记的间隔为 1 秒至 30 分钟、权重为 1；笔记后点击同地点商品或发起到该地点导航，窗口为 1 秒至 10 分钟、权重为 0.5。每组是一个笔记锚点、一个正例、四个同正例实体类型的显式负例；优先抽两个同城且同大类，再随机抽两个，排除相关地点并在池不足时回补。</p>
+<p>对比损失把正例相似度除以温度 0.07 后指数化，再除以正例加四个负例的指数和，取负对数，最后按行为权重汇总；没有追加批内负例。这样，早餐笔记不仅要比随机外地内容更靠近正例，还要比同城餐饮里不符合这个场景的候选更近。不过，“未被选中”不等于用户明确不喜欢；高频曝光和误采负例仍可能塑造表征。商品在这里主要搭桥，最终返回的是笔记。</p>
+<h2 id="3-大模型不在请求里跑但算力没有消失">3. 大模型不在请求里跑，但算力没有消失</h2>
+<p><a href="https://arxiv.org/html/2612.18101v1#S4.SS5">§III-D 与 §IV-E</a>描述了每日增量编码：保留已有向量，重算新发或编辑笔记及更新的地点数据，在离线用 HNSW 生成每个触发 ID 的前 100 个本地候选并入分布式索引。请求只取近期触发 ID 对应的列表，再做地理过滤、曝光去重、多路合并，由统一的排序器打分。毫秒级描述指列表读取，不是整个首页的 p95 或端到端推理耗时。每日刷新也不等于笔记发出即能进候选。</p>
+<p>论文报告训练使用 32 张 H20。线上选 2B 而非 8B，因为全库 Recall@10 只少 1.31 个百分点（笔记触发）和 0.82 个百分点（地点触发），可减轻每天的编码开销。作者没有披露具体 GPU 小时、峰值并发、整链路尾延迟或索引刷新滞后分布。迁移时要分别算增量编码、近邻重建和线上缓存，不要用“请求不跑大模型”代替总成本核算。</p>
+<h2 id="4-核对证据离线命中下一次点击不等于多一次完成订单">4. 核对证据：离线命中下一次点击，不等于多一次完成订单</h2>
+<p><a href="https://arxiv.org/html/2612.18101v1#S4.SS1">§IV-A</a>报告首阶段约 26 万条指令样本，次阶段约 2.67 万组行为样本，来自一天的行为。评估在 303 万篇笔记池里，对笔记、地点各抽 1 万个触发项，用随后八天的笔记点击作相关标签；有正例的有效触发分别为 9,888 和 9,806。离线跑精确排名，不能拿它代替线上近似索引的命中或延迟。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>证据</th><th>结果</th><th>怎么读</th></tr></thead><tbody><tr><td><a href="https://arxiv.org/html/2612.18101v1#S4.SS2">离线表 II</a></td><td>全库 Recall@10：Qwen3-VL-Embedding-8B 在两路分别为 18.93% 与 27.54%，CEMA-2B 为 57.09% 与 47.07%。同城笔记路里，Swing 29.39%、CEMA-2B 58.79%、两路融合 61.76%。</td><td>首个对照同时改变领域适配与行为训练；融合说明候选互补，不是线上归因。</td></tr><tr><td><a href="https://arxiv.org/html/2612.18101v1#S4.SS3">消融表 III、图 3–4</a></td><td>全库笔记 Recall@10 从原底座 0.40% 到阶段一 4.79%，加第二阶段到 57.09%；移除首阶段商品任务，地点路 NDCG@10 降 2.69 个百分点；全随机负采样使笔记 Recall@10 由 57.09% 降至 50.94%。</td><td>阶段二整体包括投影和训练目标变化，不能把整段增益全归给某种标签；负采样对照支持单独复验。</td></tr><tr><td><a href="https://arxiv.org/html/2612.18101v1#S4.SS5">线上表 IV</a></td><td>五天，两组各占高德首页 9% 流量；实验组在现有通道上加 CEMA-2B。卡片点击/曝光 +2.94%，点击过卡片的用户/曝光用户 +2.25%，人均卡片点击 +2.51%，信息流 DAU +2.39%，均为相对提升且显著；人均卡片曝光 −0.42% 不显著。</td><td>证据支持新增通道的整体影响，不能归给某个训练任务，也不是 GMV、订单或导航转化结论。</td></tr></tbody></table>
+<p><strong>证据等级：高（在首页笔记推荐场景内）。</strong> 论文给出了线上基线、组别、周期和分母，并报告三个月全量服务。未公开受试人数、区间估计及对不同城市、渠道或新旧用户的完整切片。实验组特有曝光的较高 CTR 是同组内观察，不能当成另一项随机试验。未见过的笔记曝光占比从 96.5% 到 97.7%，是增加 1.2 个百分点，不代表新客留存。线下会话相关性和线上卡片点击也都不能直接替代购买意图。</p>
+<h2 id="5-我的判断外卖先测跨店召回有没有带来可履约的新供给">5. 我的判断：外卖先测跨店召回有没有带来可履约的新供给</h2>
+<p>可先测一个窄问题：在用户浏览某店或某菜后，加入按“消费场景”连接的跨店候选，是否比只按同店、同类目或历史共点覆盖得更好。不要把地点近似当可送达；营业、配送范围、预计送达和售罄都按请求时快照过滤。</p>
+<p>按时间切开训练、验证、测试，锁定选择规则后用未来日志回放。三组固定候选总量、下游排序、资格判定和延迟预算：现有召回、加只学图文语义的一路、加经行为对齐的一路。先按城市、新商家与跨店场景看可履约候选覆盖、未来下单商家的增量命中和重复率；再做单独随机分流，以<strong>完成订单/合格会话</strong>为主，守住取消率、履约时长和 p95。若只涨点击，完成订单不涨，或新增名单被履约过滤吃掉，就不推广；这比把高德的卡片 CTR 直接外推到外卖更能检验方法价值。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div></div><div><a href="/posts/paper-digest/2026-12-13/meta-surrogate-bbo-2612-15966/"><span>更早一篇 →</span><strong>Meta 广告排序调参：离线代理拟合得更准，为什么未必更会挑优化器？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
