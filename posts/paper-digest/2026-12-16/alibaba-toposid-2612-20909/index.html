@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="阿里与浙大用协同和属性图对齐生成式召回的语义 ID，生产试验隔离换码方案。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-16/alibaba-toposid-2612-20909/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="阿里 TopoSID：把协同和属性关系写进语义 ID，广告召回能学到什么？ · Indigo"><meta property="og:description" content="阿里与浙大用协同和属性图对齐生成式召回的语义 ID，生产试验隔离换码方案。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-16/alibaba-toposid-2612-20909/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-16T00:00:00.000Z"><title>阿里 TopoSID：把协同和属性关系写进语义 ID，广告召回能学到什么？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>阿里 TopoSID：把协同和属性关系写进语义 ID，广告召回能学到什么？</h1><p class="article-description">阿里与浙大用协同和属性图对齐生成式召回的语义 ID，生产试验隔离换码方案。</p><div class="article-meta"><time datetime="2026-12-16T00:00:00.000Z">2026.12.16</time><span>·</span><span>约 7 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-为什么先动-tokenizer">1. 为什么先动 tokenizer？</a><a href="#2-把多跳关系变成监督而不是服务依赖">2. 把多跳关系变成监督，而不是服务依赖</a><a href="#3-离线语义码有改进但不是每行都赢">3. 离线：语义码有改进，但不是每行都赢</a><a href="#4-生产结果及证据边界">4. 生产结果及证据边界</a><a href="#5-我的判断本地供给的相关得先过时间和地理">5. 我的判断：本地供给的“相关”得先过时间和地理</a></nav></details></aside><article class="prose article-body"><p><a href="https://arxiv.org/html/2612.20909v1">原文（arXiv:2612.20909v1）</a> · 2026-12-13（UTC）提交，12-15 列入 arXiv 公告 · 浙江大学与阿里巴巴合著，正文确认使用阿里广告内部数据和现网对照。</p>
+<p><strong>先看图 2、表 2 和线上实验小节。</strong> TopoSID 改的是生成式召回的商品编码：不只要求每个 item 的语义 ID 能重建自身表示，还要求不同 item 的编码保留协同与属性关系。在线保持召回系统其他组件不变，对照原有 MMQ 编码，作者报告广告收入相对 +1.77%、GMV +4.64%。这不是把生成式召回替换了原广告系统的收益，也不是加一个实时图模型的收益。</p>
+<h2 id="1-为什么先动-tokenizer">1. 为什么先动 tokenizer？</h2>
+<p>在生成式召回中，商品或广告被映射为一串离散 token（SID），用户历史也用这些码表示，生成模型逐位输出目标 item 的 SID。量化器若只最小化重建误差，就只知道“这个广告的语义和图像能不能重建”，没有直接奖励它和同一批用户常交互的其他广告有相近编码。反过来，仅靠共现的二元监督也会把关系抹平：共享一个买家和共享一批多个路径能连接的买家，不一定应有同样的关系强度。属性与行为也不总一致，分两张图更容易定位哪种信息在起作用。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>用户历史与商品属性 → 用户—item 图、item—属性图</span></span>
+<span class="line"><span>                         ↓ 离线构图，训练时只为批内商品对算目标相似度</span></span>
+<span class="line"><span>原商品表示 → 量化器 → SID 码本向量拼接 → 与图相似度对齐</span></span>
+<span class="line"><span>                  ↓ 输出更新版 SID → 同结构的序列生成召回，在线不遍历图</span></span></code></pre>
+<h2 id="2-把多跳关系变成监督而不是服务依赖">2. 把多跳关系变成监督，而不是服务依赖</h2>
+<p><a href="https://arxiv.org/html/2612.20909v1#Sx3">§3 图与损失</a>。行为图中 item 与交互用户连边；属性图中 item 与类目、品牌等属性值连边。以两个商品 x、y 为例，比较各自走 k 步能落到哪些节点及次数：同一个终点如果分别出现 3 次和 1 次，重合只计 1 次。归一化这种多重集合重叠得到一阶至多阶的相似度，再按非负权重 αk 加权。高阶有时只是在重复低阶的共同邻居，所以论文用“纯阶”版本：只有上一阶尚未与对方重合的终点继续扩展，减少重复计算同一股信号。定理讨论的是走步计数与图卷积邻域传播之间的联系，不是说该得分等价于任意有参数的 GNN。</p>
+<p>每个 item 的 L 层码字向量分别取出再拼接；两个拼接向量的余弦记作 S_SID，和对应图的目标相似度对齐。容忍边界 ε 内不罚，偏差超出才加回归惩罚。总训练目标是原量化损失加 λ_cf 乘行为图对齐项，加 λ_attr 乘属性图对齐项；两个 λ 控制取舍，不是线上权重。工业配置公开为 8 层、每层 300 个码字、最高 4 跳、批大小 512，行为与属性损失权重各 0.6 与 0.4。按用户组织批次，提高同批内有关系的 item 对密度；不是遍历全库任意两件商品，也不是以曝光未点全部充作负样本。</p>
+<p><a href="https://arxiv.org/html/2612.20909v1#Sx4.T1">表 1</a> 的工业数据来自 2025 年 10 月至 2026 年 3 月，列出约 3,510 万用户、4,810 万 item、57 亿交互、平均序列长 128。附录 C.2 又写约 3,000 万用户、4,000 万广告；论文未解释两种口径差异，不能把它们当作两个实验样本。论文交代保留会话历史用于下一物品生成，未披露可独立重建的工业切分完整日界及构图剔除规则；规模不替代对时间泄漏的检查。</p>
+<h2 id="3-离线语义码有改进但不是每行都赢">3. 离线：语义码有改进，但不是每行都赢</h2>
+<p><a href="https://arxiv.org/html/2612.20909v1#Sx4.T2">表 2</a> 同时给公开 Amazon-M2 和工业数据，比较同 tokenizer 主干加不加拓扑。下面是工业集，按表格显示口径：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>对照</th><th align="right">R@10</th><th align="right">NDCG@10</th></tr></thead><tbody><tr><td>RQ-VAE → 加 TopoSID</td><td align="right">21.44 → 22.12</td><td align="right">15.35 → 15.78</td></tr><tr><td>MMQ → 加 TopoSID</td><td align="right">20.23 → 21.44</td><td align="right">14.81 → 15.34</td></tr><tr><td>PSRQ → 加 TopoSID</td><td align="right">21.51 → 22.02</td><td align="right">15.42 → 15.88</td></tr></tbody></table>
+<p>MMQ 的 R@10 增加 1.21 点，按基线换算约 +6.0% 相对改善，不是线上 ROI 的解释。公开集用 RQ-VAE 作底座时，CAT-ID2 的 R@10 为 10.15，高于 TopoSID 的 9.64；不过后者的 NDCG@10 为 5.68，高于 5.17。召回更多与把命中放得更靠前并非同一目标，重建误差、码本使用率也不一定随召回同时改善。</p>
+<p><a href="https://arxiv.org/html/2612.20909v1#Sx4.T3">表 3 消融</a>：工业 MMQ 的完整 R@10 为 21.44；去行为图得 21.23，去属性图得 21.35，去高阶得 21.37。公开 Amazon-M2 的 PSRQ 同指标从 21.33 降到 19.43（去高阶），说明高阶信息的边际价值不应从一个数据域照搬到另一个。</p>
+<h2 id="4-生产结果及证据边界">4. 生产结果及证据边界</h2>
+<p><a href="https://arxiv.org/html/2612.20909v1#Sx4.SSx3">线上小节</a>：作者称试验为 2026 年 5 月 4 日至 14 日的 10 天，使用 10% 现网流量并按正交哈希分流。对照是 REG4REC + MMQ SID；实验将 MMQ SID 换成加 TopoSID 的版本，称其他组件相同。广告收入 +1.77%、ROI +2.90%、GMV +4.64% 均是作者报告的相对变化，p &#x3C; 0.05。未披露桶内比例、绝对基线、置信区间或完整指标归因口径；作者报告没有额外推理延迟，但未给端到端 p95/p99、更新码本时的切换成本和增量编码开销。<strong>证据：高</strong>（真实生产对照，公开幅度和试验安排）；只能说这次换码方案有收益，不能拆出某张图各贡献多少。</p>
+<h2 id="5-我的判断本地供给的相关得先过时间和地理">5. 我的判断：本地供给的“相关”得先过时间和地理</h2>
+<p>历史高共购的店可能今天都打烊，属性相近的两店可能不在同一个配送圈。离线严格在切分点之前构图，比较同骨干、码本容量、训练预算、候选数与解码束宽下的原 SID、只加属性、完整拓扑；将旧客、新店、稀疏商圈单列，业务资格过滤完全一致。线上固定排序与展位，主指标用合格会话完成订单，监测取消、履约、冷启动曝光、p99 和换码失败。若提升只出现在热门商家且挤掉新店，或 Recall 提升但完成订单不增，不支持把改动全量推广。</p>
+<p><a href="/posts/paper-digest/">返回论文日报目录</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div></div><div><a href="/posts/paper-digest/2026-12-16/google-aira-2612-19625/"><span>更早一篇 →</span><strong>Google AIRA：广告标题先离线生成，线上为什么不能只挑点击率最高的？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

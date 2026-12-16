@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Google 商品广告离线生成标题、按查询簇压缩候选，并控制在线选最大 pCTR 带来的偏差。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-16/google-aira-2612-19625/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Google AIRA：广告标题先离线生成，线上为什么不能只挑点击率最高的？ · Indigo"><meta property="og:description" content="Google 商品广告离线生成标题、按查询簇压缩候选，并控制在线选最大 pCTR 带来的偏差。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-16/google-aira-2612-19625/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-16T00:00:00.000Z"><title>Google AIRA：广告标题先离线生成，线上为什么不能只挑点击率最高的？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>Google AIRA：广告标题先离线生成，线上为什么不能只挑点击率最高的？</h1><p class="article-description">Google 商品广告离线生成标题、按查询簇压缩候选，并控制在线选最大 pCTR 带来的偏差。</p><div class="article-meta"><time datetime="2026-12-16T00:00:00.000Z">2026.12.16</time><span>·</span><span>约 7 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-业务位置一个-sku-可以有不同卖点但不能有不同事实">1. 业务位置：一个 SKU 可以有不同卖点，但不能有不同事实</a><a href="#2-离线把成本花在三处提示词事实和候选压缩">2. 离线把成本花在三处：提示词、事实和候选压缩</a><a href="#3-把三个实验拆开看才知道挑最高分哪里出问题">3. 把三个实验拆开看，才知道“挑最高分”哪里出问题</a><a href="#4-我的判断标题候选多不是默认好事">4. 我的判断：标题候选多不是默认好事</a></nav></details></aside><article class="prose article-body"><p><a href="https://arxiv.org/html/2612.19625v1">原文（arXiv:2612.19625v1）</a> · 2026-12-12（UTC）提交，12-15 列入 arXiv 公告 · 作者来自 Google。</p>
+<p><strong>先看系统图和表 5。</strong> AIRA 改的是商品广告展示哪条标题，而不是生成或改写商家商品，也不是把大模型放进拍卖链路。离线先生成和审核，线上把少量变体与商家原题一起排；只最大化预测点击率时，高估的变体更容易赢，并伴随快速退出增加。Google 用独立随机试验验证了候选扩容的影响，以及引入落地页体验分的选择器；精确商业涨幅和流量未公开。</p>
+<h2 id="1-业务位置一个-sku-可以有不同卖点但不能有不同事实">1. 业务位置：一个 SKU 可以有不同卖点，但不能有不同事实</h2>
+<p>同一商品搜“防水徒步鞋”和搜“宽楦徒步鞋”，标题可以突出不同属性；前提是属性都能从目录验证。直接对每次拍卖调用大模型，会把延迟和文本审查绑进关键路径；即使文本提前生成，把几十个候选都交给线上排序器也吃掉尾延迟预算。商家原标题一直在最后的候选里，模型只有给改写更高分时才用它。论文覆盖美国、英国、加拿大、澳大利亚、新西兰五个英语市场、数百万商品及数十亿曝光；这些是部署规模，不是一个随机实验的样本量。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>商家目录与历史查询/点击 → 离线生成标题池 → 事实审核，保留原题</span></span>
+<span class="line"><span>历史查询聚类＋历史曝光回放 → 商品×意图簇的短名单 → KeyVal</span></span>
+<span class="line"><span>在线精确查询 → 微簇/父簇/商品全局回退 → 短名单与原题同台打分</span></span></code></pre>
+<h2 id="2-离线把成本花在三处提示词事实和候选压缩">2. 离线把成本花在三处：提示词、事实和候选压缩</h2>
+<p><a href="https://arxiv.org/html/2612.19625v1#S4">§4、表 1–2</a>。多智能体辩论（MAD）发生在优化提示词时，不是每次线上或每个商品都做辩论。经提出、反驳与验证后，产物是一份静态提示词；生产用较小模型单路径生成约 30 条。历史样本中，用固定线上 pCTR（预测点击率）排序器回放，定义某标题的预测提升为（新标题 pCTR − 原标题 pCTR）/ 原标题 pCTR；用旧四路径大模型系统的提升作 1.00 倍，新方案为 2.00 倍。两者使用相同曝光历史、候选聚合和短名单长度。这是两个系统的代理指标对比，不是同一模型只换提示词，也不是实际 CTR 翻倍。目录级 accelerator-hours 下降 97.5%，来源包含小模型与四次调用并成一次；不能归功于辩论单项。</p>
+<p><a href="https://arxiv.org/html/2612.19625v1#S5">§5、表 3</a> 的质量门控针对数量、适配型号、品牌等可核对事实。Teacher 对样本用 4 至 100 种排列配置投票，清晰样本提前停；约 1 亿训练样本和 100 万留出样本由其打标，训练小型学生评审器。这里正例是违规候选，不是高点击标题。按部署阈值，1 万条同分布评估上学生整体召回 95%、精确率 16%，严重错误在同分布及分布外测试上观察到召回 100%；吞吐是最初前沿评审器的 146 倍。高召回和低精确率意味着会多拦一些无害标题，测得 100% 不证明线上永不漏检。作者没有公开生成器训练切分；这里是提示词优化和评审器蒸馏，不应把曝光回放冒写成生成模型的训练标签。</p>
+<p><a href="https://arxiv.org/html/2612.19625v1#S6">§6、表 4</a>。PASS 针对已有数百条历史查询的商品，结合历史共点击和语义等信息做层次聚类。异步回放用历史线上特征对“商品×查询簇”评分，挑前 k 个存入低延迟 KeyVal。服务时微簇命中 50.0%、父簇 27.4%、商品默认簇 16.1%，合计是合格机会中 93.5% 有生成短名单；其余 6.5% 回原题。拿到名单不代表使用生成标题，最后还要用当前的完整查询重算。论文说线上扩大到几十个候选会跨过内部尾延迟门槛，且未见用户指标显著改善；没有披露毫秒值。冷启动商品也不能凭短名单的整体命中率判断覆盖。</p>
+<h2 id="3-把三个实验拆开看才知道挑最高分哪里出问题">3. 把三个实验拆开看，才知道“挑最高分”哪里出问题</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>证据与对照</th><th>结果</th><th>正确解释</th></tr></thead><tbody><tr><td>历史回放，单路径 MAD 对比旧四路径</td><td>原题基准上的预测提升是旧方案 2.00 倍</td><td>固定评估打分器，不是线上收益</td></tr><tr><td>随机扩容标题池，服务和打分栈不变</td><td>从两组各自的生成标题赢家里看，扩大池的校准误差为参考组 2.0 倍</td><td>改了数量和组成，不能单归因于数量，也不是全流量的误差倍数</td></tr><tr><td>五臂随机选择器，与 pCTR-only 共用对照</td><td>池内相对 pLPE 方案降低偏差与短点击增量</td><td>实验验证选择器取舍，不证明标题单独提高成交</td></tr></tbody></table>
+<p><a href="https://arxiv.org/html/2612.19625v1#S7">§7 和表 5</a> 还报告一个观察性数字：生成标题赢家的校准误差是保留原题时的 2.9 倍。这个分组是模型选出来的，不是随机人群，和上表 2.0 倍分母不同。直觉是：每种标题的分数都带误差，挑最大值会偏向真实效果较高的候选，也偏向偶然被高估的候选；组内候选越多，越有机会遇到后一种极值。</p>
+<p>五臂中四个处理分别考虑 pCTR 与落地页体验概率 pLPE 的相加、相乘、一般非线性组合，以及按商品候选池相对比较。最终部署后者；pCTR 的选择偏差接近零，pLPE 校准偏差小幅增加。总点击和长点击相对仅原题基线仍有显著收益，但全球部署不是随机留出，正文明确把总体观察结果写成运营结果；不能把它套到五臂结果、归到一个模块或转译成订单增长。<strong>证据：中</strong>（真实生产和随机比较，但周期、有效样本、商业涨幅、流量和最终公式未充分披露）。</p>
+<h2 id="4-我的判断标题候选多不是默认好事">4. 我的判断：标题候选多不是默认好事</h2>
+<p>可在外卖列表先做一个窄测试：仅用审核过的同店同菜短标题，商家原题总在池中；严禁把已下架规格、过期优惠或不可靠到达时间写进变体。用较早日志建候选，封存后续时段检验校准和审核，随机试验时固定商品、位置、候选池和服务预算，比较原题、只取 pCTR 最大、再加购后质量约束三组。以合格会话完成订单为主，看短停留、误导反馈、付后取消、履约与 p99。若点击涨但完成订单不增，或吸引点击的文案让用户更常退回，就不把这个离线分数当上线依据。</p>
+<p><a href="/posts/paper-digest/">返回论文日报目录</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-16/alibaba-toposid-2612-20909/"><span>← 更新一篇</span><strong>阿里 TopoSID：把协同和属性关系写进语义 ID，广告召回能学到什么？</strong></a></div><div><a href="/posts/paper-digest/2026-12-16/kuaishou-figen-2612-22932/"><span>更早一篇 →</span><strong>快手 FiGen：不拆双塔，怎样让短视频粗排看到一对多的匹配意图？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
