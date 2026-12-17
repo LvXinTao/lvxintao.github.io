@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="CoinMeta 用真实资讯平台日志建立时间切分的新闻推荐基准，并把点击排序和下游回放分开评估。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-17/coinmeta-w3alpha-2612-23017/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="CoinMeta W3α：资讯推荐点得准，能不能证明它对后续决策更有用？ · Indigo"><meta property="og:description" content="CoinMeta 用真实资讯平台日志建立时间切分的新闻推荐基准，并把点击排序和下游回放分开评估。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-17/coinmeta-w3alpha-2612-23017/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-17T00:00:00.000Z"><title>CoinMeta W3α：资讯推荐点得准，能不能证明它对后续决策更有用？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>CoinMeta W3α：资讯推荐点得准，能不能证明它对后续决策更有用？</h1><p class="article-description">CoinMeta 用真实资讯平台日志建立时间切分的新闻推荐基准，并把点击排序和下游回放分开评估。</p><div class="article-meta"><time datetime="2026-12-17T00:00:00.000Z">2026.12.17</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-业务瓶颈新闻的相关性有过期时间">1. 业务瓶颈：新闻的相关性有过期时间</a><a href="#2-如何构造样本如何隔绝未来信息">2. 如何构造样本，如何隔绝未来信息</a><a href="#3-排序改善和模拟结果各自能说什么">3. 排序改善和模拟结果各自能说什么</a><a href="#4-我的判断可以借这套口径测带时效的本地推荐">4. 我的判断：可以借这套口径测带时效的本地推荐</a></nav></details></aside><article class="prose article-body"><p><a href="https://arxiv.org/html/2612.23017v1">论文原文（2612.23017v1）</a> · 12-16 列入 arXiv 公告（v1 文首日期 2026-10-07） · CoinMeta 和多所高校合著。作者从 CoinMeta 后端取得匿名交互和资讯，按平台内部发布状态过滤；不是用公开的企业数据集代替工业参与。</p>
+<p><strong>先看表 3、表 4 和图 4。</strong> 这篇论文主要交付一个基准，而不是一个已经上线并带来商业收益的排序器。它把两件事拆开：历史上能否预测用户点击，以及把推荐资讯转成固定格式的信号后，下游模拟决策会不会改变。前者是真实行为的离线预测，后者是策略回放；后者不能证明更高的点击 AUC 会带来实际回报，更不是投资建议。</p>
+<h2 id="1-业务瓶颈新闻的相关性有过期时间">1. 业务瓶颈：新闻的相关性有过期时间</h2>
+<p>资讯平台的用户可能点一条刚发布的行业新闻，也可能收藏后面要查的内容。两种行为的时效和用途并不相同。论文据后台日志建立用于排序的新闻与曝光数据，再单独构造可观察时间内的决策信息。其业务价值在于数据和评估接口：只优化点击排序时，对后续任务的影响没有真正测过。它没有披露在线排序链路、平台 DAU 或服务资源；不能用四年语料和活跃样本数反推出上线规模。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>CoinMeta 后端新闻及匿名曝光/行为 → 清洗和时间切分</span></span>
+<span class="line"><span>训练期用户历史与文章文本 → 不同排序基线 → 测试期点击排序</span></span>
+<span class="line"><span>推荐列表＋出版时间 → 截止当时的可见文章 → 固定情绪摘要</span></span>
+<span class="line"><span>市场信息能否看到摘要 → 同一模拟器做成对回放（非现网）</span></span></code></pre>
+<h2 id="2-如何构造样本如何隔绝未来信息">2. 如何构造样本，如何隔绝未来信息</h2>
+<p><a href="https://arxiv.org/html/2612.23017v1#S3.SS2">§3.2、表 2</a>：窗口是 2022 年 1 月 1 日至 2026 年 1 月 1 日，语料有 732,526 篇、9,732 位活跃用户；收藏记录 189,368，点赞 61,102，行为类型单独存储。收藏多于点赞可以作为研究动机，不等于收藏就产生了决策价值。点击排序源自带时戳的匿名曝光日志，论文把时间顺序前 80% 用作训练，随后 10% 验证，最后 10% 测试。样本标记用于划分训练/验证/测试，不是三档相关性标签。比较模型家族时关注同一时序协议；论文未建立线上曝光的随机性，不能把历史未点或负例的分布当作反事实。</p>
+<p><a href="https://arxiv.org/html/2612.23017v1#S3.SS3">§3.3</a> 为从排序到下游结果增加一个固定桥梁。若在时点 t，只有已经发布且仍落在过去 24 小时内的推荐文章能进入信息集；过期或未来文章不喂给代理。FinBERT 把每篇文章映射为正、负、中性情绪概率，方向可看作正类概率减负类概率。文章级结果汇总为列表的方向、分歧、强度、多空平衡及极端性，再映射成同结构的文字备忘录。这样“有无备忘录”是两臂输入差异；不是为每个排序模型重新挑一套最有利的交易规则。任意复现仍应确认推荐列表和用户历史也只由当时已知数据构成，文章时间过滤只是防止前视偏差的一环。</p>
+<h2 id="3-排序改善和模拟结果各自能说什么">3. 排序改善和模拟结果各自能说什么</h2>
+<p><a href="https://arxiv.org/html/2612.23017v1#S4.SS3">表 3/§4.3</a> 中，互动序列模型、新闻专用模型与大模型基线同台比较：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>离线模型</th><th align="right">AUC</th><th align="right">NDCG@10</th><th align="right">Recall@50</th></tr></thead><tbody><tr><td>SASRec</td><td align="right">0.582</td><td align="right">0.445</td><td align="right">0.512</td></tr><tr><td>PLM-NR</td><td align="right">0.655</td><td align="right">0.548</td><td align="right">0.622</td></tr><tr><td>Prompt4NR</td><td align="right">0.672</td><td align="right">0.575</td><td align="right">0.652</td></tr><tr><td>GPT4Rec</td><td align="right">0.685</td><td align="right">0.592</td><td align="right">0.648</td></tr></tbody></table>
+<p>GPT4Rec 在多数指标上领先，但 Recall@50 不是第一；排序靠前和大候选集覆盖有取舍。图 4 将无训练互动文章单独拿出来：SASRec、NRMS、GPT4Rec 的 AUC 依次是 0.508、0.612、0.658。这支持文本在新闻冷启动中的价值，不表示引入大模型后一定改善线上时效或延迟。这里是模型间比较，不是同一骨干逐模块消融。</p>
+<p><a href="https://arxiv.org/html/2612.23017v1#S4.SS4">表 4–5/§4.4</a> 的主要七天回放比较给同一模拟策略提供或不提供新闻摘要，其他技术输入与执行约束固定。作者报告主窗口五种虚拟画像、合计 30 个配对试验；收益变化随窗口及画像明显波动，连方向也并不一致。举例来说，主窗口里激进型画像的差异为 −2.59 个百分点；更换市场窗口后，表 5 中一个窗口的总体差异仅 +0.32 个百分点。三天窗口是七天的重叠前缀，不能当作完全独立证据。回放假设费用与滑点，不是真实填单，不证明有可交易收益；该消融是比较“有无资讯信号”，没有检验逐个换推荐排序器后的下游收益。<strong>证据有限</strong>：真实平台历史日志与模拟，不是实际交易、现网 A/B 或用户效用调查。</p>
+<h2 id="4-我的判断可以借这套口径测带时效的本地推荐">4. 我的判断：可以借这套口径测带时效的本地推荐</h2>
+<p>以外卖门店短期活动为例，固定展示位、候选和排序预算，在当时营业、可配送、未售罄的候选中，比较原序列排序与一条加入内容时效信号的排序。候选生成、曝光和商品状态日志都按事件时间回放，封存末段工作日和周末，离线同时看点击质量与完成订单对应候选的保留率；用随机试验确认每合格会话完成订单，并跟踪活动过期曝光、取消、履约与 p99。若离线点击排序更好、完成订单无提升或过期商品增多，就不支持扩量。迁移的是“把代理指标和真实结果拆开”，不是论文里的金融模拟参数。</p>
+<p><a href="/posts/paper-digest/">返回论文日报目录</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div></div><div><a href="/posts/paper-digest/2026-12-17/dewu-cbo-2612-22992/"><span>更早一篇 →</span><strong>得物 CBO：搜索相关性模型自己查规则，训练时怎样不让长解释抢权重？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

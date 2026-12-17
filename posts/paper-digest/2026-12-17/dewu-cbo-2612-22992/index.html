@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="得物将标注规则放进可交互训练轨迹，按语义单元和有效决策阶段平衡 SFT 与 GRPO 的权重。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-17/dewu-cbo-2612-22992/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="得物 CBO：搜索相关性模型自己查规则，训练时怎样不让长解释抢权重？ · Indigo"><meta property="og:description" content="得物将标注规则放进可交互训练轨迹，按语义单元和有效决策阶段平衡 SFT 与 GRPO 的权重。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-17/dewu-cbo-2612-22992/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-17T00:00:00.000Z"><title>得物 CBO：搜索相关性模型自己查规则，训练时怎样不让长解释抢权重？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>得物 CBO：搜索相关性模型自己查规则，训练时怎样不让长解释抢权重？</h1><p class="article-description">得物将标注规则放进可交互训练轨迹，按语义单元和有效决策阶段平衡 SFT 与 GRPO 的权重。</p><div class="article-meta"><time datetime="2026-12-17T00:00:00.000Z">2026.12.17</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-商品看起来像不等于满足搜索意图">1. 商品看起来像，不等于满足搜索意图</a><a href="#2-规则怎么进训练为什么不进评估">2. 规则怎么进训练，为什么不进评估</a><a href="#3-看离线表时不要把-online-子集当线上实验">3. 看离线表时，不要把 Online 子集当线上实验</a><a href="#4-我的判断先做离线裁判不急着补进在线排序">4. 我的判断：先做离线裁判，不急着补进在线排序</a></nav></details></aside><article class="prose article-body"><p><a href="https://arxiv.org/html/2612.22992v1">论文原文（2612.22992v1）</a> · 12-16 列入 arXiv 公告（v1 文首日期 2026-10-05，不等于公告日期） · 得物与北航、上海交大、UNSW 等合作。正文中的标注规则库、按真实搜索分布构造的离线集以及多位得物作者，构成工业关联；不是仅凭实习署名判断。</p>
+<p><strong>先看图 2、表 2 和表 3。</strong> 训练时模型先给相关性标签，再按阶段挑规则、读返回文本、解释和判定；评估时只生成开头的标签，不查规则。CBO 要解的具体问题是：训练不该仅因为解释很长，或者较难样本要多过一轮判断，就把更多梯度给它。60K 工业离线样本上，完整方案准确率 85.83%、Macro-F1 83.77%，较同类最强结构化训练基线分别提高 1.24、1.53 个百分点。论文没有在线 A/B。</p>
+<h2 id="1-商品看起来像不等于满足搜索意图">1. 商品看起来像，不等于满足搜索意图</h2>
+<p>例如查某品牌鞋，候选却只有相同外观；或顾客明确查鞋，结果是同品牌鞋带。通用语义相似度可能都高，但标注规则可能判部分相关或不相关。把整库塞给模型浪费上下文；外置一套固定规则检索又把“什么情况下该用哪条”留在模型训练之外。论文将三档序数标签写成两步：先判断 High，非 High 再区分 Mid 和 Low。后一阶段只有路径需要时才出现，所以无效阶段不能当成普通训练样本。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>人工 query–item 标签＋业务标注规则 → 教师生成并校验训练轨迹</span></span>
+<span class="line"><span>标签 P → High 阶段（选规则、返回正文、解释、决策）</span></span>
+<span class="line"><span>           若不是 High → Mid 阶段（同样的交互）</span></span>
+<span class="line"><span>结构化 SFT → 分阶段奖励与权重的 GRPO → 评估只输出 P</span></span></code></pre>
+<h2 id="2-规则怎么进训练为什么不进评估">2. 规则怎么进训练，为什么不进评估</h2>
+<p><a href="https://arxiv.org/html/2612.22992v1#S4">§3–4</a> 中规则索引短，环境只返回选中规则的全文。Qwen3.7-Max 合成标签一致的训练轨迹，还要经过 DeepSeek-V4-Flash 检查规则适用性、推理和阶段决策；规则 ID、正文一致性、输出协议和路径则用确定性校验。留下 150K 条做 SFT；RL 使用与 SFT 不重叠的 30K 对，三档各 10K。用冻结 CB-SFT 对额外查询采样六条，要求至少四条有效，且其中有预测正确也有错误。正负来自同一个已经标注的 query–item 对的不同模型作答，不是再去按 CTR 采负商品。</p>
+<p>CB-SFT 把训练 token 按预测 P、规则选择 S、推理 R、决策 D、格式 F 归组。对跨阶段的 S/R/D，权重可理解为 1 /（语义单元数 × 活跃阶段数 × 此阶段该单元 token 数）；不跨阶段的单元没有第二项。这样解释从 15 个 token 变成 150 个，不会凭长度拿走十倍权重；Mid 真实不存在时也不会偷偷稀释 High 的贡献。规则返回文本是环境输入，不是需要模型复述预测的目标。</p>
+<p>CB-GRPO 以同样结构权重处理策略梯度，但先在同一输入的有效作答中，为 P、High、Mid 和格式分别算组内优势；没有可比结果或无奖励变异则该项优势为零。预测 span 用 P 的优势，选规则、解释、决策用各自阶段的优势，格式单独加权；再重标定全批优势绝对量，不改 KL 惩罚。动态采样允许 P 都答错而 High/Mid 有差异的组参与；因此它不是只找“有一个最后标签答对”的样本。评估停止在 P，标签在解释之前：收益是训练中学到的规则判断，不是推理时临时查对应条文，也不保证规则改了无需重训。</p>
+<h2 id="3-看离线表时不要把-online-子集当线上实验">3. 看离线表时，不要把 Online 子集当线上实验</h2>
+<p><a href="https://arxiv.org/html/2612.22992v1#S5">§5、表 1–3</a>。测试三组各 20K 对：General 近似类别均衡，Online 按真实流量标签分布构造（15,994 对完全相关），Hard 包括品牌、类目错配和长尾词；三组彼此及训练集没有完全相同的 QI。未披露按时间、新品牌或同义 query 家族隔离的做法。总体是池化 60K 对统一算分，不是平均三组 F1。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>离线总体</th><th align="right">准确率</th><th align="right">Macro-F1</th></tr></thead><tbody><tr><td>仅标签 SFT，同 180K 对</td><td align="right">84.03%</td><td align="right">81.94%</td></tr><tr><td>结构化 StepGRPO</td><td align="right">84.59%</td><td align="right">82.24%</td></tr><tr><td>完整 CB-GRPO</td><td align="right">85.83%</td><td align="right">83.77%</td></tr></tbody></table>
+<p>Hard 的 Macro-F1 为 75.90%，高于 StepGRPO 的 74.01%；Online 离线子集是 79.79% 对 77.08%。单独 CB-SFT 总体 81.48%/79.22%，还不如只训标签，说明加入结构化解释本身没有确保收益。表 3 关闭动态采样时，完整规则交互为 85.27%/83.09%，移除交互降至 84.20%/81.90%；去阶段均值比完整降 0.53/0.61 点；去语义单元等权降 11.96/21.48 点。不同消融不能加总。训练基座 Qwen3-4B-Instruct-2507、LoRA rank 64，每个 SFT 或 RL run 用 4 张 H20；训练墙时、线上 p99 和全链路吞吐未披露。<strong>证据有限</strong>：真实业务口径下离线分类，不是排序点击、转化或订单提升。</p>
+<h2 id="4-我的判断先做离线裁判不急着补进在线排序">4. 我的判断：先做离线裁判，不急着补进在线排序</h2>
+<p>用外卖搜索的“确切品牌”“指定规格”“只是同类”等场景做离线标注，固定候选、标签协议、模型容量和推理预算，在后续时间窗封存新品牌和新菜单，比较标签 SFT、固定规则提示和 CBO。看长尾/错配切片的误放、误拦、规则更新后漂移及校准；若离线胜出，再把评分作为单独重排特征，以完成订单/合格会话为主，监测点击、取消、履约和 p99。长尾离线优势若在未见菜单消失或误拦导致完成订单下降，不进入在线扩量。</p>
+<p><a href="/posts/paper-digest/">返回论文日报目录</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-17/coinmeta-w3alpha-2612-23017/"><span>← 更新一篇</span><strong>CoinMeta W3α：资讯推荐点得准，能不能证明它对后续决策更有用？</strong></a></div><div><a href="/posts/paper-digest/2026-12-17/kuaishou-gamehook-2612-23903/"><span>更早一篇 →</span><strong>快手 GameHook：个性化游戏广告，为什么只生成开头、不重画玩法？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

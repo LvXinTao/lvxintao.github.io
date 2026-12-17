@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="快手用人群偏好和真人实录约束游戏广告生成，并用点击与有效观看共同训练素材规划模型。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-17/kuaishou-gamehook-2612-23903/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="快手 GameHook：个性化游戏广告，为什么只生成开头、不重画玩法？ · Indigo"><meta property="og:description" content="快手用人群偏好和真人实录约束游戏广告生成，并用点击与有效观看共同训练素材规划模型。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-17/kuaishou-gamehook-2612-23903/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-17T00:00:00.000Z"><title>快手 GameHook：个性化游戏广告，为什么只生成开头、不重画玩法？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>快手 GameHook：个性化游戏广告，为什么只生成开头、不重画玩法？</h1><p class="article-description">快手用人群偏好和真人实录约束游戏广告生成，并用点击与有效观看共同训练素材规划模型。</p><div class="article-meta"><time datetime="2026-12-17T00:00:00.000Z">2026.12.17</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-为什么不直接生成整条广告">1. 为什么不直接生成整条广告</a><a href="#2-训练预测的是人群对脚本的反应不是视频像素">2. 训练预测的是人群对脚本的反应，不是视频像素</a><a href="#3-三套数字对应三种问题">3. 三套数字对应三种问题</a><a href="#4-我的判断转用真实素材约束不转用收益幅度">4. 我的判断：转用真实素材约束，不转用收益幅度</a></nav></details></aside><article class="prose article-body"><p><a href="https://arxiv.org/html/2612.23903v1">论文原文（2612.23903v1）</a> · v1 日期 2026-12-15，12-16 列入 arXiv 公告 · 快手、中国科学技术大学、新加坡国立大学。</p>
+<p><strong>先看图 2 和表 1。</strong> GameHook 把游戏广告拆成“个性化开场”和“真实玩法”两段：前者可以生成，后者从游戏实录找片段。快手团队实质参与人群建模、投放日志和在线验证。这不是给推荐系统换召回或精排模型，而是改变广告系统能向特定人群展示的素材。十天线上试验中，实验组有效观看率相对 +6.740%、点击率 +3.565%；同一论文另有按百分点报告的素材对比，不能混算。</p>
+<h2 id="1-为什么不直接生成整条广告">1. 为什么不直接生成整条广告</h2>
+<p>规则剪辑保留了真实画面，但不容易把同一游戏讲成喜欢解谜、喜欢建造、喜欢对战的不同故事。整条视频生成弹性大，却可能“拍出”游戏里没有的地图、操作或模式。问题不是挑最亮眼的开头，而是能否让开头吸引合适的人，同时让后半段证明广告说的确实在游戏里。对照也有两层：线上主试验对现网编辑/复用素材的混合；自动与人工评估另设规则剪辑和非个性化生成对照。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>历史用户兴趣 → 主题嵌入 → PCA + HDBSCAN → 人群兴趣画像</span></span>
+<span class="line"><span>真实玩法实录 → 带语义与时间戳的素材库</span></span>
+<span class="line"><span>画像＋游戏＋素材库 → 规划脚本 → 生成/核验开场 → 实录拼接</span></span>
+<span class="line"><span>历史投放中点击及有效观看 → 双目标奖励模型 → 更新脚本规划器</span></span></code></pre>
+<h2 id="2-训练预测的是人群对脚本的反应不是视频像素">2. 训练预测的是人群对脚本的反应，不是视频像素</h2>
+<p><a href="https://arxiv.org/html/2612.23903v1#S3">§3 方法</a>。兴趣主题及文字描述用 Qwen3-Embedding-0.6B 编码，再降维聚类。一个人可以属于多个人群；每个人群由语言模型总结成画像，并非在线为每个用户从头渲染。规划代理决定开场、实录与过渡；生成代理先出开场，再由验证与指令修订循环约束；合成代理加入真实片段、配音、转场及字幕。规划的训练先用 GPT-5.6 Sol 生成脚本监督，微调 Qwen3-VL；论文的 GRPO 每个输入抽八个脚本，KL 系数 0.04。后续视频生成、核验和拼接仍是独立阶段，不能把强化学习说成优化整条视频的生成模型。</p>
+<p>奖励模型 URM 用短视频平台真实投放收集的约 1,400 万条交互，输入个人兴趣、结构化脚本和游戏信息，预测点击与有效观看。两个任务按反馈可观测性掩码：有已核验游戏卡曝光的记录才计算点击损失；有效观看需要有效视频曝光或播放记录。因此没有卡曝光不应直接标成未点击负样本。用群画像×游戏对作约 70/15/15 训练、验证、测试切分；同一对不跨集合，但一个用户可进多个群，故不能当作未见用户或未来时间切分。</p>
+<p>对通过检查的脚本 y，奖励直觉是用权重加总预测点击概率与有效观看概率；漏组件、时间戳冲突或实录不相关另受有效性约束。GRPO 把同一输入八个脚本的奖励减组均值、除组内标准差加稳定项，再更新规划策略；固定 URM 直接读脚本，不需先生成八条视频。代价是代理可能高估光看文字很漂亮、渲染后不连贯的脚本。<a href="https://arxiv.org/html/2612.23903v1#A1">附录 A</a> 给了监督口径，未提供整套生成每条成本、上线耗时或现网排序时延。</p>
+<h2 id="3-三套数字对应三种问题">3. 三套数字对应三种问题</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>评估</th><th>对照</th><th>论文结果</th></tr></thead><tbody><tr><td>线上主试验，表 1</td><td>现网编辑/复用为主的游戏视频广告</td><td>EVR +6.740%、CTR +3.565%、游戏 DAU +1.863%、回流游戏设备 +5.760%，均为相对变化</td></tr><tr><td>历史素材对比，表 2</td><td>相比 Video Editing 的基线</td><td>非个性化生成：CTR +2.211 个百分点、EVR −9.993 个百分点；GameHook：分别 +0.132、+3.027 个百分点</td></tr><tr><td>留出交互日志，表 5</td><td>广告内容或用户兴趣单独建模</td><td>两者合用的 URM：点击 AUC 0.7728、有效观看 AUC 0.6939</td></tr></tbody></table>
+<p><a href="https://arxiv.org/html/2612.23903v1#S4.SS2">§4.2</a> 的主试验按设备随机，十天，每组各 10% 流量；论文未披露具体日界、绝对基线、游戏转化归因窗及各臂曝光数。主试验比较的是完整素材方案和现有混合素材，不能把收益拆给开场、玩法实录、用户画像或强化学习。表 2 的口径不同，不应拿它的百分点为主试验反推基线点击率，也不要把它当作同一随机对照的子表。</p>
+<p><a href="https://arxiv.org/html/2612.23903v1#S4">§4.3、§4.5</a> 中，八位专家盲评时，GameHook 的玩法保真胜率对规则剪辑为 61.9%、对非个性化生成为 73.1%；这是视觉评审，不是用户投诉率。联合奖励相对预训练模型的预测 CTR 和 EVR 增长分别 31.82%、24.69%，评估用的是优化时同一个冻结 URM，属于代理分，不能当作线上可实现的增长。论文未报告用户投诉、长期留存或归因之外的增量收入。<strong>证据：高</strong>，有分流明确的生产 A/B；高只适用于整套创意方案的已报告短期指标。</p>
+<h2 id="4-我的判断转用真实素材约束不转用收益幅度">4. 我的判断：转用真实素材约束，不转用收益幅度</h2>
+<p>同一家店的短视频可以区分“快手午餐”和“周末拼单”的开场，但分量、食材、价格和活动时间必须由实际商品素材或结构化目录证实。固定店、商品、排序、展位和服务预算，比较原实录、无群条件开场、群条件开场；统一素材数，用较早时段训练奖励，留出更晚时段及新商家做盲评。上线只在合法合格素材中随机，主指标为完成订单/合格曝光会话，监控误导、快退、取消、履约、p99 与离线生产成本。若多的是误导点击，或者人群个性化不优于固定开场，就不扩。</p>
+<p><a href="/posts/paper-digest/">返回论文日报目录</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-17/dewu-cbo-2612-22992/"><span>← 更新一篇</span><strong>得物 CBO：搜索相关性模型自己查规则，训练时怎样不让长解释抢权重？</strong></a></div><div><a href="/posts/paper-digest/2026-12-16/alibaba-toposid-2612-20909/"><span>更早一篇 →</span><strong>阿里 TopoSID：把协同和属性关系写进语义 ID，广告召回能学到什么？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
