@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Meta GCR 直接在已有候选上做前缀条件化多行为预测，把规则执行融入 GPU 解码图。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-18/meta-gcr-2612-25623/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Meta GCR：重排不再先算一堆列表，而是逐位选择并更新前缀 · Indigo"><meta property="og:description" content="Meta GCR 直接在已有候选上做前缀条件化多行为预测，把规则执行融入 GPU 解码图。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-18/meta-gcr-2612-25623/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-18T00:00:00.000Z"><title>Meta GCR：重排不再先算一堆列表，而是逐位选择并更新前缀 · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>Meta GCR：重排不再先算一堆列表，而是逐位选择并更新前缀</h1><p class="article-description">Meta GCR 直接在已有候选上做前缀条件化多行为预测，把规则执行融入 GPU 解码图。</p><div class="article-meta"><time datetime="2026-12-18T00:00:00.000Z">2026.12.18</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-pointwise-的问题与生成器评估器的折中">1. Pointwise 的问题与生成器—评估器的折中</a><a href="#2-训练的是条件响应不是复刻日志排序">2. 训练的是条件响应，不是复刻日志排序</a><a href="#3-哪些增益真的来自上下文">3. 哪些增益真的来自上下文</a><a href="#4-解码能不能满足尾延迟预算">4. 解码能不能满足尾延迟预算</a><a href="#5-我的判断固定候选验证边际而非全链路改写">5. 我的判断：固定候选，验证边际而非全链路改写</a></nav></details></aside><article class="prose article-body"><p><a href="https://arxiv.org/html/2612.25623v1">原文 2612.25623v1</a> · Meta AI，2026-12-15 v1，12-17 公告。</p>
+<p><strong>先看图 2、表 2 和表 3。</strong> GCR 在 LSR 后从已召回的候选中逐个填位置，每次分数都依赖已填前缀；不靠先生成语义 ID 再取 item。它既替换列表构造方式，又把策略执行提到解码内图。生产试验固定输入候选，播放时长 +0.60%、分享 +2.84%；作者未公开周期和流量，所以有生产证据但不能给出高精度因果范围。</p>
+<h2 id="1-pointwise-的问题与生成器评估器的折中">1. Pointwise 的问题与生成器—评估器的折中</h2>
+<p>用户消费的是一个有顺序的列表。第五个相似菜品的边际价值与第一个不等价，前面展示过的物品可能造成冗余，也可能帮助用户理解后续选项。普通 pointwise ranker 看用户和当前 item，不能直接让当前分数感知前缀；生成器—评估器框架先用扰动/规则出若干列表，再用 listwise evaluator 选一个方案，成本和效果受到生成器覆盖的限制。GCR 用按位置条件化的预测直接选择下一个 item，目标是逐步更新当前策略而不是枚举全部排列。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>用户行为序列和共享特征 → HSTU encoder</span></span>
+<span class="line"><span>LSR top-K 实际候选 → 候选编码</span></span>
+<span class="line"><span>          ↓ 剩余候选 read 用户历史与已选前缀</span></span>
+<span class="line"><span>多行为 MMoE head → 业务目标/规则打分 → 选下一项</span></span>
+<span class="line"><span>追加到前缀并更新缓存 → 重复至 slate 完成</span></span></code></pre>
+<h2 id="2-训练的是条件响应不是复刻日志排序">2. 训练的是条件响应，不是复刻日志排序</h2>
+<p><a href="https://arxiv.org/html/2612.25623v1#S4">§3–4</a>。编码器用 HSTU 对用户交互历史和用户侧 token 做自注意力，解码器既 cross-attend 用户表示，也以 causal mask 读已选位置。排序分数可以理解为每个候选 i 在前缀 O 下的多任务预测向量 p(i|u,O) 经业务目标映射，再执行每步可配置策略，并从剩余集合贪心选最大。硬约束可对不合法 item 掩到负无穷，软约束改变分数。被选 item 离开候选集进入前缀；没有生成库外虚构 item。虽然叫全局优化，实际为逐步条件贪心，不保证求得全局最优排列。</p>
+<p>训练样本是已曝光有序列表，M&#x3C;K，不是在线候选全池。Teacher forcing 使用日志前缀并行预测所有已曝光位置，经多门控专家输出行为头，每个有效任务内平均损失再跨任务相加。这里没有显式训练“从 K 个候选哪一个该下一位”的动作 imitation；预测的是在给定现网前缀后的互动。未曝光物品的反事实 label 不可观察；线上自生成前缀分布与训练不同。封闭候选、短序列和预测型目标缓解分布偏移，并不数学消除未见组合或旧曝光偏差。</p>
+<p>工业数据来自大规模短视频平台，离线持出集数十亿样本，三行为匿名为 A/B/C（此处是任务名，不是随机 A/B）；未公开具体平台名称、行为主键、时间拆分或负采样比。KuaiRand 另用每用户最后 8 个 slate 作测试，1K/27K 测试分别 36,881/1,017,496 次候选曝光。</p>
+<h2 id="3-哪些增益真的来自上下文">3. 哪些增益真的来自上下文</h2>
+<p><a href="https://arxiv.org/html/2612.25623v1#S5.SS2">§5.2、表 1/2</a>。工业离线相对于 pointwise LSR 计算归一化交叉熵 NE（预测交叉熵除以标签先验的熵，越低越好），报告相对变化：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>任务</th><th align="right">首位</th><th align="right">2–5 位置</th><th align="right">第 5 位之后</th><th align="right">整体</th></tr></thead><tbody><tr><td>A</td><td align="right">−0.13%</td><td align="right">−0.47%</td><td align="right">−0.92%</td><td align="right">−0.58%</td></tr><tr><td>B</td><td align="right">−0.09%</td><td align="right">−0.41%</td><td align="right">−0.73%</td><td align="right">−0.48%</td></tr><tr><td>C</td><td align="right">−0.19%</td><td align="right">−1.08%</td><td align="right">−1.97%</td><td align="right">−1.31%</td></tr></tbody></table>
+<p>作者在 §5.1 明确说明专有数据的离线、线上指标做过轻微保密扰动，保留变化方向，并非可复算的精确生产数字；公开 KuaiRand 未改动。第一个位置也有改善，说明解码层和更丰富交互与上下文混在一起；后位置提升更大支持上下文解释，不是隔离模块的消融。公开 KuaiRand 设参数、FLOPs、数据相同的 HSTU 和 GCR 只换候选 attention mask。27K 点击 AUC 从 0.7517→0.7525，长播从 0.7603→0.7614，但评论从 0.8543→0.8528，主页访问亦下降。公开集并非所有行为都赢，且使用同一指定随机种子和一 epoch。</p>
+<p>线上对照是已有多生成器加 listwise evaluator，而非离线 LSR。固定 LSR 的 top-K，完整重排路径替换后播放时长 +0.60%、播放次数 +0.23%、转发 +2.84%、关注 +4.85%（论文报告显著的相对变化）。周期、分流、基数及置信区间未披露。对照的 evaluator 用列表聚合标签和不同数据管道，不能用前表 NE 直接评价它。<strong>证据中</strong>：有线上 A/B 但关键试验细节有限。</p>
+<h2 id="4-解码能不能满足尾延迟预算">4. 解码能不能满足尾延迟预算</h2>
+<p><a href="https://arxiv.org/html/2612.25623v1#S4.SS5">§4.5 和表 3</a>。原实现吞吐远低于既有生产重排。GPU 内按步执行策略，避免 CPU 往返；缓存用户交叉注意力和已选前缀 KV；跨请求 batching（以最大片数或等待时长为限）；按需求长度选择不同的静态解码图；提前编译图，规则条件张量 mask 化并对候选数设编译上界。累计相对朴素 GCR QPS：KV ~2×，再 batching ~3.4×，再动态分页 ~5.4×，再编译 ~10×。不是各项相乘，也不是生产基线 10 倍。作者仅说在同配置、流量形状下回到与旧重排可比吞吐并满足要求，未给绝对 QPS、p99、GPU 型号。前缀过长还会增加逐位错误累积，应把请求长度作为服务参数而非固定最大值。</p>
+<h2 id="5-我的判断固定候选验证边际而非全链路改写">5. 我的判断：固定候选，验证边际而非全链路改写</h2>
+<p>针对外卖 feed 固定召回、硬履约约束、精排分数和候选规模，先取早期日志训练两个相同容量模型，仅改变前缀 mask；封存后期日志，评估同口味重复、跨品类互补、首屏多样性和有明确意图时的相关性。然后在现网只换重排策略、固定首屏位数，随机以完成订单/合格请求及会话为主，结合取消、配送时长、商家覆盖、p99 和 QPS。若只有更高多样性和播放式指标、订单无变化，或解码长度上升使请求超预算，就不扩大前缀。真实供给可行性先于模型分数。</p>
+<p><a href="/posts/paper-digest/">返回论文日报目录</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-18/booking-stochastic-gsp-2612-26479/"><span>← 更新一篇</span><strong>Booking.com 随机 GSP：只在接近打平时探索，怎样记录可用的反事实日志？</strong></a></div><div><a href="/posts/paper-digest/2026-12-18/tencent-recformer-2612-26106/"><span>更早一篇 →</span><strong>腾讯 RecFormer：12K 长序列怎样与千维非序列特征一起 Scaling？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

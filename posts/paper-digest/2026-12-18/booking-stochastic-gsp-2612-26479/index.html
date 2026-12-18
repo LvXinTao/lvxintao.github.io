@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Booking.com 用相对分数扰动和可计算的位置概率做广告探索，比较回放估计成本和均匀随机的差异。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-18/booking-stochastic-gsp-2612-26479/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Booking.com 随机 GSP：只在接近打平时探索，怎样记录可用的反事实日志？ · Indigo"><meta property="og:description" content="Booking.com 用相对分数扰动和可计算的位置概率做广告探索，比较回放估计成本和均匀随机的差异。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-18/booking-stochastic-gsp-2612-26479/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-18T00:00:00.000Z"><title>Booking.com 随机 GSP：只在接近打平时探索，怎样记录可用的反事实日志？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>Booking.com 随机 GSP：只在接近打平时探索，怎样记录可用的反事实日志？</h1><p class="article-description">Booking.com 用相对分数扰动和可计算的位置概率做广告探索，比较回放估计成本和均匀随机的差异。</p><div class="article-meta"><time datetime="2026-12-18T00:00:00.000Z">2026.12.18</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-拍卖数据为何不天然支持新排序评估">1. 拍卖数据为何不天然支持新排序评估</a><a href="#2-相对扰动与绝对扰动">2. 相对扰动与绝对扰动</a><a href="#3-真实日志中的回放对比">3. 真实日志中的回放对比</a><a href="#4-我的判断先用安全近邻探索诊断位置偏差">4. 我的判断：先用安全近邻探索诊断位置偏差</a></nav></details></aside><article class="prose article-body"><p><a href="https://arxiv.org/html/2612.26479v1">原文 2612.26479v1</a> · Booking.com，2026-12-16 v1，12-17 公告；WSDM 2027 与 ECIR 2027 Industry Day accepted talk。</p>
+<p><strong>先看式 (1)–(3)、图 1、表 1。</strong> 这是工业广告排序的探索机制与评估论文，不是一个新的 CTR 模型。让历史全部按照旧预估最优排序，会使落选者的真实曝光表现不可知；粗暴均匀抽样则有机会成本。Booking.com 用相对随机扰动让接近打平的候选更容易交换位置，并给出可计算的展示概率和配套临界定价。其 1 亿场现网拍卖回放里，约 1.55% 位置改变时预计收入差 −0.003%；这是模型推算，不是线上实测亏损。</p>
+<h2 id="1-拍卖数据为何不天然支持新排序评估">1. 拍卖数据为何不天然支持新排序评估</h2>
+<p>设候选 i 的 bid 为 b_i，旧模型预估用户行动概率为 p_i；确定性质量加权 GSP 按 s_i=b_i p_i 分配位置，胜者按后一个竞争对手分数确定最低所需价格（另有 reserve price）。日志里看到靠前 item 点击更多，可能因为它本身更好，也可能仅因为位置显眼。新模型想把旧排序边缘落选 ad 放入首位，但没有相应的曝光记录。反事实 IPS 要求新策略会选择的事件在行为策略下有非零概率并能估计该概率；有支持不等于有限样本里有足够覆盖。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>候选出价 × 生产行动概率 → 正分数 s</span></span>
+<span class="line"><span>每候选一次噪声 → 按扰动后分数排序 → 临界价格 / 底价</span></span>
+<span class="line"><span>                  └ 位置或前缀曝光概率 → exploration logging</span></span>
+<span class="line"><span>旧拍卖日志回放 → 估计改变位置的比例、预期点击和收入</span></span></code></pre>
+<h2 id="2-相对扰动与绝对扰动">2. 相对扰动与绝对扰动</h2>
+<p><a href="https://arxiv.org/html/2612.26479v1#S2">§2</a>。加性方案用 s_i + G_i，G_i 为 Gumbel 噪声，同样绝对扰动在低分拍卖中更强；自适应版本尝试按质量尺度调节。Fréchet 方案令扰动后分数为 s_i Z_i，Z_i 独立，累积分布 F(z)=exp(−z^(−α))（z>0）。两候选相对胜负取决于 s_i/s_j，α 越大越接近原排序。所有候选 s 同时乘一个正常数，不改变位置分布。直观上，分值 1.0、0.99 的候选比 1.0、0.01 更容易互换，避免让明显落后者大量挤掉胜者。</p>
+<p>令 W_i=s_i^α。原文把随机排序转写为指数时钟竞赛：每个候选的时间 (s_i Z_i)^(−α) 是 rate W_i 的指数变量，取时间最小者。某个排列前缀的概率就是依次选择时 W_i/剩余 W 之和的乘积，等价 Plackett–Luce。这提供记录/计算 item-position propensity 的基础，也说明 α 太高时尾部概率可能极小，IPS 权重随之变大。对新策略大幅改变排名的场景，局部探索未必可用。</p>
+<p>临界价格必须使用同一组噪声，否则改变 allocation 却仍用旧规则定价可能损坏激励。对于当前位置胜者 i 与下一竞争者 j，价格取 max(reserve, s_j Z_j/(p_i Z_i))；这相当于保持噪声固定时使 i 不落到后方的最小出价。论文的激励结论限定为在单次实现条件下的 value maximizer（价值最大化并满足 ROI），不是 GSP 对任意利润最大化竞价者都策略无关，更不是长期竞价市场的均衡结论。</p>
+<h2 id="3-真实日志中的回放对比">3. 真实日志中的回放对比</h2>
+<p><a href="https://arxiv.org/html/2612.26479v1#S3">§3，表 1</a>：1 亿场生产拍卖、2 亿已分配位置；每个扰动策略 7 种强度，均匀 ε-greedy 4 种。未披露日志具体日期、地域或候选数分布。回放预测基于生产 p_i 和位置模型，计算预期点击与收入；不是重新训练预估器，也没有真实反事实用户反馈。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>机制</th><th align="right">分配位置上的广告改变比例</th><th align="right">预计收入相对变化</th><th align="right">预计点击相对变化</th></tr></thead><tbody><tr><td>Gumbel</td><td align="right">1.79%</td><td align="right">−0.003%</td><td align="right">−0.002%</td></tr><tr><td>Adaptive Gumbel</td><td align="right">1.48%</td><td align="right">−0.003%</td><td align="right">−0.014%</td></tr><tr><td>Fréchet</td><td align="right">1.55%</td><td align="right">−0.003%</td><td align="right">−0.002%</td></tr><tr><td>ε-greedy</td><td align="right">1.70%</td><td align="right">−1.108%</td><td align="right">−0.539%</td></tr></tbody></table>
+<p>这组强度的探索量相近但不完全相同；不能当作严格逐项等探索量的 A/B。ε-greedy 均匀打乱容易让远离边界的竞争者被选中，触发底价的方式与扰动不同。最强试验强度的 Fréchet 在 19% 位置发生变化时，作者报告 65–75% 被置换曝光来自相邻位置，独立获胜广告的增幅仅 0.2%；因此“换位多”和“让更多商家进入胜者集合”是两件事。论文验证了计算的 item-position propensity 与模拟分配频率一致；未报告 p95/p99、日志规模增加、真实 A/B，也未实际验证使用这些 propensity 训练新模型的收益。</p>
+<p><strong>证据有限</strong>：Booking.com 真实生产拍卖日志与理论推导，收益/损失用旧 p_i 的模型回放；旧预测器参与原排序，可能系统性高估重分配损失，真实点击或商家行为未观测。若后续采用，应测试事件级权重尾部、有效样本量及选中位置概率校准。</p>
+<h2 id="4-我的判断先用安全近邻探索诊断位置偏差">4. 我的判断：先用安全近邻探索诊断位置偏差</h2>
+<p>可在非广告外卖推荐的合格商家中限定评分接近的候选、固定首屏及履约硬过滤，回放比较原排序、接近平分的局部随机和同探索强度均匀探索。封存后期样本并记录每次展示概率、候选与约束、实际履约，先检查旧策略支持范围与 IPS 有效样本量，再经审批用小流量随机收集数据；主指标完成订单/会话，护栏取消、配送时长、商家曝光和 p99。广告价格机制需要另行验证合规和商业约束；非广告不应照搬付费定价。如果候选覆盖不足，只能说局部策略可评估，不应承诺新模型全局离线收益。</p>
+<p><a href="/posts/paper-digest/">返回论文日报目录</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-18/apple-music-relevance-gate-2612-26242/"><span>← 更新一篇</span><strong>Apple Music 搜索：用户口味只能在查询意图允许的范围内加分</strong></a></div><div><a href="/posts/paper-digest/2026-12-18/meta-gcr-2612-25623/"><span>更早一篇 →</span><strong>Meta GCR：重排不再先算一堆列表，而是逐位选择并更新前缀</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
