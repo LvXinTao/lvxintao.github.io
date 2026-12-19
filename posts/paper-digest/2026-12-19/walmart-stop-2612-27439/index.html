@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="59.85M 沃尔玛样本，和 CGC 整体接近；GMV MAE 相对单任务 +1.35% vs CGC +2.22%，不是线上 GMV 增长。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-19/walmart-stop-2612-27439/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="沃尔玛 STOP：多任务共享不一定越多越好，用正交子空间控制冲突 · Indigo"><meta property="og:description" content="59.85M 沃尔玛样本，和 CGC 整体接近；GMV MAE 相对单任务 +1.35% vs CGC +2.22%，不是线上 GMV 增长。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-19/walmart-stop-2612-27439/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-19T00:00:00.000Z"><title>沃尔玛 STOP：多任务共享不一定越多越好，用正交子空间控制冲突 · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>沃尔玛 STOP：多任务共享不一定越多越好，用正交子空间控制冲突</h1><p class="article-description">59.85M 沃尔玛样本，和 CGC 整体接近；GMV MAE 相对单任务 +1.35% vs CGC +2.22%，不是线上 GMV 增长。</p><div class="article-meta"><time datetime="2026-12-19T00:00:00.000Z">2026.12.19</time><span>·</span><span>约 5 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-共享参数的两种干扰">1. 共享参数的两种干扰</a><a href="#2-方法流程">2. 方法流程</a><a href="#3-数据与训练">3. 数据与训练</a><a href="#4-离线效果生产日志没有压倒性改进">4. 离线效果：生产日志没有压倒性改进</a><a href="#5-上线及我的判断">5. 上线及我的判断</a></nav></details></aside><article class="prose article-body"><p>原文：<a href="https://arxiv.org/abs/2612.27439">STOP: Sparse Task-Orthogonal Projections for Controlled Sharing in Multi-Task Recommendation</a>，<a href="https://arxiv.org/html/2612.27439v1">v1 全文</a>。Walmart Global Tech，12 月 16 日提交、18 日公告。真实电商日志，证据有限（仅离线）。先读 §4、表 3–5、表 7。</p>
+<h2 id="1-共享参数的两种干扰">1. 共享参数的两种干扰</h2>
+<p>在 CGC/PLE，任务专属 expert 及共享 expert 读同一个 embedding。任务梯度可能在共享 embedding 的任意方向相互抵消；softmax gate 对所有专家有严格正权重，样本量大的 CTR 梯度会持续训练 shared expert，即使转化/GMV 需要不同特征。STEM 通过每任务独立 embedding 限制冲突，但大表成本上升且共享专家仍可能受干扰。STOP 保留单表，不是把全部任务变独立，而是控制允许发生冲突的位置。</p>
+<h2 id="2-方法流程">2. 方法流程</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>类别字段 → 单 embedding 表 e</span></span>
+<span class="line"><span> → 学习联合正交 basis → shared subspace U_s / task-private U_t</span></span>
+<span class="line"><span> → task expert(z_s,z_t) + shared expert(stopgrad? 仅 shared 写入)</span></span>
+<span class="line"><span> → sparsemax gate 选择专家 → 各 task tower → loss</span></span></code></pre>
+<p>精确地说，设 U_s、U_t 是互相正交的基矩阵。投影 P_s=U_s U_s^T，P_t=U_t U_t^T，任务输入 x_t=(P_s+P_t)e，保持原维数；任务分支的梯度对 e 属于 span(U_s,U_t)。不同任务 t/u 的 private basis 正交，因此内积的非零冲突只能发生在共享空间：g_t·g_u = g_{t,s}·g_{u,s}（固定单样本、经任务分支的梯度；不是整网所有参数的定理）。共享专家输入 u=P_s e+stopgrad((I−P_s)e)，前向实际读完整 e，反向仅共享方向。作者训练共同正交 basis，而不是事后对梯度投影；共享 rank r_s 是可以调节的容量，若太小可能无法正迁移，太大又接近原 CGC。数值特征在训练集拟合标准化，绕过任务投影，所以不能把定理推广到这些路径。</p>
+<p>Sparsemax(z)=argmin_{p≥0,Σp=1}||p−z||²；小于阈值的专家权重恰为零。稀疏任务仍可使用共享专家，而大任务不强制经过每一共享专家。与 softmax 相比，它有硬零但可能让专家训练样本不足。各任务二分类 BCE，GMV 回归损失，联合 min Σ w_t L_t；公有数据 w=1，工业设置固定权重。具体工程 orthonormal 参数化参见 §4，定理约束的是 embedding 方向而不是业务指标之间因果关系。</p>
+<h2 id="3-数据与训练">3. 数据与训练</h2>
+<p>QK-Video CTR 子集约100万人、1.2亿曝光，保留全部点击曝光并每个点击抽2个非点击，形成 86.64M 样本，随机 8:1:1；KuaiRand-1K 七任务（点击、赞、踩、评论、转发、长看、进主页），按时间 8:1:1；Walmart 内部 59.85M 样本、点击/转化/app visit/GMV 四任务，8:1:1，具体期段和切分是否按时间未披露。每个比较使用 3 seed，公共集合 AdamW、5 epoch 按验证损失选；工业调参用验证集。不同样本构造使离线校准不能直接跨数据集比较。</p>
+<h2 id="4-离线效果生产日志没有压倒性改进">4. 离线效果：生产日志没有压倒性改进</h2>
+<p>表5，各项为相对单任务模型的变化（%），AUC 越高、MAE 越低越好。绝对 AUC/方差未披露。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>模型</th><th align="right">click AUC</th><th align="right">conversion AUC</th><th align="right">visit AUC</th><th align="right">GMV MAE</th><th align="right">参数相对 CGC</th></tr></thead><tbody><tr><td>CGC</td><td align="right">+0.16</td><td align="right">−0.03</td><td align="right">+0.02</td><td align="right">+2.22</td><td align="right">100</td></tr><tr><td>PLE</td><td align="right">−0.07</td><td align="right">+0.04</td><td align="right">+0.04</td><td align="right">+1.95</td><td align="right">121.1</td></tr><tr><td>STEM</td><td align="right">+0.14</td><td align="right">+0.03</td><td align="right">−0.02</td><td align="right">+3.64</td><td align="right">375</td></tr><tr><td>STOP-Sparse</td><td align="right">+0.17</td><td align="right">+0.03</td><td align="right">+0.04</td><td align="right">+1.35</td><td align="right">100.7</td></tr><tr><td>STOP-Soft</td><td align="right">+0.13</td><td align="right">+0.02</td><td align="right">+0.05</td><td align="right">+1.47</td><td align="right">100.7</td></tr></tbody></table>
+<p>STOP 不能宣称所有指标胜 PLE、甚至 GMV MAE 仍弱于单任务，但以接近 CGC 成本取得相似/更好多任务结果。公开 KuaiRand 平均 AUC 较 CGC +0.89 点，多一层 PLE +0.55 点（多18% 参数），稀有行为受益较大。QK-Video 第二层 PLE无增益而正交方案改善；稀疏 gate 不一定额外提升。消融 STOP-Soft 在两公开集也胜 CGC，说明投影不是仅靠 gate 的效应；论文 gradient cut 等分析是单样本/离线诊断，不能断言整个部署梯度都没有冲突。</p>
+<h2 id="5-上线及我的判断">5. 上线及我的判断</h2>
+<p>模型结构不需要每任务复制大表，但正交投影和 sparsemax 有实际算量；本文未报告生产 p95、GPU 资源、线上 A/B、业务指标。单层结构的梯度性质不能直接外推到 PLE 多层堆叠（作者也列未来工作）。可在外卖 CTR/CVR/完成履约任务比较 CGC、STEM、STOP-soft、STOP-sparse，固定输入、label 归因窗、采样、权重与训练预算；封存下一周标签成熟数据，分曝光少的新店和稀有转化切片，记录校准和每任务 loss、高低频梯度内积、专家使用率及参数/在线延迟。在线主指标完成订单/eligible session，取消、履约、p95 护栏。若稀有任务涨而主要目标退化或 expert 饥饿导致不稳，应调 r_s 或退回 soft gate，不能把离线 AUC 当订单增量。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-19/pinterest-vlm-cross-encoder-2612-27420/"><span>← 更新一篇</span><strong>Pinterest 搜索：让视觉大模型教交叉编码器识别复杂意图</strong></a></div><div><a href="/posts/paper-digest/2026-12-18/apple-music-relevance-gate-2612-26242/"><span>更早一篇 →</span><strong>Apple Music 搜索：用户口味只能在查询意图允许的范围内加分</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

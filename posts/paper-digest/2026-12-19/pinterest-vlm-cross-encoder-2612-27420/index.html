@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="两个月每组约1250万用户，完整模型搜索收藏 +5.4%、长点击 +3.3%；复杂查询高相关 sDCG +6.43%（短期实验）。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-19/pinterest-vlm-cross-encoder-2612-27420/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Pinterest 搜索：让视觉大模型教交叉编码器识别复杂意图 · Indigo"><meta property="og:description" content="两个月每组约1250万用户，完整模型搜索收藏 +5.4%、长点击 +3.3%；复杂查询高相关 sDCG +6.43%（短期实验）。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-19/pinterest-vlm-cross-encoder-2612-27420/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-19T00:00:00.000Z"><title>Pinterest 搜索：让视觉大模型教交叉编码器识别复杂意图 · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>Pinterest 搜索：让视觉大模型教交叉编码器识别复杂意图</h1><p class="article-description">两个月每组约1250万用户，完整模型搜索收藏 +5.4%、长点击 +3.3%；复杂查询高相关 sDCG +6.43%（短期实验）。</p><div class="article-meta"><time datetime="2026-12-19T00:00:00.000Z">2026.12.19</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-问题相关性分数不是最终点击率">1. 问题：相关性分数不是最终点击率</a><a href="#2-数据流及监督">2. 数据流及监督</a><a href="#3-学生没有在线读原图">3. 学生没有在线读原图</a><a href="#4-部署与性能取舍">4. 部署与性能取舍</a><a href="#5-实验离线与线上拆开">5. 实验：离线与线上拆开</a><a href="#6-局限与我的判断">6. 局限与我的判断</a></nav></details></aside><article class="prose article-body"><p>原文：<a href="https://arxiv.org/abs/2612.27420">VLM-Guided Cross-Encoders for Scalable Search Relevance</a>，<a href="https://arxiv.org/html/2612.27420v1">全文 v1</a>，Pinterest Inc.，12 月 16 日提交、18 日公告，作者注明 KDD 2027 ADS。证据高：用户随机线上实验、长期行为指标、明确生产成本。先读图 1、表 3/5/6。</p>
+<h2 id="1-问题相关性分数不是最终点击率">1. 问题：相关性分数不是最终点击率</h2>
+<p>Pinterest 搜索召回 2,000–3,000 个 Pin，排序和 blending 都消费语义相关性分数。峰值约万次查询/秒（§3.4），不能为每个候选调用视觉大模型。旧方案用文本教师（图像转 caption）监督双编码器 DCNv2 学生。若查询“蓝色带金属细边的眼镜”，caption 丢掉细边或颜色对应的部位，旧教师根本看不到；双塔独立压缩文本，进一步限制了词间绑定。新方案改变相关性模型而不替换召回、参与度模型和融合框架。</p>
+<h2 id="2-数据流及监督">2. 数据流及监督</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>人标 + 少量 GPT-5 标签 → Qwen3-VL-4B 教师（图像、查询、文本）</span></span>
+<span class="line"><span>搜索日志 query-Pin 对 → 教师五档概率 → CE 学生 + 结构化特征</span></span>
+<span class="line"><span>Pin token 离线存 KV | query token 在线算一次</span></span>
+<span class="line"><span>→ 拼接 → GPU 批量相关性打分 → 原排序 / blending</span></span></code></pre>
+<p>教师样本约 80 万，3.75% 为补充低资源地区覆盖的 GPT-5 标签。学生每轮使用 14 天日志、日采约 600 万对；标签不是点击，而是教师 L1–L5 软分布。具体曝光负例抽样策略及日志日历边界未披露。人标评估约 12 万对，与教师训练样本不相交，每地区抽 2,000 查询，并按相关等级分层，另有英语复杂查询。分层人标集合不是实际曝光分布。教师标签评估另从日志抽样。</p>
+<p>教师依据当前 query、图片、标题、描述、收藏板标题及历史高互动 query，冻结视觉塔和对齐层、LoRA 微调语言端，在五个输出数字 token 上取 softmax：p_l = exp(z_l)/Σ_j exp(z_j)。不生成长解释；单 token 限制解码、Ray/vLLM 批处理、CPU 预取图片。学生用交叉熵 H(p_teacher,p_student)，保留“边缘相关”和“完全不相关”的区别，而非把最大概率档变成硬标签。训练教师报告 8 A100。</p>
+<h2 id="3-学生没有在线读原图">3. 学生没有在线读原图</h2>
+<p>交叉编码器把 [CLS] query [SEP][SEP] Pin-text [SEP] 一起送入多语 MiniLM，双向注意力可识别属性绑定。Pin-text 包括生成 caption、标题、描述、board 及历史高互动 query。学生同时保留 PinCLIP 视觉特征及原稀疏、稠密、词法、行为等结构化特征，经 DCNv2 cross layer+MLP，与 CE 表征融合后输出五档 logits。图像信息不是凭空恢复：只有 caption、视觉 embedding 或结构化信号包含的证据才可能学到。因此教师直接看图和学生联合编码是不同作用，不能简单归功于 CE。</p>
+<h2 id="4-部署与性能取舍">4. 部署与性能取舍</h2>
+<p>每个 Pin 每日离线 CPU 分词并缓存，在线 query 一次分词供所有候选共享，重复 query 也可缓存。注意：分词可缓存，不等于可缓存 query-conditioned transformer 表征。向量化拼序列、构造 mask 避免 CPU/GPU 同步，适配 CUDA Graph。固定 query 16 tokens，抽样仅 0.13% 超长；总长 50，6 层上线。FP8 主要量化线性层，最终 head BF16；代表批次延迟最多降 11.94%，生产整体约降 10%（§3.4）。</p>
+<p>表 2（batch=128，模型级而非端到端）：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>学生</th><th align="right">教师标签 RMSE</th><th align="right">batches/s</th></tr></thead><tbody><tr><td>无 CE</td><td align="right">0.521</td><td align="right">1465.0</td></tr><tr><td>6 层 50 tokens</td><td align="right">0.487</td><td align="right">182.1</td></tr><tr><td>6 层 100 tokens</td><td align="right">0.463</td><td align="right">83.0</td></tr><tr><td>12 层 200 tokens</td><td align="right">0.430</td><td align="right">17.0</td></tr></tbody></table>
+<p>50-token 不如 100-token 精确，但吞吐超过两倍。附录 A.4 同机饱和压测（L40S）相关性+参与度服务 p90 增加约 5ms，峰值吞吐降 16%；生产扩容约 15% 保持 p90 不超过 30ms。不能把单模型吞吐的巨大损失理解为全检索栈同幅下降。</p>
+<h2 id="5-实验离线与线上拆开">5. 实验：离线与线上拆开</h2>
+<p>表 1 人标：全视觉文本教师相比 XLM-R-large caption 教师，accuracy 相对 +6.3%、RMSE −16.6%、QWK +5.6%。只文本 Qwen +3.5% accuracy、只图 +3.1%；说明两种模态互补，并非换骨干所有收益都来自图片。
+表 3 人标复杂查询：旧模型 accuracy .693/RMSE .404，CE only .704/.387，VLM only .708/.379，完整 .714/.364。保持学生架构、样本、目标相同仅改变教师模态，text-only teacher+CE 为 .701/.388；完整教师增益说明直接视觉监督在蒸馏后仍有价值。</p>
+<p>线上 §4.3 用户随机，训练窗口、数据量、结构化特征、召回和融合等相同。短期评估抽美国一般 5,000、复杂 2,000、国际五区 10,000 查询。sDCG@8 = Σ l_k/log2(1+k) / Σ 5/log2(1+k)；b5 仅把 L5 计作正项并固定理想分母，避免某组没有优质候选仍归一化出高分。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>表 5，相对旧线上学生</th><th align="right">一般 b5-sDCG</th><th align="right">复杂 b5-sDCG</th></tr></thead><tbody><tr><td>CE only</td><td align="right">+1.28%</td><td align="right">+2.94%</td></tr><tr><td>VLM only</td><td align="right">+2.21%</td><td align="right">+4.11%</td></tr><tr><td>组合</td><td align="right">+3.08%</td><td align="right">+6.43%</td></tr><tr><td>复杂组组合 95% CI [4.96%,7.91%]；不是 CTR 或成交。短期周期、流量占比未披露。</td><td align="right"></td><td align="right"></td></tr><tr><td>表 6 两个月每组约 1,250 万用户，完整模型对旧学生：搜索曝光 +2.3%、Repins +5.4%、Closeups +3.8%、长点击 +3.3%、商品收藏 +5.7%、至少一个强成功行为的 session 比率 +0.3%（全部相对，显著）。未披露订单或收入。不能归因为单教师，亦不应把曝光增长造成的行为总量变化当成每曝光率。</td><td align="right"></td><td align="right"></td></tr></tbody></table>
+<h2 id="6-局限与我的判断">6. 局限与我的判断</h2>
+<p>高证据等级只对应搜索相关性及行为，非通用推荐收益。教师判断受文本缺失、同源行为偏差、局部视觉属性及地域语言影响；短序列会删掉描述末端。模型上线成本是真实扩容。可在外卖有明确菜品/口味意图的搜索或推荐场景测试：同候选及实时营业、配送范围，固定 CTR/CVR、融合权重和预算，A 旧相关性、B 大模型离线标签双塔、C 同标签小 CE；按请求时点切分并独立人工标注“菜品+规格+忌口”等组合。主指标 eligible session 完成订单，护栏缺货/退款、p95、低曝光商家覆盖。若相关性评分涨而订单不涨或费用不可承受，则不采用全量 CE；优先仅用于复杂意图。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-19/meta-structure-before-scale-2612-27648/"><span>← 更新一篇</span><strong>Meta Structure Before Scale：同一模型，行为序列怎么写比加长更重要？</strong></a></div><div><a href="/posts/paper-digest/2026-12-19/walmart-stop-2612-27439/"><span>更早一篇 →</span><strong>沃尔玛 STOP：多任务共享不一定越多越好，用正交子空间控制冲突</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

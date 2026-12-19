@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="滚动补录：动态画像 CTR +1.96%；另一组策略实验 OneGoal 比 SFT CTR +4.55%，不改候选排序。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-19/kuaishou-onegoal-2612-19085/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="快手 OneGoal：广告画像持续更新，怎样把整体点击反馈分给创意策略？ · Indigo"><meta property="og:description" content="滚动补录：动态画像 CTR +1.96%；另一组策略实验 OneGoal 比 SFT CTR +4.55%，不改候选排序。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-19/kuaishou-onegoal-2612-19085/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-19T00:00:00.000Z"><title>快手 OneGoal：广告画像持续更新，怎样把整体点击反馈分给创意策略？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>快手 OneGoal：广告画像持续更新，怎样把整体点击反馈分给创意策略？</h1><p class="article-description">滚动补录：动态画像 CTR +1.96%；另一组策略实验 OneGoal 比 SFT CTR +4.55%，不改候选排序。</p><div class="article-meta"><time datetime="2026-12-19T00:00:00.000Z">2026.12.19</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-不是广告-ranker而是个性化广告内容生产">1. 不是广告 ranker，而是个性化广告内容生产</a><a href="#2-策略学习分配信用而不是训练生产工具">2. 策略学习：分配信用而不是训练生产工具</a><a href="#3-实验画像与策略分别比较">3. 实验：画像与策略分别比较</a><a href="#4-局限与我的判断">4. 局限与我的判断</a></nav></details></aside><article class="prose article-body"><p>原文：<a href="https://arxiv.org/abs/2612.19085">OneGoal: Personalized Short Video Ad Creation Aligned with Business Goals</a>，<a href="https://arxiv.org/html/2612.19085v1">全文 v1</a>。快手团队及北航，arXiv 页面标 v1 11 月 9 日提交，12 月公告窗口发现，滚动补录。中等证据：真实广告创意随机试验，但周期、流量和样本规模未公布。与 GameHook 是不同论文，勿合并两者指标。先读图 1、表 2/3、附录 B。</p>
+<h2 id="1-不是广告-ranker而是个性化广告内容生产">1. 不是广告 ranker，而是个性化广告内容生产</h2>
+<p>过去广告生成可一次写脚本/视频，但受众兴趣会变化，并且整段视频一次 CTR 无法定位哪条卖点、开场或表现形式发挥作用。OneGoal 在原产品及广告位选择后随机给符合条件请求分配创意，学习受众画像与创意规划。它不改召回候选池、不以新的素材排序器抢曝光，生产效果只能归因到素材策略。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>历史观看及反馈 / 描述 / 代表帧 → 更新受众画像</span></span>
+<span class="line"><span>画像 + 商品真实信息 + 可用素材/约束 → 8B 策略生成器</span></span>
+<span class="line"><span>→ 固定视频生产 Agent → 创意 → 广告随机反馈</span></span>
+<span class="line"><span>→ 整体业务奖励及局部表达信用分配 → 策略训练</span></span></code></pre>
+<p>画像不是上一个时刻的所有历史重读：递归更新时输入旧画像、近期视频描述及反馈统计，视觉证据 VSS 补充表达方式、内容与表现风格。比较冻结初始历史画像、更新无 VSS、全量视觉更新。画像预测验证采用固定 Qwen3-VL-Embedding-2B 编码画像 p 与视频 v，MLP 接 [p,v,|p−v|] 输出 z；BPR loss −E log σ(z⁺−z⁻)，未来观察到的偏好与较弱反馈构成配对，不把未曝光视频默认负例（§4.2）。时间上画像先于评估 cutoff，用户分区不交叉、受众成员固定，候选与标签相同，防止教师或 evaluator 变化伪造效果。</p>
+<h2 id="2-策略学习分配信用而不是训练生产工具">2. 策略学习：分配信用而不是训练生产工具</h2>
+<p>初始 Qwen3-VL-8B 以 100K Claude Opus 4.8 生成并验证的 context-strategy 对进行 SFT。输入含 updated profile、商品属性、资产和资产约束，目标包括创意角度、hook、卖点、营销逻辑、storyboard 及 CTA。固定生产 Agent 负责拆 shot、素材检索、编辑、生成、字幕音轨、审核；RL 只更新策略模型，不能让质量检查或生产资源在组间变化。作者用整条广告观察反馈和对创意表达片段的细粒度信用分配，所谓 Global Broadcast 将整体奖励传播给策略，Span Attribution 则让不同表达片段获得更针对性的训练信号。应把它理解为奖励分解的工程方法，不是每一片段已经通过随机试验获得独立因果效果。§3.2.3 式12–14：全局 R_i=w_b r_bus+w_q(2r_quality−1)，局部 r_it=w_r r_risk+w_n r_nov，Q_it=Σ_{k≥t}r_ik；总 U_i=R_i+λQ_i1。span advantage A_it=(R_i+λQ_it−mean(U))/max(std(U),s_min)，用同一批归一化基线，再进 clipped GRPO+KL；global broadcast 则每 token 用完整 U_i 的归一化优势。局部反馈由完成策略标注而非真实随机拆片。附录 B 报两模型在 8 H200 上训练。</p>
+<h2 id="3-实验画像与策略分别比较">3. 实验：画像与策略分别比较</h2>
+<p>表 2，未来观看预测，固定评价 MLP：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>画像</th><th align="right">UAUC</th><th align="right">NDCG@10</th><th align="right">Recall@2000</th></tr></thead><tbody><tr><td>静态</td><td align="right">.6520</td><td align="right">.5400</td><td align="right">.3900</td></tr><tr><td>动态无 VSS</td><td align="right">.6621</td><td align="right">.5700</td><td align="right">.4120</td></tr><tr><td>全动态</td><td align="right">.6674</td><td align="right">.5928</td><td align="right">.4323</td></tr></tbody></table>
+<p>动态与视觉分别有增益；这是固定 evaluator 的未来离线观察，不是广告点击或成交增长。</p>
+<p>表 3，真实 CTR = valid clicks / valid impressions：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>实验</th><th>配置</th><th align="right">CTR</th><th align="right">相对</th></tr></thead><tbody><tr><td>A</td><td>静态</td><td align="right">3.125%</td><td align="right">baseline</td></tr><tr><td>A</td><td>动态</td><td align="right">3.186%</td><td align="right">+1.96%</td></tr><tr><td>B</td><td>动态 + SFT</td><td align="right">3.186%</td><td align="right">baseline</td></tr><tr><td>B</td><td>动态 + Global RL</td><td align="right">3.275%</td><td align="right">+2.80%</td></tr><tr><td>B</td><td>OneGoal</td><td align="right">3.331%</td><td align="right">+4.55%</td></tr></tbody></table>
+<p>A 保持 SFT 策略、商品事实、素材与执行工作流，CVR +0.99%、CTCVR +2.97%（相对）；B 独立 A/B/n，相同动态画像，两个 RL 策略同初始化及优化预算，固定生产 Agent。资格及商品广告位先决定，再随机创意、不重排；固定用户分桶、最终试验和 RL 流量隔离。两个 3.186% 即使相同也不能凭此连乘收益，且 B 只明确报告 CTR。表 4 Global→Span：质量评分 3.62→3.70、风险比例 8.3%→6.7%、新颖性 3.41→3.68；这些不是订单或风险实际发生率。未给曝光绝对量、周期、随机流量份额及置信区间；作者附录称这些从真实 serving logs 记录，但本文未列具体值。附录 C 抽 500 视频人工评估，生产成功率 99.8% 不代表所有视频合规或真实成交。</p>
+<h2 id="4-局限与我的判断">4. 局限与我的判断</h2>
+<p>画像和素材会随时间漂移；视频生成可能偏好夸张表达、引发点击后落差。视频生产成本及 GPU 时长、刷新频率、最终 serving p95 尚未充分披露。仅 CTR 无法证明有效转化提升，和固定排名结合的收益边界也很关键。外卖场景若测试同商家多张素材/短视频，不要把“先吸引后落差”当成收益。先锁定商品事实、店铺营业、库存价格及配送承诺，固定商品及位置策略，比较静态画像、动态画像、同动态画像下 SFT vs 信用分解创意。按时间和店铺隔离测试，主指标完成订单/session，关注点击后退出、取消退款、投诉、素材审核率、延迟与生产成本；若 CTR 上升但履约或真实商品体验变差，拒绝全量推广。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-19/etsy-multimodal-relevance-2612-22527/"><span>← 更新一篇</span><strong>Etsy 搜索：三塔学生如何从专家相关性规则学会过滤与排序</strong></a></div><div><a href="/posts/paper-digest/2026-12-19/meta-llm-native-retrieval-2612-27628/"><span>更早一篇 →</span><strong>Meta 生成式召回的三个坑：推理收窄兴趣、时间过期、SID 不断更新</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

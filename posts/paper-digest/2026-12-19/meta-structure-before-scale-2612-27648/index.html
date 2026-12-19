@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="固定约 1B 骨干，最佳图片/视频 exact Recall@400 相对 +69.6%/+32.7%（不同序列变体）。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-19/meta-structure-before-scale-2612-27648/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Meta Structure Before Scale：同一模型，行为序列怎么写比加长更重要？ · Indigo"><meta property="og:description" content="固定约 1B 骨干，最佳图片/视频 exact Recall@400 相对 +69.6%/+32.7%（不同序列变体）。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-19/meta-structure-before-scale-2612-27648/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-19T00:00:00.000Z"><title>Meta Structure Before Scale：同一模型，行为序列怎么写比加长更重要？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>Meta Structure Before Scale：同一模型，行为序列怎么写比加长更重要？</h1><p class="article-description">固定约 1B 骨干，最佳图片/视频 exact Recall@400 相对 +69.6%/+32.7%（不同序列变体）。</p><div class="article-meta"><time datetime="2026-12-19T00:00:00.000Z">2026.12.19</time><span>·</span><span>约 5 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-同一批行为不同语言">1. 同一批行为，不同语言</a><a href="#2-五种序列干预">2. 五种序列干预</a><a href="#3-监督比输入更值得拆开">3. 监督比输入更值得拆开</a><a href="#4-生产边界及我的判断">4. 生产边界及我的判断</a></nav></details></aside><article class="prose article-body"><p>原文：<a href="https://arxiv.org/abs/2612.27648">Structure Before Scale?</a>，<a href="https://arxiv.org/html/2612.27648v1">v1 全文</a>。Meta 团队，12 月 16 日提交、18 日公告，面向 Feed Recommendations 的实质工业研究；Meta 家族日活约 36 亿不是该评估样本数。有限证据：单次运行的离线数据，不是线上收益。重点表 1、§2–4。</p>
+<h2 id="1-同一批行为不同语言">1. 同一批行为，不同语言</h2>
+<p>生成式召回的 SID tokenizer 决定物品身份；而用户历史 serialization 决定哪些行为被模型看到，以及目标预测条件是否可识别。比如同一 post 先浏览再赞，如果只记录 like，丢了时长和先后；如果历史被分成强弱行为而打乱原时序，模型不知道连续兴趣怎样转移。论文不尝试重新设计 SID 或扩大参数，而是固定四 token 层级 SID、约 1B decoder、packed UIH fine-tuning、一轮训练，不先做 SID grounding，分别调整语法、保留事件及监督范围。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>事件 (SID, 时间, 媒体, 动作) → grammar → tokenized UIH</span></span>
+<span class="line"><span>→ 同初始化约 1B decoder → 约束 trie 解码每媒体 400 项</span></span>
+<span class="line"><span>→ 未来互动 exact SID / soft similarity recall</span></span></code></pre>
+<p>Legacy 约 160 events；full 250。具体训练日志量、负采样、时间区间不公开。评估有 79,816 photo viewers 和 79,648 video viewers；事件包含点击、赞、跳过、dwell 与多种观看时长阈值。Exact 要四级 SID 完全匹配；soft 接受 SID 空间相似度最高 0.01% 的候选（99.99 百分位）。先按 viewer macro recall，再以每媒体各事件等权平均计算相对 lift，不是每曝光点击率。</p>
+<h2 id="2-五种序列干预">2. 五种序列干预</h2>
+<p>Time Rec 把行为距锚点的年龄离散成七桶（如 REC_2h）；Elapsed Gap 记录相邻两行为间隔八桶。两个方案保留约160条，向模型明确时间而非仅靠 position。Full 增至 250，再增加媒体标识，等价于学习 p(SID|history,media)，分别按媒体的可行候选 trie 解码。Multi-Action 保留同一 item 上全部动作 tag，使弱信号信息可用但也增加字符串较复杂；弱动作删除对照故意抽掉浅观看的 90%，或者按价值优先填充（含额外深度标记）。Long History 改用按时间桶配额覆盖更久历史。</p>
+<p>表 1 统一相对 legacy 的百分比，必须读全行：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>variant</th><th align="right">photo exact</th><th align="right">video exact</th><th align="right">photo soft</th><th align="right">video soft</th></tr></thead><tbody><tr><td>Time Rec</td><td align="right">+16.0</td><td align="right">+8.1</td><td align="right">+2.0</td><td align="right">−0.3</td></tr><tr><td>Elapsed Gap</td><td align="right">+16.7</td><td align="right">+8.5</td><td align="right">+4.0</td><td align="right">+0.1</td></tr><tr><td>Full no media</td><td align="right">+10.3</td><td align="right">+5.3</td><td align="right">+2.4</td><td align="right">+0.1</td></tr><tr><td>Full + media</td><td align="right">+68.3</td><td align="right">+32.7</td><td align="right">+13.8</td><td align="right">+9.7</td></tr><tr><td>Multi-Action</td><td align="right">+69.6</td><td align="right">+20.4</td><td align="right">+17.4</td><td align="right">+10.0</td></tr><tr><td>Video subsample</td><td align="right">−1.5</td><td align="right">−16.5</td><td align="right">−0.1</td><td align="right">−3.0</td></tr><tr><td>Less video</td><td align="right">+40.3</td><td align="right">−15.3</td><td align="right">+12.9</td><td align="right">+2.0</td></tr><tr><td>Long history</td><td align="right">+64.4</td><td align="right">+29.8</td><td align="right">+14.3</td><td align="right">+9.5</td></tr></tbody></table>
+<p>媒体条件在同 250 条历史上增益最明显；photo exact +69.6 和 video exact +32.7 不来自同一行。Multi-Action soft 最强但 video exact 明显退化，尤其点赞比 Full+media 少 6.46pp。Video subsample 同时涉及长度改变，Less Video 同时改变比例及动作类型，因此不是严格单因素抽样实验。延长到 250 exact 不如 160，在本设定无明显改善，不证明长序列普遍无用。模型可能需要保留浅观看用于背景及连续序列，而不是把不转化事件当噪声。</p>
+<h2 id="3-监督比输入更值得拆开">3. 监督比输入更值得拆开</h2>
+<p>§4 同 histories/order/init/compute，仅停止 replay 老行为 target，loss 只在新事件计算。令 y_t 为目标 SID token，m_t 是新互动 mask，L=−Σ m_t log p(y_t|history prefix)/Σm_t。老事件仍提供注意力上下文。Exact Recall@400 15.45%→20.75%（+5.30pp、+34.30% relative），Soft 61.89%→64.46% (+2.57pp)。这是单独匹配对照，不是表 1 完整 variant 的叠加收益。与同日 Meta IFR 技术报告的 rolling masked update 机制一致但实验不是同一表。</p>
+<h2 id="4-生产边界及我的判断">4. 生产边界及我的判断</h2>
+<p>没有线上部署数据或 A/B，没有 p95、QPS、历史打包的 token 总预算、随机种子方差。因此既不能断言线上 GMV 改善，也不该说变长一定有害。各事件等权会与真实流量/用户价值权重不同，soft SID 相近也不一定业务可替代（如同类店铺超配送范围）。我的判断：用固定历史后缀、SID vocabulary、计算预算和候选过滤，分别测试 elapsed time、媒体类比为餐品/店铺/套餐等 entity type、单行为或全行为标签。训练验证封存时间、按历史长度和最后交易间隔分层，先评 exact/可服务候选 recall、长尾类覆盖；在线完成订单/session、取消、履约和 p95，检验 soft recall 是否只是相似但不可买。若只提高 soft recall 或单一高频餐型，保留现有召回并做多路补充。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-19/meta-slimper-2607-12281/"><span>← 更新一篇</span><strong>Meta SlimPer v2：固定小知识库反复读长历史，新增数月线上证据</strong></a></div><div><a href="/posts/paper-digest/2026-12-19/pinterest-vlm-cross-encoder-2612-27420/"><span>更早一篇 →</span><strong>Pinterest 搜索：让视觉大模型教交叉编码器识别复杂意图</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
