@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="按事件时间切流并双跑；30 天内健康管道 98.5% 的小时检查低于 2% 差异阈值，非排序 A/B。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-20/meta-xstream-ads-ranking-2026-12-14/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Meta 广告排序特征流迁移：怎样切换状态库又不悄悄写错数据？ · Indigo"><meta property="og:description" content="按事件时间切流并双跑；30 天内健康管道 98.5% 的小时检查低于 2% 差异阈值，非排序 A/B。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-20/meta-xstream-ads-ranking-2026-12-14/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-20T00:00:00.000Z"><title>Meta 广告排序特征流迁移：怎样切换状态库又不悄悄写错数据？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>Meta 广告排序特征流迁移：怎样切换状态库又不悄悄写错数据？</h1><p class="article-description">按事件时间切流并双跑；30 天内健康管道 98.5% 的小时检查低于 2% 差异阈值，非排序 A/B。</p><div class="article-meta"><time datetime="2026-12-20T00:00:00.000Z">2026.12.20</time><span>·</span><span>约 7 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-这是排序上游不是排序模型换代">1. 这是排序上游，不是排序模型换代</a><a href="#2-三阶段迁移把错误变成可逆操作">2. 三阶段迁移，把错误变成可逆操作</a><a href="#3-切换要按-event-time不按收到写入的时间">3. 切换要按 event time，不按收到写入的时间</a><a href="#4-正确性比较先检查比的是不是同一个时刻">4. 正确性比较：先检查比的是不是同一个时刻</a><a href="#5-回退有两层停止新写入不等于历史已经修复">5. 回退有两层：停止新写入不等于历史已经修复</a><a href="#6-我的判断">6. 我的判断</a></nav></details></aside><article class="prose article-body"><p>原文：<a href="https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/">From Batch to Streaming: Reusing a Migration Methodology at Meta Scale</a>，Zihao Tao、Morteza Hamzi、Weijia Deng、Brock M、Henry Hu、Jack Hsueh，Engineering at Meta 2026-12-14 首发。滚动补录，官方工程报告，<strong>证据中（生产迁移与一致性实测，非排序 A/B）</strong>。建议读原文的切换时间图、30 天检查散点图和回填图。</p>
+<p>结论：Meta 把数百条广告排序实时特征流的状态从远端 ZippyDB 迁往本机 RocksDB，保留云端周期备份。关键并不是更换数据库，而是在双跑不同步时证明特征没有漏、没有错，并能回退已写入的新结果。</p>
+<h2 id="1-这是排序上游不是排序模型换代">1. 这是排序上游，不是排序模型换代</h2>
+<p>广告模型会读诸如「用户过去一周对这类广告的互动数」等实时特征。XStream 算这些特征要反复访问同一批用户键；原状态在 ZippyDB，读改写需要跨网络，分片还常按峰值预留容量。新架构把热状态放在运行流任务机器的本地 RocksDB，把持久性需求交给周期云备份。原文只描述恢复最近备份，没有公开 checkpoint 间隔、恢复时长或所有流量数字。不要把标题里的“Batch to Streaming”误解为这批特征第一次变成实时：迁移的是<strong>已经在线运行的流式状态</strong>，借用此前批式迁移的方法。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>同一实时事件 → 旧 XStream + ZippyDB → 原特征输出</span></span>
+<span class="line"><span>             → 新 XStream + 本地 RocksDB → 影子输出</span></span>
+<span class="line"><span>             → 暖机、比较、切换 → 新链路写排序特征库</span></span>
+<span class="line"><span>旧链路继续计算并记日志；回退时恢复旧输出并回放修正</span></span></code></pre>
+<p>输入是近期互动等原始事件，处理按窗口聚合，而非训练样本、正负例和标签。旧新输出的语义应一致，模型训练与排名逻辑不该跟着变。如果后续确实有不同特征值，应先诊断数据完整性，不解读为新模型收益。</p>
+<h2 id="2-三阶段迁移把错误变成可逆操作">2. 三阶段迁移，把错误变成可逆操作</h2>
+<p><strong>Shadow。</strong> 两条链路读同一实时输入；旧链路服务生产，新链路独立预热。一周滑窗可能需要完整一周历史才能可比，最长一批约一个月。按预热长度/任务类型分批，先用较小任务探明真实副本容量，预留冗余再扩。重复运行会多占一份计算与存储，回滚备份也消耗容量。</p>
+<p><strong>Reverse shadow。</strong> 新链路接管读者使用的输出库，旧链路仍吃完整事件、记录本应写出的值但不写线上。新链路在生产干净运行约一周后，才进入最后清理。<strong>Cleanup</strong> 销毁旧链路，是流程中不可直接撤销的一步。门槛里还有滞后、写入量与资源检查，不以作业处于 running 作为健康证明。阶段切换有人工批准，工具做前置检查、记录并协调状态，实现重试时确认是否已完成，而不是盲目重复切流。</p>
+<h2 id="3-切换要按-event-time不按收到写入的时间">3. 切换要按 event time，不按收到写入的时间</h2>
+<p>设输出窗口结束的事件时间为 w，迁移边界为 c。旧流写 w≤c，新流写 w≥c；恰好 w=c 两侧有意重叠，安全余量来自两侧以相同事件计算该边界。两条流落后几秒，责任划分也不变。如果用墙钟「12:00 旧流停写」，它可能还在处理 11:59 对应窗口，直接切会丢结果。</p>
+<p>原库按到达顺序覆盖，不按窗口事件版本。举例：新流的 12:01 先落地，旧流的 12:00 随后到达，同一用户键会暂时回到陈旧值。并不是每键严格单调、也不是 exactly-once。原文说明两流的延迟护栏限制空隙，<strong>该用户下一次更新</strong>会从原事件重新计算整个窗口并恢复完整结果；如果不再更新，无法据此推出立刻恢复。可复用的工程假设是输出带事件时间和生产者标识；是否引入 compare-and-set 单调版本需单独验证，不是报告所述已有特性。</p>
+<h2 id="4-正确性比较先检查比的是不是同一个时刻">4. 正确性比较：先检查比的是不是同一个时刻</h2>
+<p>对同用户、近同时点输出的配对才做值比较。若小时内有效配对数达到门槛，定义 mismatch=不同值的配对用户数／有效配对用户数，以 2% 为报警阈值。其余用户用 presence 覆盖，防止只比较双方都写了的键，反而漏掉某个分区完全消失。再用新旧处理延迟和写入量做交叉检查。快速日志保留约 90 分钟细粒度，完整副本晚约两天，故不能无限加宽窗口；稀疏小时应返回“无法判定”，转到完整天或复核此前各天，不能把两个空集合对齐算通过。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>原文检查</th><th align="right">报告结果</th><th>分母</th></tr></thead><tbody><tr><td>30 天健康管道小时级阈值</td><td align="right">98.5% 小时检查低于 2%</td><td>健康管道的小时检查</td></tr><tr><td>同一观测中值吻合</td><td align="right">99.7%</td><td>被比较的用户</td></tr><tr><td>健康典型管道每周精确比较</td><td align="right">99.8%–100%</td><td>每周数千有配对值用户</td></tr><tr><td>其余用户覆盖</td><td align="right">>99.7%</td><td>原管道写出且只验证存在性的用户</td></tr></tbody></table>
+<p>文中一个不健康案例未通过 2% 门槛，不意味着这个阈值在所有业务上灵敏度都足够。时间戳种类、迟到事件及输出目的地因流类型而异，比较法要适配。没有排序 CTR/收入 A/B，未披露存储节省绝对值、总资源/延迟尾部、迁移相关事故率。生产实测支持的是一致性、可回退的工程方向。</p>
+<h2 id="5-回退有两层停止新写入不等于历史已经修复">5. 回退有两层：停止新写入不等于历史已经修复</h2>
+<p>切换前旧链路另存足够一个完整窗口的状态，接管时暂停这份迁移备份。出问题时，先停新链路写入、唤回仍持续计算的旧链路；再从备份重播自切换以来的事件，覆盖新链路写过的结果。旧流下一次正常更新和回填可能都修复某键，修复完成前仍可能读到新链路已写值。新链路在线越久，回填跨度越长。原文未提供恢复 SLA，不要用“一键回退”替代实际量化演习。</p>
+<h2 id="6-我的判断">6. 我的判断</h2>
+<p>适合迁移到分钟级门店曝光或近时段用户行为特征，不宜用同一 2% 阈值处理硬资格。保持排序模型、候选和实时可售条件固定，用封存的历史流与生产影子双跑，注入迟到、乱序、恢复和重复写入，分别按高低流量、时段和区域评估 event-time 配对差异、覆盖、最长陈旧时间、落库 p95 与回填时间。对营业/售罄等硬特征另设更严格错误预算和独立实时校验。切换后主看完成订单/合格会话不退化、取消与超时不恶化；若小流量分区样本不够，保留 no verdict，不允许整体大盘掩盖漏写。只有数据正确性和回退时间都满足，再比较节省的资源是否抵过双跑及值守成本。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-20/amazon-seller-forums-2026-12-14/"><span>← 更新一篇</span><strong>Amazon 卖家论坛：给 6 亿对打分，为什么大模型只读标题？</strong></a></div><div><a href="/posts/paper-digest/2026-12-19/etsy-multimodal-relevance-2612-22527/"><span>更早一篇 →</span><strong>Etsy 搜索：三塔学生如何从专家相关性规则学会过滤与排序</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
