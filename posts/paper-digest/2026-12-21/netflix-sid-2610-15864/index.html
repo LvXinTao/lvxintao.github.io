@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="同一骨干下对比自回归与并行语义 ID 的排序、训练成本和服务吞吐；区分整套方案的冷启动结果。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-21/netflix-sid-2610-15864/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Netflix 生成式影片推荐：四个语义码要逐个生成，还是并行预测？ · Indigo"><meta property="og:description" content="同一骨干下对比自回归与并行语义 ID 的排序、训练成本和服务吞吐；区分整套方案的冷启动结果。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-21/netflix-sid-2610-15864/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-21T00:00:00.000Z"><title>Netflix 生成式影片推荐：四个语义码要逐个生成，还是并行预测？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>Netflix 生成式影片推荐：四个语义码要逐个生成，还是并行预测？</h1><p class="article-description">同一骨干下对比自回归与并行语义 ID 的排序、训练成本和服务吞吐；区分整套方案的冷启动结果。</p><div class="article-meta"><time datetime="2026-12-21T00:00:00.000Z">2026.12.21</time><span>·</span><span>约 7 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-业务位置把影片-id-从目录行号变成模型能生成的词">1. 业务位置：把影片 ID 从目录行号变成模型能生成的词</a><a href="#2-两种解码真正不同的是码与码有没有条件依赖">2. 两种解码，真正不同的是码与码有没有条件依赖</a><a href="#3-两张表不能互换分母">3. 两张表，不能互换分母</a><a href="#4-我的判断先验证新供给是否进得来而不是让生成模型替你判定可售">4. 我的判断：先验证新供给是否进得来，而不是让生成模型替你判定可售</a></nav></details></aside><article class="prose article-body"><p>原文：<a href="https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4">Netflix TechBlog，2026-12-19</a>（<a href="https://netflixtechblog.com/feed">官方 RSS</a>）；<a href="https://arxiv.org/html/2610.15864v1">配套论文全文</a>（arXiv:2610.15864 v1，2026-10-11，Sejoon Oh 等，Netflix）。本期补录的是新发布的官方技术报告及其配套旧论文，只计一次，不是论文新版本。</p>
+<p><strong>结论：</strong> Netflix 在自有影片目录和会员交互的离线试验中，用同一台 Qwen3-8B 做推荐和内容问答。固定语义 ID 和训练数据后，逐 token 生成比四个头并行预测的发现类 nMRR 高 7.3%，但后者推理吞吐约高 75%。先看<a href="https://arxiv.org/html/2610.15864v1#S4.SS2">论文表 1、2</a>，再看表 3、4；最醒目的冷启动 +77.3% 来自另一组整套方案对照。</p>
+<h2 id="1-业务位置把影片-id-从目录行号变成模型能生成的词">1. 业务位置：把影片 ID 从目录行号变成模型能生成的词</h2>
+<p>这是影片候选检索与排序研究，不是 Netflix 首页所有推荐位的全链路实验。旧方案也用 Qwen3-8B，但靠一个大小随目录增长的辅助排序头为影片打分；影片的新 ID 本身不携带它和已知影片的关系。新方案对影片内容向量做残差量化，产出四级 SID；实验每级 1,024 个码，每级用独立词元，模型词表新增的是 4,096 个词元，不是为每部影片扩一个输出类。粗级码先表达大类相似性，后续码再细分。相似影片可以共享前缀；并不是人为把某个码定义为「惊悚片」。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>影片元数据 → 内容向量 → RQ-VAE → 四级 SID / 前缀树 / 影片映射</span></span>
+<span class="line"><span>会员历史与上下文 + 将来交互影片的 SID → 检索训练</span></span>
+<span class="line"><span>        + 基于元数据合成的内容问答 + 通用指令 → 多任务微调</span></span>
+<span class="line"><span>请求 → 获取有资格展示的目录 → 生成 SID 或并行打分 → 映射回候选影片</span></span></code></pre>
+<p><a href="https://arxiv.org/html/2610.15864v1#S4.SS1">§4.1</a> 披露，检索使用固定日期小时截取的会员交互记录，检索、内容问答和通用指令各至少千万级样本；那不是千万在线用户。问答由教师模型根据片名、元数据和 SID 合成，任务包括简介、比较两部影片等；通用指令来自开源资源。内部测试把未来第 1–7 天作为七个预测偏移分别评估后取平均，也分开看从未观看过的影片、行为较少的用户、训练截止后推出的影片。作者未给绝对样本量、具体切分日期、各片段基准绝对分数和线上流量。</p>
+<h2 id="2-两种解码真正不同的是码与码有没有条件依赖">2. 两种解码，真正不同的是码与码有没有条件依赖</h2>
+<ul>
+<li><strong>单头自回归</strong>：给定会员上下文 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>，一个候选影片 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span> 的码序列分数是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>l</mi></msub><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy="false">(</mo><msub><mi>c</mi><mi>l</mi></msub><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo><mo>∣</mo><mi>x</mi><mo separator="true">,</mo><msub><mi>c</mi><mrow><mo>&#x3C;</mo><mi>l</mi></mrow></msub><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sum_l \log p(c_l(e)\mid x,c_{&#x3C;l}(e))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0497em;vertical-align:-0.2997em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1864em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">e</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">&#x3C;</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1774em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">e</span><span class="mclose">))</span></span></span></span>，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>l</mi></msub><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c_l(e)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">e</span><span class="mclose">)</span></span></span></span> 是第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi></mrow><annotation encoding="application/x-tex">l</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span> 级码。用前缀树约束每一步，只扩展当前请求可展示目录里确实存在的前缀。多个候选保留在 beam 中，使用 vLLM 复用长会员历史的 KV；没有承诺任意 beam 宽度都能满足线上时延。</li>
+<li><strong>MTP 并行预测</strong>：四级头同时读相同的上下文隐状态，各自给本级码打分，再加总候选影片四级码的对数概率。它没有前缀条件：前三个码单独都合理，组合起来也不一定指向最相关影片。作者没有拿弱 MTP 做对照，而是在逐码交叉熵之外加片级排序损失：在正片与同批／难负片组成的可用候选集合上做 sampled softmax，提高正确影片的总分。对应<a href="https://arxiv.org/html/2610.15864v1#S3">§3.2–3.3、式 (3)–(7)</a>。</li>
+</ul>
+<p>目录变更和碰撞依然要处理。论文的完整 SID 碰撞示例口径为不超过 1%，同桶返回第一个实体，并非生产中所有近邻新片都能被召回。遇到训练中未覆盖的极端新码模式，作者讨论用检索增强提示或轻量日更微调补救；不是已消除的风险。</p>
+<h2 id="3-两张表不能互换分母">3. 两张表，不能互换分母</h2>
+<p>nMRR 根据首个相关影片的名次计分并归一化，越靠前越好；不是点击率、观看率或留存。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>离线指标，Qwen3-8B，自回归相对 MTP</th><th align="right">变化</th></tr></thead><tbody><tr><td>整体 / 发现类 nMRR</td><td align="right">+2.0% / +7.3%</td></tr><tr><td>新用户 / 新片 nMRR</td><td align="right">+2.1% / −0.8%</td></tr><tr><td>训练花费</td><td align="right">0.38 倍</td></tr><tr><td>推理吞吐</td><td align="right">0.57 倍</td></tr></tbody></table>
+<p>这是<a href="https://arxiv.org/html/2610.15864v1#S4.SS2">表 1、2</a>：固定骨干、量化器和数据配方，对照两种成套训练与解码方式。反过来讲 MTP 吞吐约是 1.75 倍，不能把它说成 p95 时延低 75%。新片切片在 8B 下反而略偏向 MTP，0.6B 下则偏向自回归（+6.8%）；不能用「自回归对所有冷启动都更强」概括。论文 §4.2 有一句概括称所有排序指标领先，新片以表 1 和官方技术报告明确列出的 −0.8% 为准。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>离线指标，自回归 SID 整套系统相对旧非 SID 系统</th><th align="right">变化</th></tr></thead><tbody><tr><td>整体 / 新片 nMRR</td><td align="right">+4.7% / +77.3%</td></tr><tr><td>内容问答准确率（模型裁判）</td><td align="right">+21.7%</td></tr><tr><td>IFEval / MMLU（SFT 后）</td><td align="right">−7.3% / −10.0%</td></tr><tr><td>训练耗时 / 花费</td><td align="right">0.36 倍 / 0.27 倍</td></tr></tbody></table>
+<p>这是<a href="https://arxiv.org/html/2610.15864v1#S4.SS3">表 3、4</a> 的另一场对照。切掉旧排序头的同时，加了 SID，并改了 Muon、样本打包、交叉熵实现和分布式训练。省下的 73% 花费不能全归给 SID。语言退化也不是小事：作者随后加指令强化学习，报告 IFEval 改善，但不能据此推断 MMLU 或所有语言任务恢复。论文用到最多 256 张 H200/A100-80GB，未披露线上每请求 GPU 成本或端到端 p95。<strong>线上 A/B：未报告；证据有限（工业日志离线及系统测试）。</strong> 选自回归为这套方案的默认，不等于证明它在所有用户流量上更好。</p>
+<h2 id="4-我的判断先验证新供给是否进得来而不是让生成模型替你判定可售">4. 我的判断：先验证新供给是否进得来，而不是让生成模型替你判定可售</h2>
+<p>可以先挑外卖新品或新店，固定按请求时刻计算的营业、售罄、配送范围与时长约束；对照现有召回、内容 SID 自回归召回、同 SID 的并行召回。统一返回候选数、下游排序、候选目录和预算，按上架时间切分，保留在训练截止后才上架的封闭测试集，分别看无行为新供给和已有供给。先量化可售候选 Recall@K、重复率和无效码率，再在小流量用户级实验用每个合格会话的完成订单数作主指标，盯 p95、取消、履约时长与超时回退。如果新供给召回只在可售过滤前上升，或完成订单未达预定最小提升却挤压时延/履约，就没有理由替换现有通道。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-21/dosan-solverx-ad-personas-2612-27857/"><span>← 更新一篇</span><strong>Dosan／SolverX 广告冷启动：模拟人群在旧商品上有效，换品为什么会失准？</strong></a></div><div><a href="/posts/paper-digest/2026-12-20/amazon-seller-forums-2026-12-14/"><span>更早一篇 →</span><strong>Amazon 卖家论坛：给 6 亿对打分，为什么大模型只读标题？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
