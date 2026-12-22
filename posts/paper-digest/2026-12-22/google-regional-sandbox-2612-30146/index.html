@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="单地区保留交互图的密度，用三路生产实验、AUC 方向复现和训练资源实测检验沙箱。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-22/google-regional-sandbox-2612-30146/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Google 推荐实验沙箱：同样只取 4% 数据，为什么整块取比随机抽更可靠？ · Indigo"><meta property="og:description" content="单地区保留交互图的密度，用三路生产实验、AUC 方向复现和训练资源实测检验沙箱。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-22/google-regional-sandbox-2612-30146/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-22T00:00:00.000Z"><title>Google 推荐实验沙箱：同样只取 4% 数据，为什么整块取比随机抽更可靠？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>Google 推荐实验沙箱：同样只取 4% 数据，为什么整块取比随机抽更可靠？</h1><p class="article-description">单地区保留交互图的密度，用三路生产实验、AUC 方向复现和训练资源实测检验沙箱。</p><div class="article-meta"><time datetime="2026-12-22T00:00:00.000Z">2026.12.22</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-缩小的不是排序模型而是用来训练它的交互世界">1. 缩小的不是排序模型，而是用来训练它的交互世界</a><a href="#2-线上与硬件4-是训练数据份额不是线上分流比例">2. 线上与硬件：4% 是训练数据份额，不是线上分流比例</a><a href="#3-能否筛实验先问方向对不对再问有没有放大噪音">3. 能否筛实验：先问方向对不对，再问有没有放大噪音</a><a href="#4-我的判断给外卖选一个近似闭环别直接拿一个城市代表全国">4. 我的判断：给外卖选一个近似闭环，别直接拿一个城市代表全国</a></nav></details></aside><article class="prose article-body"><p><a href="https://arxiv.org/html/2612.30146v1">原文全文</a> · Yi Wu 等，Google / Google DeepMind，arXiv v1 记录提交于 2026-12-18 UTC，出现在 12 月 21 日公告。作者没有公布短视频平台或地区名称。</p>
+<p><strong>结论：</strong> 约 4% 的同地区全量数据保留了本地用户和内容的连接，在这个地区的线上实验中相对全量模型报告为中性；同规模随机抽样的模型满意参与明显更差。沙箱在历史改动上判对全量离线 AUC 的方向 24/29 次，而随机抽样为 19/29。先看<a href="https://arxiv.org/html/2612.30146v1#S6">§4、图 2</a>，两者回答的不是同一个问题。</p>
+<h2 id="1-缩小的不是排序模型而是用来训练它的交互世界">1. 缩小的不是排序模型，而是用来训练它的交互世界</h2>
+<p>随机丢掉大多数交互会让本来相连的用户与创作者变得稀疏。举例：按交互留 4%，一个本地创作者与 25 个本地用户的连接期望只剩一条；若这群用户都属于选定地区，整区保留能保住这些边。这只是直觉示例，论文没有宣称所有地区都具备这种封闭性。作者选了跨区消费较少、约占总训练数据 4% 的单区，保留生产排序架构、特征和训练管线。批量大小不变，每日大约只需原来的 4% 步数，学习率调为原来的 4 倍。不能把「训练架构不变」读成「全部超参不变」。见<a href="https://arxiv.org/html/2612.30146v1#S3">§3、表 1</a>。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>生产交互日志 → 低跨区消费的单区 → 保留区内行为与候选交互</span></span>
+<span class="line"><span>   ├─ 持续流式训练 → 保持模型新鲜 → 地区真实流量试验</span></span>
+<span class="line"><span>   └─ 单次预解析快照 → 重放同窗口 → 快速筛选 → 全量训练 / 线上复验</span></span></code></pre>
+<p>论文研究已有排序器的评估效率，不新造标签和负采样；未披露具体的正负定义、单区人数、交互计数与跨区阈值。离线比较沿用主要参与预测任务的 AUC，不是用代理标签替代业务终态。</p>
+<h2 id="2-线上与硬件4-是训练数据份额不是线上分流比例">2. 线上与硬件：4% 是训练数据份额，不是线上分流比例</h2>
+<p><a href="https://arxiv.org/html/2612.30146v1#S4">§4</a> 在同一地区真实流量对照三种模型：全地区生产训练；随机抽等量的 Small Data Sandbox；整区保留。随机版相对生产的满意参与（融合参与和满意度信号）约 −5%，作者称显著；整区版报告中性。未公布试验周期、每臂人数和流量、效应区间、合成指标分母或等效界限，所以中性只说明报告未见明确退化，不能声称统计等效或全球稳定。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>处理相同 7 天日志（表 2–3）</th><th align="right">全量生产</th><th align="right">区域流式</th><th align="right">区域快照</th></tr></thead><tbody><tr><td>训练时间倍率</td><td align="right">1</td><td align="right">约 0.1</td><td align="right">表中约 0.01，正文约 90 倍加速</td></tr><tr><td>加速器芯片数倍率</td><td align="right">1</td><td align="right">0.5</td><td align="right">0.5</td></tr><tr><td>数据预处理 RAM 倍率</td><td align="right">1</td><td align="right">0.25</td><td align="right">训练时无单独在线预处理工作进程</td></tr></tbody></table>
+<p><a href="https://arxiv.org/html/2612.30146v1#S5">§5</a> 的快照优势包括预解析、主机直接读盘、避开流式等待和反复启动，不是一个模型算子快 90 倍。快照仍要先建、存储和保持特征版本一致；论文没有给加上快照构建后的单位成本或线上请求时延。训练时长测的是七天日志，不是 A/B 的周期。只有流式模式保鲜后适合走文中地区线上路线。</p>
+<h2 id="3-能否筛实验先问方向对不对再问有没有放大噪音">3. 能否筛实验：先问方向对不对，再问有没有放大噪音</h2>
+<p><a href="https://arxiv.org/html/2612.30146v1#S6">图 2、表 4</a> 把 29 个生产训练改动逐一回放，含架构、嵌入、优化器与学习率改动。每个改动用当时的生产基线；区域和等量随机使用相同芯片、步数和学习率设置，无逐改动调参，按相同三天窗口跑。用最后 12 小时变体与基线的 AUC 差的符号衡量方向；不是用沙箱判断用户收益的正负。另在四个起始日对每种沙箱重复 6 次相同基线训练来估计运行噪声。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>离线回放指标</th><th align="right">随机 4%</th><th align="right">区域约 4%</th></tr></thead><tbody><tr><td>全量离线 AUC 方向一致</td><td align="right">19/29</td><td align="right">24/29</td></tr><tr><td>较小改动方向一致</td><td align="right">6/12</td><td align="right">10/12</td></tr><tr><td>较大改动方向一致</td><td align="right">13/17</td><td align="right">14/17</td></tr><tr><td>A/A AUC 标准差（24 次汇总）</td><td align="right">1.60 bps</td><td align="right">0.95 bps</td></tr></tbody></table>
+<p>差异主要在小改动，1 bps 指 AUC 绝对 0.01 个百分点。29 个样本来自已有生产改动，不是独立前瞻地对所有候选做盲选；筛选条件也排除了未跑完对照窗的改动。作者还报告几个经全量训练验证的超参和架构案例，如新骨干训练吞吐近 +19%，但这些不是每一个都有单独线上因果结果。多评估器的共享日志用于记录正反证，不是声称代理自行发布。<strong>证据中</strong>：有单区实流量与生产训练对应验证，缺少其它地区复验和上线等效证据。</p>
+<h2 id="4-我的判断给外卖选一个近似闭环别直接拿一个城市代表全国">4. 我的判断：给外卖选一个近似闭环，别直接拿一个城市代表全国</h2>
+<p>可以按商家服务圈和用户配送地址找跨区较少的市场，同时留出第二个城市验证迁移。三路固定模型、任务标签、请求时点可售约束和三天历史窗口：全量、等预算随机、整区数据；稀有订单必须等终态。预先定幅度阈值，回看已知正、负及无效改动，用下一时间窗测方向和误筛，并量入快照构建、算力和等待时间。沙箱只晋升候选，仍以全量和真实随机试验的每合格会话完成订单数判决，护栏看取消、履约、p95。若一个区域的离线方向不能跨季节或迁到留出的城市，或新商家切片偏差扩大，就不用它当全局筛选器。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div></div><div><a href="/posts/paper-digest/2026-12-22/meta-llm2vm-2612-30726/"><span>更早一篇 →</span><strong>Meta LLM2VM：大模型只在离线排整页，线上用小模型守住多目标</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

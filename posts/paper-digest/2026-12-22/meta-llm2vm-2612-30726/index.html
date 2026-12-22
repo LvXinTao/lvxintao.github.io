@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="把列表级判断蒸馏成 CPU 上的单调加法模型，对比三处业务线上试验和分享护栏消融。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-22/meta-llm2vm-2612-30726/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Meta LLM2VM：大模型只在离线排整页，线上用小模型守住多目标 · Indigo"><meta property="og:description" content="把列表级判断蒸馏成 CPU 上的单调加法模型，对比三处业务线上试验和分享护栏消融。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-22/meta-llm2vm-2612-30726/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-22T00:00:00.000Z"><title>Meta LLM2VM：大模型只在离线排整页，线上用小模型守住多目标 · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>Meta LLM2VM：大模型只在离线排整页，线上用小模型守住多目标</h1><p class="article-description">把列表级判断蒸馏成 CPU 上的单调加法模型，对比三处业务线上试验和分享护栏消融。</p><div class="article-meta"><time datetime="2026-12-22T00:00:00.000Z">2026.12.22</time><span>·</span><span>约 7 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-改的是各目标怎么合成不是重做整套推荐">1. 改的是各目标怎么合成，不是重做整套推荐</a><a href="#2-先教列表排序再教出错后怎么排">2. 先教列表排序，再教出错后怎么排</a><a href="#3-离线收益后训练消融与线上增益分开读">3. 离线收益、后训练消融与线上增益分开读</a><a href="#4-我的判断用老师补融合不把曝光后行动当硬约束">4. 我的判断：用老师补融合，不把曝光后行动当硬约束</a></nav></details></aside><article class="prose article-body"><p><a href="https://arxiv.org/html/2612.30726v1">原文全文</a> · Meta，Luoshu Wang 等。arXiv v1 记录提交于 2026-11-04 UTC，检索到的 cs.IR 公告为 2026-12-21，不把公告日当提交日。</p>
+<p><strong>结论：</strong> LLM 不需要进入在线排序。Meta 让它看完整候选列表，在离线生成一条次序，再蒸馏成对上游预测保持单调的 CPU 小模型。三处生产实验观看时长相对增加 0.62%–0.96%；最值得看的是<a href="https://arxiv.org/html/2612.30726v1#S5.SS3">表 5</a>：不用分享护栏时，时长涨得更多，分享却没有显著改善。</p>
+<h2 id="1-改的是各目标怎么合成不是重做整套推荐">1. 改的是各目标怎么合成，不是重做整套推荐</h2>
+<p>上游多任务模型仍然预测完播、长看、关注、分享、跳过等分数。旧价值模型靠人工调融合公式，单项改动不易捕捉目标之间的取舍。教师可以同看用户历史、候选内容和每个信号诱导的排序，发现一页重复主题；新学生在线只能看到单个候选的上游输入，不具备同等的列表上下文。它学习的是平均意义下可由现有特征表达的偏好。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>请求级候选与上游预测 → 曝光反馈分档 / 未看候选用预测补全 → oracle 列表</span></span>
+<span class="line"><span>整页候选 + 近期历史 → LLM SFT → 在自身 rollout 上再训 → 教师列表</span></span>
+<span class="line"><span>教师次序 → 请求内软标签 + 目标护栏 → 单调加法学生 → CPU 在线价值融合</span></span></code></pre>
+<p><a href="https://arxiv.org/html/2612.30726v1#S4.SS1">§4.1、§5.1</a> 把每个业务面分别训练，按日切分，测试在训练之后。训练将一般流量与分享等稀有行为的富集切片按固定比例混合，未披露比例和完整日期。对看过的候选，最强行为先决定档位，同档再用预测分排序；未看的候选用上游预测，不直接当负例，和被动消费档处在同一标尺上。论文没证明这种补全去掉了曝光偏差：模型仍可能继承旧系统的偏好。离线主要看 B 面，每个请求几十个候选，表 1 是至少发生一项主动行为的 10 万请求；表 3 则是一般流量样本。</p>
+<h2 id="2-先教列表排序再教出错后怎么排">2. 先教列表排序，再教出错后怎么排</h2>
+<p>教师输出候选编号的完整排列，缺号、重号或越界无效。oracle 从前向后填位置，每轮挑最大化“候选价值 − λ × 同主题已选次数”的下一个候选，之后再修复前几位的主题配额。直接 SFT 只见正确前缀；部署式解码一旦先放了一个错误候选，下一位面对的是训练没见过的前缀。RankDAgger 的关键是<strong>不改写错误历史</strong>：让模型照自己的列表走，对每一步以当下前缀重算 oracle 的最佳后续，监督当前名次。另一条路线 GRPO 给整个 rollout 按多目标 NDCG、多样性和格式打分。两者不是必须叠加，更不是线上 RL。见<a href="https://arxiv.org/html/2612.30726v1#S4.SS1">图 2、式 (3)–(8)</a>。</p>
+<p>学生用请求内排名转换的软标签。若一个列表有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 个候选，名次 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">r_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 从 1 开始，则 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><msub><mi>r</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y_i=(n-r_i)/(n-1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>。这是列表位置，不是点击概率。训练用列表比较与少量点式损失，并将每个输入映射成一条单调分段曲线后相加：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>t</mi></msub><msub><mi>f</mi><mi>t</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s_i=\sum_t f_t(x_{i,t})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0497em;vertical-align:-0.2997em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1308em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>。每条曲线的方向由业务先验指定；选择版 14 个输入、每个 16 个节点，210 个自由节点值。对分享等目标，只要学生在某个请求上把该目标更相关的候选压低，成对惩罚就会增大；周期性用学生与旧模型的指标差来升降惩罚权重。若达到权重上限仍不满足，算法并不保证约束可行。从训练代理到生产满意度也没有数学保证。见<a href="https://arxiv.org/html/2612.30726v1#S4.SS2">§4.2–4.4、式 (9)–(15) 和附录 C</a>。</p>
+<p>在线可以重调旧公式、加入学生分、换掉融合器，或把它的次序交给重排器仲裁。作者报告学生在 CPU 上每候选为微秒级，教师只离线跑 GPU；没有公开完整请求 p95/p99、教师标注成本或各入口最终的算力账单。</p>
+<h2 id="3-离线收益后训练消融与线上增益分开读">3. 离线收益、后训练消融与线上增益分开读</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>B 面离线指标</th><th>对照</th><th>改动与结果</th></tr></thead><tbody><tr><td>行为测试集分享 NDCG@10（表 1）</td><td>生产 0.6229；零样本 0.6029</td><td>同一 SFT 起点再训：RankDAgger 0.6786，GRPO 0.6674；长看则 GRPO 0.7723 高于 RankDAgger 0.7653</td></tr><tr><td>一般流量平均 NDCG@10（表 3）</td><td>生产 0.6218；无 LLM 学生 0.6249</td><td>290M 教师 0.6688，蒸馏学生 0.6644；保住的是相对基线的增量，即 (0.6644−0.6218)/(0.6688−0.6218) ≈ 90.6%</td></tr><tr><td>较晚、不同实验臂日志（表 2）</td><td>同结构、同训练方法，直接学 oracle</td><td>换成 LLM 标签，5 项中 4 项得分更高；分享从 0.6570 到 0.6510，不能称所有目标泛化都更好</td></tr></tbody></table>
+<p><a href="https://arxiv.org/html/2612.30726v1#S5.SS2">表 1–3</a> 的后训练教师是 5.5B，蒸馏实验教师为 290M，不可把两套表看成同一个教师一路传下来的增益。NDCG@10 是请求内排序指标，AUC 是跨请求区分度；表 3 无 LLM 学生的 AUC 比教师高，并不反驳它在 NDCG 上离教师更远。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>生产 A/B（相对各自对照，表 4）</th><th align="right">会话</th><th align="right">观看时长</th><th align="right">分享</th></tr></thead><tbody><tr><td>短视频 A</td><td align="right">+0.04%</td><td align="right">+0.96%</td><td align="right">+1.42%</td></tr><tr><td>短视频 B</td><td align="right">+0.06%</td><td align="right">+0.93%</td><td align="right">+3.17%</td></tr><tr><td>混合信息流 C</td><td align="right">+0.019%</td><td align="right">+0.62%</td><td align="right">未披露</td></tr></tbody></table>
+<p><a href="https://arxiv.org/html/2612.30726v1#S5.SS3">§5.1、§5.3</a> 披露每臂约占各自场景 1% 流量，至少七天，分别对各自旧价值模型；未给完整置信区间、实验人数和随机化单位。表 5 是 B 面<strong>另一组</strong>固定接入方式和权重的归因试验：无护栏 LLM 学生时长 +0.99%、私密分享 −0.14%（不显著）；加分享与 Interested 护栏后时长 +0.59%、私密分享 +4.49%、会话代理 +0.33%。会话代理不是表 4 的全平台会话，也不能把 +4.49% 拼进表 4。<strong>证据高</strong>针对三个已披露场景的对照实验；不能据此承诺长期留存、绝对请求开销或其他业务增长。</p>
+<h2 id="4-我的判断用老师补融合不把曝光后行动当硬约束">4. 我的判断：用老师补融合，不把曝光后行动当硬约束</h2>
+<p>在外卖只改融合层，固定召回、候选数、上游分、可售资格与展示位。按日期用成熟订单终态做留出，先对比旧公式、直接按订单信号训练的同结构小模型、LLM 蒸馏有无护栏；按配送时段、商家冷启动、稀疏取消切片看失败。线下先检查候选重排在完成与取消上的配对，线上才用每个合格会话完成订单数做主指标，限制取消、履约时长、p95 和新店曝光。若学生仅提高点击、长看代理或稀有标签的离线 NDCG，而完成订单不足以覆盖履约及延迟损失，就不替换。营业、配送范围、售罄继续做硬过滤，不交给模型打分。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-22/google-regional-sandbox-2612-30146/"><span>← 更新一篇</span><strong>Google 推荐实验沙箱：同样只取 4% 数据，为什么整块取比随机抽更可靠？</strong></a></div><div><a href="/posts/paper-digest/2026-12-22/tencent-dsol-2612-30455/"><span>更早一篇 →</span><strong>腾讯合著 DSOL：语义 ID 用得均匀，不代表搜索召回得好</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="用商业视频搜索日志构建同查询难例，再比较码本的前缀、后缀和真实离线召回。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-22/tencent-dsol-2612-30455/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="腾讯合著 DSOL：语义 ID 用得均匀，不代表搜索召回得好 · Indigo"><meta property="og:description" content="用商业视频搜索日志构建同查询难例，再比较码本的前缀、后缀和真实离线召回。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-22/tencent-dsol-2612-30455/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-22T00:00:00.000Z"><title>腾讯合著 DSOL：语义 ID 用得均匀，不代表搜索召回得好 · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>腾讯合著 DSOL：语义 ID 用得均匀，不代表搜索召回得好</h1><p class="article-description">用商业视频搜索日志构建同查询难例，再比较码本的前缀、后缀和真实离线召回。</p><div class="article-meta"><time datetime="2026-12-22T00:00:00.000Z">2026.12.22</time><span>·</span><span>约 6 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-为什么从同一个查询里找正例和难例">1. 为什么从同一个查询里找正例和难例</a><a href="#2-前缀衡量语义接近尾部保留区分能力">2. 前缀衡量语义接近，尾部保留区分能力</a><a href="#3-固定下游骨干后比较的是换码本重训的代价和收益">3. 固定下游骨干后，比较的是换码本重训的代价和收益</a><a href="#4-我的判断同一个菜名先分清消费意图再讨论码使用率">4. 我的判断：同一个菜名先分清消费意图，再讨论码使用率</a></nav></details></aside><article class="prose article-body"><p><a href="https://arxiv.org/html/2612.30455v1">原文全文</a> · Xiang Tan 等，华南理工、腾讯、香港大学合著，arXiv v1 记录于 2026-12-18 UTC 提交，12 月 21 日公告。纳入依据不是基金或公司署名，而是企业合著工作用商业视频搜索查询日志构建样本、训练并验证具体召回机制；未披露平台产品名或作者分工。</p>
+<p><strong>结论：</strong> 码本更均匀不等于用户想看的东西更容易被召回。固定工业下游骨干，DSOL 把离线 HR@100 从 14.9% 提到 21.0%，先看<a href="https://arxiv.org/html/2612.30455v1#S4">表 1 和表 3</a>：只推开容易撞码的后缀不够，前缀对齐才是主要部分。</p>
+<h2 id="1-为什么从同一个查询里找正例和难例">1. 为什么从同一个查询里找正例和难例</h2>
+<p>语义 ID 是把视频向量残差量化成短码。生成式召回先生成粗码再细化。如果想找一部完整动画，但正片与剪辑混到同一桶，模型生成了“对的”ID 也不一定能拿回那部片；反之，语义相近视频第一位码都不同，搜索 beam 一旦剪掉前缀就找不回来。码使用率 ICR 与 Gini 只描述分配均匀程度，不能解释哪个候选与查询相关。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>查询曝光、点击、相关性模型 → 同查询 (锚点，正例，难负例)</span></span>
+<span class="line"><span>视频向量 → 残差量化 → 训练期软前缀重叠 + 后缀区分 → 离散词元</span></span>
+<span class="line"><span>查询 → 固定骨干方案下重新微调生成召回 → 产生 SID → 衡量召回</span></span></code></pre>
+<p><a href="https://arxiv.org/html/2612.30455v1#A1">§3.1、附录 A</a>：锚点和正例来自同一查询的被点击、高相关候选（点击次数大于零、相关性分大于 0.6）；负例来自同查询曝光中未点击且分数低于 0.35 的视频。过滤降低但无法消除位置偏差和教师误判；同查询也不等于同意图。工业数据约 541 万视频、40.8 万查询、63 万三元组，不是 40.8 万去重用户。公共 ESCI-us 则用 Exact 构造正例，Irrelevant 或 Complement 构造负例，不混作真实点击。未披露可用来复刻的工业训练、验证、测试具体日期。</p>
+<h2 id="2-前缀衡量语义接近尾部保留区分能力">2. 前缀衡量语义接近，尾部保留区分能力</h2>
+<p>设码长为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span>，两个条目最长相同前缀为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">ℓ</span></span></span></span>，Overlap 定义为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℓ</mi><mi mathvariant="normal">/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">\ell/L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">ℓ</span><span class="mord">/</span><span class="mord mathnormal">L</span></span></span></span>。四级码中 A=(8,9,3,7)，P=(8,9,4,2)，N=(8,1,3,7)，则 A–P 为 0.5、A–N 为 0.25；虽然 N 与 A 最后两位也一样，不能跨过第二位不一致。POR 是满足 Overlap(A,P)>Overlap(A,N) 的三元组比例，平局不算成功。它只是码空间的相对排序，不是召回指标，也不是任何一次点击的概率。见<a href="https://arxiv.org/html/2612.30455v1#S3.SS2">§3.2–3.3</a>。</p>
+<p>离散 argmax 不能直接反传，训练用每层码分布的软匹配替代严格相等。DSOL 在前两级拉近同查询的候选（包括较粗主题层面的难负例），后两级再对近远关系施加间隔；并保留残差量化重构。关键既不是让所有难负例从第一位就分开，也不是让全部正例使用完整相同的码。上线若换码本还要重编码目录、校验碰撞和回滚映射；作者明确服务链路仍在开发，不把训练机制当已上线功能。</p>
+<h2 id="3-固定下游骨干后比较的是换码本重训的代价和收益">3. 固定下游骨干后，比较的是换码本重训的代价和收益</h2>
+<p>工业数据用 Qwen3-0.6B，公共 ESCI-us 用 MT5-base；主设置都是 4 级码、每级 256，量化类对照固定下游骨干和数据方案，替换的是 tokenizer 后再训练。并非改几个线上离散码而不重训。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>工业离线消融（表 3）</th><th align="right">HR@100</th><th align="right">POR</th></tr></thead><tbody><tr><td>普通 RQ-VAE</td><td align="right">14.9%</td><td align="right">30.6%</td></tr><tr><td>仅加全局项</td><td align="right">14.5%</td><td align="right">30.2%</td></tr><tr><td>仅加前缀项</td><td align="right">19.3%</td><td align="right">34.1%</td></tr><tr><td>完整 DSOL</td><td align="right">21.0%</td><td align="right">35.3%</td></tr></tbody></table>
+<p><a href="https://arxiv.org/html/2612.30455v1#S4">表 1–3</a> 中完整方案对普通 RQ-VAE 是 +6.1 个百分点，不是 +6.1% 相对，更不是搜索 CTR；公共测试的 HR@100 49.5% 是另一个数据集和骨干。POR 与 HR@100 相关系数 0.95 是这次选定 tokenizer 的扫描结果，不证明可用 POR 代替任意新检索任务。附录把模型扩大到 4B 时，工业 HR@100 22.1% 对同骨干 TIGER 的 16.3%；这不是规模对比的公因果量，与主表也不要混搭。</p>
+<p><a href="https://arxiv.org/html/2612.30455v1#S4.SS7">表 5</a> 报告相关缓存已就绪后 POR 扫描约 10 秒（CPU），完整下游 SFT 118 分钟（8 张 H20 96G），POR 需要约 1.8 GB 向量缓存和 4.8 MB 三元组表。它是筛选成本对比，不是完整流水线节省倍数；未披露在线 p95、流量、更新频率或线上 A/B。<strong>证据有限</strong>：有工业日志和有针对性的消融，没有真实上线效果。</p>
+<h2 id="4-我的判断同一个菜名先分清消费意图再讨论码使用率">4. 我的判断：同一个菜名先分清消费意图，再讨论码使用率</h2>
+<p>可以用「低价工作餐」或「生日多人餐」这样的查询做候选实验。固定切分时间、训练骨干、目录、返回数、解码预算和下游排序，对比现有 RQ-VAE、前缀损失、完整 DSOL；强制训练三元组只来自训练期，未来窗口另看新店、不同价格、相似菜名与跨商圈的语义冲突。记录 POR、无碰撞有效候选数与可售 HR@100。若离线过关，再小流量固定营业、配送与库存约束检验每合格会话完成订单数，守住取消、履约和 p95。若 POR 上升而实际可配送候选、订单或用户体验不改善，就不靠码本指标宣布成功。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-22/meta-llm2vm-2612-30726/"><span>← 更新一篇</span><strong>Meta LLM2VM：大模型只在离线排整页，线上用小模型守住多目标</strong></a></div><div><a href="/posts/paper-digest/2026-12-21/dosan-solverx-ad-personas-2612-27857/"><span>更早一篇 →</span><strong>Dosan／SolverX 广告冷启动：模拟人群在旧商品上有效，换品为什么会失准？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
