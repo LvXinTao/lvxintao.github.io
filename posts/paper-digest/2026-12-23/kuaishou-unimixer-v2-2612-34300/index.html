@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="解析归一化双轴混合、MixCross 与用户侧复用，分开广告留存、推送 DAU 和部署吞吐证据。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-23/kuaishou-unimixer-v2-2612-34300/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="快手 UniMixer-V2：特征交互和行为序列一起 Scaling，如何复用用户计算？ · Indigo"><meta property="og:description" content="解析归一化双轴混合、MixCross 与用户侧复用，分开广告留存、推送 DAU 和部署吞吐证据。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-23/kuaishou-unimixer-v2-2612-34300/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-23T00:00:00.000Z"><title>快手 UniMixer-V2：特征交互和行为序列一起 Scaling，如何复用用户计算？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>快手 UniMixer-V2：特征交互和行为序列一起 Scaling，如何复用用户计算？</h1><p class="article-description">解析归一化双轴混合、MixCross 与用户侧复用，分开广告留存、推送 DAU 和部署吞吐证据。</p><div class="article-meta"><time datetime="2026-12-23T00:00:00.000Z">2026.12.23</time><span>·</span><span>约 7 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-两路信息为什么不同">1. 两路信息为什么不同</a><a href="#2-ndahm不是每次交互都重新做完整注意力">2. nDAHM：不是每次交互都重新做完整注意力</a><a href="#3-mixcross在当前特征-token-上重查历史">3. MixCross：在当前特征 token 上重查历史</a><a href="#4-离线和成本比较真实基线而非只看模型大小">4. 离线和成本：比较真实基线而非只看模型大小</a><a href="#5-两个生产-ab业务指标与流量要分开">5. 两个生产 A/B，业务指标与流量要分开</a><a href="#6-我的判断外卖精排先证明-co-scaling-有额外价值">6. 我的判断：外卖精排先证明 co-scaling 有额外价值</a></nav></details></aside><article class="prose article-body"><p><a href="https://arxiv.org/html/2612.34300v1">原文全文</a> · Mingming Ha 等，快手；arXiv:2612.34300 v1，2026-12-21 UTC 提交，12 月 22 日公告。</p>
+<p><strong>结论：</strong> UniMixer-V2 不是简单把特征 token 和历史 token 喂给更大的 Transformer。它保留固定位置非序列特征的异质混合，再在每层加入随请求变化的历史 cross attention；用户侧与目标侧近似解耦后可在同一请求复用计算。广告场景 30 日累计活跃天数 +4.775%，推送 DAU +0.063%；重点读<a href="https://arxiv.org/html/2612.34300v1#S5">图 5–9</a>、<a href="https://arxiv.org/html/2612.34300v1#S7">表 3及§7.5</a>。</p>
+<h2 id="1-两路信息为什么不同">1. 两路信息为什么不同</h2>
+<p>非序列输入是用户、候选、上下文、交叉等异构字段，绝对字段位置有意义；历史序列的第 5 个行为可能对一个候选很重要，对另一个却无关，固定位置的参数混合并不适合这种变化。过去常先压缩历史再混合特征，而后续交互层没法回头读更合适的历史。这里让特征流在多个层次读原行为信息。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>异构非序列字段 → 分组投影 token</span></span>
+<span class="line"><span>多域/多行为历史 → 统一处理与分域序列表示</span></span>
+<span class="line"><span>            ↓</span></span>
+<span class="line"><span>逐 token 局部混合 + 跨 token 全局混合（nDAHM）</span></span>
+<span class="line"><span>            + 由当前 token 查询历史的 cross attention（nMixCross）</span></span>
+<span class="line"><span>归一化残差更新 + per-token SwiGLU/MoE → 多任务打分</span></span>
+<span class="line"><span>可选 UI 拆分：用户状态/历史共享，候选再补交互</span></span></code></pre>
+<p><a href="https://arxiv.org/html/2612.34300v1#S7.SS1">§7.1</a> 四个公开数据集使用固定长度 100 的目标前历史；生产广告约 7 亿样本（一年），预测首次激活次日是否回访；推送约 8 亿样本（120 天流），含 13 域行为，预测当天收到通知的点击。样本不是人头，两个业务标签完全不同。生产时间切分与各域序列截断、负样本细节未完整公布；公共表与生产表不可直接拼成同样长度的 Scaling 实验。</p>
+<h2 id="2-ndahm不是每次交互都重新做完整注意力">2. nDAHM：不是每次交互都重新做完整注意力</h2>
+<p>把 token 写成 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>T</mi><mo>×</mo><mi>D</mi></mrow></msup></mrow><annotation encoding="application/x-tex">X\in\mathbb{R}^{T\times D}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8413em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="mbin mtight">×</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">D</span></span></span></span></span></span></span></span></span></span></span></span>（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> 为字段 token 数，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span> 为隐藏维度）。DAHM 先在各 token 内部用局部参数做通道混合，再沿 token 轴做逐通道全局混合。相比同一个 self-attention head 共用一张注意力矩阵，逐通道的全局矩阵有更细粒度的固定字段交互空间。但全局混合权重不随历史位置的内容自动变化，不能直接代替序列 cross attention。见<a href="https://arxiv.org/html/2612.34300v1#S4">§4.1–4.4</a>。</p>
+<p>作者用 Norm、BallNorm、可学习残差插值和 per-token normalized SwiGLU 控制幅值。形象地写作 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>N</mi><mi>o</mi><mi>r</mi><mi>m</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><mi>X</mi><mo>+</mo><mi>α</mi><mi>F</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">X' = Norm((1-\alpha)X+\alpha F(X))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.0278em;">or</span><span class="mord mathnormal">m</span><span class="mopen">((</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mclose">))</span></span></span></span>，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span> 是学习的更新步长，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span> 为该块转换。不同层不再只能靠固定加法堆响应。§4.4 将 nDAHM 与归一化 attention 联系起来；两者的权重共享与输入条件性不同，不意味着 nDAHM 可以构造任意 attention 关系。</p>
+<h2 id="3-mixcross在当前特征-token-上重查历史">3. MixCross：在当前特征 token 上重查历史</h2>
+<p>先考虑简化版的式 (18)：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>W</mi><mi>g</mi></msub><mi>H</mi><mo>+</mo><mi>A</mi><mi>S</mi><msub><mi>W</mi><mi>V</mi></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><msub><mi>d</mi><mrow><mi>n</mi><mi>o</mi><mi>r</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">(W_g H+A S W_V)/d_{norm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">or</span><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span> 为非序列 token，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> 为历史序列，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> 为由当前特征和历史动态算出的注意力矩阵，分母由全局混合和注意力权重的范数控制，不是样本数。实现把拼起来的巨大矩形矩阵计算拆成两项，避免随字段、历史同时增长而出现不必要的显存开销。实际 nMixCross 以 nDAHM 替代第一项，然后做归一化残差。可在每层同时感知字段交互和序列，而不是必须先压出一个最终兴趣向量。见<a href="https://arxiv.org/html/2612.34300v1#S5">§5、式 (17)–(19)</a>。</p>
+<p>UI-nUniMixer-Seq 进一步限制用户 token 只和用户侧交互，候选 token 可读用户和候选侧。这样同一请求多个候选的用户表征可共享；序列 cross attention 部分也采用用户/候选解耦近似，而非声称和任意全连接交互完全数学等价。收益取决于候选数、用户侧计算占比和共享范围，不能直接推出请求数翻倍或跨请求长时间缓存无损。见<a href="https://arxiv.org/html/2612.34300v1#S6">§6</a>。</p>
+<h2 id="4-离线和成本比较真实基线而非只看模型大小">4. 离线和成本：比较真实基线而非只看模型大小</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>广告次日留存预测（表 3）</th><th align="right">AUC</th><th align="right">参数</th><th align="right">FLOPs/batch</th></tr></thead><tbody><tr><td>异质 Attention 参考</td><td align="right">0.744577</td><td align="right">132.7M</td><td align="right">1.68T</td></tr><tr><td>旧 UniMixer</td><td align="right">0.751121</td><td align="right">42.4M</td><td align="right">2.17T</td></tr><tr><td>nUniMixer 2 block</td><td align="right">0.752018</td><td align="right">51.8M</td><td align="right">0.76T</td></tr><tr><td>nUniMixer 4 block</td><td align="right">0.754199</td><td align="right">103.2M</td><td align="right">1.51T</td></tr></tbody></table>
+<p>四层 nUniMixer 相对异质 attention 的 AUC 绝对增量 0.009622，而对旧 UniMixer 只有 0.003078。表中 Delta AUC 的写法不能直接当相对百分比（以原始 AUC 重算为准）。参数和批 FLOPs 不是端到端每次请求成本，工业对照 40 GPUs、公共数据 16 GPUs。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>推送预测（表 3）</th><th align="right">快手 CTR AUC</th><th align="right">Lite CTR AUC</th><th align="right">FLOPs/batch</th></tr></thead><tbody><tr><td>TokenMixer-Large</td><td align="right">0.85029</td><td align="right">0.86141</td><td align="right">2.37T</td></tr><tr><td>完整 nUniMixer-Seq</td><td align="right">0.85090</td><td align="right">0.86270</td><td align="right">2.34T</td></tr><tr><td>解耦 UI-nUniMixer-Seq</td><td align="right">0.85031</td><td align="right">0.86210</td><td align="right">2.21T</td></tr></tbody></table>
+<p>解耦并非白捡：相对完整版本两个指标略降。作者报告解耦变体同等推理资源单机 QPS +45%，不等于 +45% 线上 DAU 或全部模型都使用这一变体。没有给完整线上 p95。消融还显示去 BallNorm、改变每 token FFN 等会影响效果；无法把联合模型的全部收益归给序列结构单一模块。</p>
+<h2 id="5-两个生产-ab业务指标与流量要分开">5. 两个生产 A/B，业务指标与流量要分开</h2>
+<p><a href="https://arxiv.org/html/2612.34300v1#S7.SS5">§7.5</a>：</p>
+<ul>
+<li>广告留存：九天 A/B，控制为旧 UniMixer，文中明确 5.48% 流量分配给 UniMixer、5500+ QPS，未明确另臂比例；30 日累计活跃天数 CAD（排除安装日）+4.775%，未新增推理 GPU。九天是实验期、30 天是指标观察口径，不可当九天点击率；文中没有交代所有用户终态何时完全成熟。</li>
+<li>推送：十天，治疗组 nUniMixer-Seq 占 5.88% 流量，对照 TokenMixer-Large；DAU +0.063%，推理资源 +9%。两个模型均报告已部署。不是相同人群与任务，也未披露置信区间或全部随机化细节。</li>
+</ul>
+<p><strong>证据高</strong>（真实业务基线、周期、已披露流量与算力）；具体的解耦吞吐仅能按其变体归因，不能把三个结论合并为一次 A/B。</p>
+<h2 id="6-我的判断外卖精排先证明-co-scaling-有额外价值">6. 我的判断：外卖精排先证明 co-scaling 有额外价值</h2>
+<p>可固定输入预算和训练时间窗：旧特征交互+旧序列池化、只加强特征、只加强序列、nMixCross 联合模型，并加 UI 解耦的同骨干对照。历史长度、特征来源、样本权重、候选和下游层固定；分别看长/短历史、新店与高峰期，测每项单卡吞吐和真实请求候选数、p95/p99。仅当联合版本在相同预算下超过两个单独增容且提升成熟完成订单/合格会话，取消、履约和长尾商家曝光不恶化，才推下一步。解耦版如果吞吐释放却丢掉候选个性化相关性，应明确容量—质量折损再决定，不因总体 AUC 小涨盲目替换。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-23/kuaishou-s2t-po-2612-35210/"><span>← 更新一篇</span><strong>快手 S2T-PO：一整个会话的收益，如何分给广告生成的每个语义码？</strong></a></div><div><a href="/posts/paper-digest/2026-12-23/meituan-ceos-2612-33820/"><span>更早一篇 →</span><strong>美团 CEOS：用户没点这条推荐却在别处下单，能不能用来学 CVR？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>

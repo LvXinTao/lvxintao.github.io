@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="同一生成式 SID 模型上比较 DPO、GRPO、SDPO，分清候选多样性、有效奖励与线上证据。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-23/meta-music-preference-2612-34227/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Meta 创作配乐推荐：为什么 DPO 赢了，采更多 GRPO 候选仍没用？ · Indigo"><meta property="og:description" content="同一生成式 SID 模型上比较 DPO、GRPO、SDPO，分清候选多样性、有效奖励与线上证据。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-23/meta-music-preference-2612-34227/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-23T00:00:00.000Z"><title>Meta 创作配乐推荐：为什么 DPO 赢了，采更多 GRPO 候选仍没用？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>Meta 创作配乐推荐：为什么 DPO 赢了，采更多 GRPO 候选仍没用？</h1><p class="article-description">同一生成式 SID 模型上比较 DPO、GRPO、SDPO，分清候选多样性、有效奖励与线上证据。</p><div class="article-meta"><time datetime="2026-12-23T00:00:00.000Z">2026.12.23</time><span>·</span><span>约 7 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-创作是稀疏的目标通常是一个作品选一首歌">1. 创作是稀疏的、目标通常是一个作品选一首歌</a><a href="#2-三种后训练为什么表现不同">2. 三种后训练为什么表现不同</a><a href="#3-离线比较首位与候选覆盖是两种结果">3. 离线比较：首位与候选覆盖是两种结果</a><a href="#4-线上边界">4. 线上边界</a><a href="#5-我的判断在外卖生成召回先画奖励分布而不是盲目扩-rollouts">5. 我的判断：在外卖生成召回先画奖励分布，而不是盲目扩 rollouts</a></nav></details></aside><article class="prose article-body"><p><a href="https://arxiv.org/html/2612.34227v1">原文全文</a> · Yihan Wu 等，Meta，arXiv:2612.34227 v1，2026-12-21 UTC 提交。业务为创作短视频时选择配乐，非被动听歌。</p>
+<p><strong>结论：</strong> 模型生成的候选可以完全不重复，但全部错在同一层，组内奖励仍然一样。Meta 在内部创作日志上用 DPO 提高首位 SID 命中，从 2.46% 到 2.71%；GRPO 基本持平，SDPO 倒退，DPO 整体方案在线相对提升 +0.2%–+0.6% 的日度创作指标。不要把最后一条解读为 DPO 对 GRPO 的在线消融。推荐<a href="https://arxiv.org/html/2612.34227v1#S4">表 1、5、6、7 与图 3</a>。</p>
+<h2 id="1-创作是稀疏的目标通常是一个作品选一首歌">1. 创作是稀疏的、目标通常是一个作品选一首歌</h2>
+<p>平台不是要更多播放时长，而是希望帮助用户找适合创作的配乐。创作频率较低，单个用户历史少，普通协同过滤容易没有足够信息。作者将音频内容和 engagement 特征融合为歌曲向量，RQ-KMeans 得到 3 级码，每级 256 个；近似从曲风到样式再到细节。它仍是一组近邻聚类编码，不是三层人工音乐分类标签。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>歌曲多模态向量 → 三层音乐 SID</span></span>
+<span class="line"><span>创作事件和历史 → 词表对齐 CPT → 12.8M 下一配乐 SFT</span></span>
+<span class="line"><span>      ├─ DPO：真实使用 SID 对随机负码的偏好</span></span>
+<span class="line"><span>      ├─ GRPO：自己采样、按正确前缀奖励</span></span>
+<span class="line"><span>      └─ SDPO：反馈条件下冻结 SFT 教师向学生蒸馏</span></span>
+<span class="line"><span>线上 SID beam 解码 → 查目录映射 → 排序/候选</span></span></code></pre>
+<p><a href="https://arxiv.org/html/2612.34227v1#S4.SS1">§3.1–3.3、§4.1</a> Llama-3.2-3B，新增 SID 词表先对齐，再 SFT；目标歌曲从历史文本移除以免泄漏，loss 只在目标码跨度。后训练/测试来自另一个 30 日创作及分享时间窗，每个活跃用户最多 5 个样本，12 万条按（用户、样本索引）hash 切 10 万训练、2 万测试。这不是未来时间切分，也不一定是互斥用户测试。提示含用户历史、地区等特征并做模板扰动；未披露训练对新歌曲的独立留出效果。服务 beam width 15，但真实创作选择只有一个最终结果，R@15 不等同 15 首歌同时被用。</p>
+<h2 id="2-三种后训练为什么表现不同">2. 三种后训练为什么表现不同</h2>
+<p>DPO 在实际下一配乐（chosen）和随机负 SID 配对上，相对冻结 SFT 计算偏好 log-ratio，使 chosen 概率相对更高；不用等待当前策略能不能采到正例。GRPO 在同一上下文采多条 SID，对每条完整轨迹用组内归一化优势。奖励不仅是完全相等：设真实码为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>y</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>y</mi><mn>3</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y=(y_1,y_2,y_3)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>，生成码 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span>，奖励为
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><msubsup><mo>∑</mo><mrow><mi>l</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></msubsup><msubsup><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>l</mi></msubsup><mn>1</mn><mo stretchy="false">[</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>j</mi></msub><mo>=</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">]</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">R(\hat y,y)=\tfrac13\sum_{l=1}^3\prod_{j=1}^l 1[\hat y_j=y_j].</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.4248em;vertical-align:-0.4358em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.954em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∏</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.989em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mopen">[</span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">]</span><span class="mord">.</span></span></span></span>
+例如真码 (4,8,9)，(4,1,9) 得 1/3，(1,8,9) 得 0。它是沿层级前缀连续匹配，不是每级独立猜对都加分。好处是对层级有效，坏处是类别不正确时尾码再丰富也没有信用。若一组都得 0（或同样 1/3），优势标准化后全部为 0。SDPO 用冻结 SFT 加 privileged feedback（真实目标信息）读学生 rollout，想获得每 token 教师分布；但如果反馈前后教师预测几乎没改变，蒸馏信号也不够。见<a href="https://arxiv.org/html/2612.34227v1#S3.SS3">§3.3、附录 C</a>。</p>
+<h2 id="3-离线比较首位与候选覆盖是两种结果">3. 离线比较：首位与候选覆盖是两种结果</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>2 万测试行（表 1，完整 SID 命中率）</th><th align="right">R@1</th><th align="right">R@15</th></tr></thead><tbody><tr><td>SFT</td><td align="right">2.46%</td><td align="right">13.91%</td></tr><tr><td>SFT+DPO</td><td align="right">2.71%</td><td align="right">13.66%</td></tr><tr><td>SFT+GRPO</td><td align="right">2.51%</td><td align="right">13.93%</td></tr><tr><td>SFT+SDPO</td><td align="right">2.13%</td><td align="right">13.43%</td></tr></tbody></table>
+<p><a href="https://arxiv.org/html/2612.34227v1#S4.SS2">表 1–3</a>：DPO 第一位 +0.25 个百分点，约 +10.2% 相对增益，R@15 反而 −0.25 个百分点。粗码 L1 首位前缀命中从 34.56% 到 36.39%，远高于完全命中，体现层级奖励稀疏。扩大码本 512×3 后首位仍 DPO 1.03% 对 SFT 0.88%（表 4，另一个小样本试验），不能混成同一指标。</p>
+<p><a href="https://arxiv.org/html/2612.34227v1#S4.SS5">表 5–6</a>：GRPO K=8 时平均 8 条不同有效 SID，并不只是重复候选；K=4/8/16/32 的组内零奖励方差比例为 89.6%/81.1%/69.2%/52.8%。增加采样确实减少部分全同奖励，但 K=32 仍过半且不同 rollout 不一定是可学的不同反馈。改温度、较大 LR、KL 等多种尝试在附录 E 没有稳定挽救，某些配置几乎所有 SID 都不同但完整 Recall 为零。此结果不能证明任何改造后的 GRPO 都无效。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>统一 10K 样本，64 A100 后训练（表 7）</th><th align="right">GPU 小时</th><th align="right">相对 DPO</th></tr></thead><tbody><tr><td>DPO</td><td align="right">29.4</td><td align="right">1×</td></tr><tr><td>SDPO</td><td align="right">196.2</td><td align="right">6.7×</td></tr><tr><td>GRPO</td><td align="right">481.75</td><td align="right">16.4×</td></tr></tbody></table>
+<p>成本比较用固定任务，不是三个模型实际业务总训练预算；三方法同结构、推理计算本身相同。另在 8 A100、vLLM、2K prompts、每次 15 条序列的 benchmark 中总 8.3 prompts/s、124.5 sequences/s（表 8）；短码场景通常 prefill/I/O 开销显著，未披露线上 p95。</p>
+<h2 id="4-线上边界">4. 线上边界</h2>
+<p><a href="https://arxiv.org/html/2612.34227v1#S4.SS4">图 3、§4.4</a> DPO-based 生成排序器对旧线上模型，跟踪约一个月，每臂数百万曝光账号，日度创作体量相关指标多数日显著，报告相对提升约 +0.2%–+0.6%。具体指标分子分母、汇总效应、流量比例、随机单元不完整，也没有线上 SFT、DPO、GRPO、SDPO 四臂。只能把收益归给新生成式 DPO 方案对现有排序器；日度点估计正不意味着不存在细分群体退化风险。<strong>证据中</strong>（真实 A/B，但指标口径和对照拆分不足）。</p>
+<h2 id="5-我的判断在外卖生成召回先画奖励分布而不是盲目扩-rollouts">5. 我的判断：在外卖生成召回先画奖励分布，而不是盲目扩 rollouts</h2>
+<p>固定数据、SID、SFT 及预算，按未来日期、新商家、低频品类设留出。若想用真实完成订单训练生成器，对照简单离线偏好训练与前缀 reward GRPO，记录一组中有效码、可售商品和不同 reward 的比例，并测 R@1 与覆盖 K。若所有候选都无法满足配送、库存约束，先改善候选支持或定义有证据的细粒度奖励，别把更多相似错例当探索。真实实验保持候选数、排序和预算，主指标每合格会话成熟完成订单，取消、履约、p95 护栏；只有首位语义召回提高且实际订单同步改善，才支持迁移。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-23/meta-diffros-2612-31790/"><span>← 更新一篇</span><strong>Meta DiffROS：并行生成整页更快吗？重复候选会让离线指标失真</strong></a></div><div><a href="/posts/paper-digest/2026-12-22/google-regional-sandbox-2612-30146/"><span>更早一篇 →</span><strong>Google 推荐实验沙箱：同样只取 4% 数据，为什么整块取比随机抽更可靠？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
