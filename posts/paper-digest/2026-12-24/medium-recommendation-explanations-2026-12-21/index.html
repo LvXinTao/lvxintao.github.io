@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="事后查找可验证的关注、历史和召回来源，为用户提供可操作的解释，而非声称解释排序因果。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-24/medium-recommendation-explanations-2026-12-21/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Medium 推荐解释：模型为什么推荐与用户为什么值得读，是两件事 · Indigo"><meta property="og:description" content="事后查找可验证的关注、历史和召回来源，为用户提供可操作的解释，而非声称解释排序因果。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-24/medium-recommendation-explanations-2026-12-21/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-24T00:00:00.000Z"><title>Medium 推荐解释：模型为什么推荐与用户为什么值得读，是两件事 · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>Medium 推荐解释：模型为什么推荐与用户为什么值得读，是两件事</h1><p class="article-description">事后查找可验证的关注、历史和召回来源，为用户提供可操作的解释，而非声称解释排序因果。</p><div class="article-meta"><time datetime="2026-12-24T00:00:00.000Z">2026.12.24</time><span>·</span><span>约 4 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-为什么不是直接展示特征重要性">1. 为什么不是直接展示特征重要性</a><a href="#2-证据区分真实理由不等于忠实解释">2. 证据区分：真实理由不等于忠实解释</a><a href="#3-我的判断解释应当可被修改和验证">3. 我的判断：解释应当可被修改和验证</a></nav></details></aside><article class="prose article-body"><p><a href="https://medium.engineering/reverse-engineering-our-own-algorithm-for-better-recommendation-explanations-bd7ed791be14">Medium Engineering 官方报告</a>，Raphael Montaud，2026-12-21 UTC 发布（官方 RSS 时间）。作者为 Medium 的机器学习工程师，全文报告网页端实际上线功能；这是推荐系统工程报告，不是学术论文。</p>
+<p><strong>结论：</strong> 推荐模型先产生结果，后端再寻找真实的匹配事实，以不同解释的强弱规则挑出用户可采取行动的理由。它并非恢复神经网络真正产生排序分数的因果因素。作者报告解释功能已向网页用户开放，观察到一些用户通过该功能关注或取消关注话题，但无定量实验。这篇更适合作为“推荐可控、可解释”产品机制案例，建议读示例和最终产品图。</p>
+<h2 id="1-为什么不是直接展示特征重要性">1. 为什么不是直接展示特征重要性</h2>
+<p>复杂模型的高权重特征可能只是行为代理变量，即便可提取分数贡献，也未必对应用户理解的理由。例如用户常读某个作者可能真正喜欢他的主题，也可能只是刚好从搜索或关注页多次看到他的文章。文章提出把问题拆成两个：机器先决定推荐哪个内容；解释服务独立地寻找此内容与用户的关联证据。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>用户请求 → 原推荐模型 → 已生成 feed</span></span>
+<span class="line"><span>                       → 后端逐篇找解释证据</span></span>
+<span class="line"><span>                          关注作者/刊物/主题</span></span>
+<span class="line"><span>                          阅读历史中的关联</span></span>
+<span class="line"><span>                          推荐来源及其他事实</span></span>
+<span class="line"><span>                       → 按明确性排解释 → 展示有限条</span></span>
+<span class="line"><span>                       → 用户可关注/取关，后续行为记录</span></span></code></pre>
+<p>解释不参与已生成 feed 的排序打分。解释来源包括关注实体、历史相似阅读、平台 boost 等其他真实信号，以及本身可解释的召回策略（例如关注的人转发）。优先级是显式信号优于隐式，关注作者、刊物、主题依此递减，阅读历史内部也采取类似强弱排序。这些为设计规则，不是训练出来的解释相关性模型。作者没有公开 ranking backbone、历史窗口、规则权重、候选展示数、监督样本、时间切分及成本指标，因此不应补写公式或虚构数据。</p>
+<h2 id="2-证据区分真实理由不等于忠实解释">2. 证据区分：真实理由不等于忠实解释</h2>
+<p>对于文章 d 与用户 u，是否存在“u 关注了作者”是可校验事实；“如果 u 没关注该作者，d 就不会进入推荐”是反事实命题，后者需要重新计算或干预。前者为相关性证据，不能替代后者。Medium 正面承认这种局限；这是实用解释与因果归因的区别。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>已披露</th><th>未披露</th></tr></thead><tbody><tr><td>Web 端功能已上线</td><td>随机 A/B、流量比例、实验周期</td></tr><tr><td>内部示例有多条可用理由</td><td>全部请求理由覆盖率、错误率</td></tr><tr><td>观察到关注与取消关注行为</td><td>相对控制组的变化、后续满意度</td></tr><tr><td>规则排序可展示真实匹配事实</td><td>因果忠实性、服务 p95、训练与维护成本</td></tr></tbody></table>
+<p><strong>证据有限</strong>：公司一手、真实上线，但没有模型效果或随机实验。不能从关注操作推断留存、阅读时长或推荐质量增长。展示多条理由也可能让用户更难发现真正相关的一条；不能在没有证据时编一个解释。</p>
+<h2 id="3-我的判断解释应当可被修改和验证">3. 我的判断：解释应当可被修改和验证</h2>
+<p>本地生活或外卖可先挑安全、用户可理解、确有来源且请求时成立的证据，如近期浏览类似店、用户显式收藏、曾买过同类餐；不泄露隐私或推断敏感身份，不说“因为你喜欢”而没有行为证据。固定候选、排名和展示样式其他因素，比较无解释、真实事实提示、可操作反馈提示，在未来时间留出集人工核验解释准确性与覆盖率。上线随机测试每合格会话成熟完成订单、错误解释举报/删除、取消、履约、p95；额外追踪用户修改偏好后实际推荐是否按设计变化。阐释质量与排名收益分别衡量，不能以推荐结果好倒推解释忠实。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-24/jd-industrial-constraint-reranking-2612-36186/"><span>← 更新一篇</span><strong>京东工业：语义分差只有 0.01 时，怎样用有置信度的规格冲突重排？</strong></a></div><div><a href="/posts/paper-digest/2026-12-24/pinterest-ad-retrieval-2026-12-21/"><span>更早一篇 →</span><strong>Pinterest 广告召回：MoE、时长标签、隐藏反馈和资格感知负例如何协同？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
