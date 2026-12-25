@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="两阶段 SFT 与单 token 推理构建工业搜索相关性标注和质量监控评委，区分人工一致性、列表扰动和用户侧 A/B。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-25/microsoft-revllm-2612-37843/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="Microsoft RevLLM：用 1.48 万条人工难例，把大模型训练成可上线的搜索评委 · Indigo"><meta property="og:description" content="两阶段 SFT 与单 token 推理构建工业搜索相关性标注和质量监控评委，区分人工一致性、列表扰动和用户侧 A/B。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-25/microsoft-revllm-2612-37843/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-25T00:00:00.000Z"><title>Microsoft RevLLM：用 1.48 万条人工难例，把大模型训练成可上线的搜索评委 · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>Microsoft RevLLM：用 1.48 万条人工难例，把大模型训练成可上线的搜索评委</h1><p class="article-description">两阶段 SFT 与单 token 推理构建工业搜索相关性标注和质量监控评委，区分人工一致性、列表扰动和用户侧 A/B。</p><div class="article-meta"><time datetime="2026-12-25T00:00:00.000Z">2026.12.25</time><span>·</span><span>约 11 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#1-业务位置如何给不断变化的搜索系统确定一个稳定标尺">1. 业务位置：如何给不断变化的搜索系统确定一个稳定标尺？</a><a href="#2-数据便宜监督覆盖面贵监督处理冲突">2. 数据：便宜监督覆盖面，贵监督处理冲突</a><a href="#3-核心机制分阶段训练扰动-prompt让输出回归单-token">3. 核心机制：分阶段训练、扰动 prompt、让输出回归单 token</a><a href="#4-离线指标训练增益标签一致性和泛化要分开读">4. 离线指标：训练增益、标签一致性和泛化要分开读</a><a href="#5-生产证据评委要稳定也要识别退化">5. 生产证据：评委要稳定，也要识别退化</a><a href="#6-我的判断把评委从自动造标签变成可验证的度量工具">6. 我的判断：把评委从“自动造标签”变成可验证的度量工具</a></nav></details></aside><article class="prose article-body"><p><a href="https://arxiv.org/html/2612.37843v1">论文全文</a>，Zhaoqiong Huang 等，Microsoft AI；arXiv:2612.37843 v1，2026-12-22 UTC 提交，12 月 24 日 cs.IR 公告。</p>
+<p><strong>结论：</strong> 微软把 23.5 万条过滤后的 LLM 标注易例与 1.48 万条人工难例分阶段做 SFT，再通过多提示词、渐进式特征遮挡、训练期推理链，使 Qwen3-30B-A3B 成为生产搜索的离线相关性评委。人工标注集 PointACC 由 vanilla SFT 的 49.18% 提升至 57.23%，PairACC 由 68.27% 提升至 71.99%；其对刻意打乱榜单的平均分差为 15.21 个归一化分数点（GPT-5.4 为 11.75）。<strong>这是排序训练标注与健康度监测系统，不是用户请求链上的精排模型，也没有点击率或订单 A/B。</strong> 建议先看图 2、表 1、表 12 和附录 J。</p>
+<h2 id="1-业务位置如何给不断变化的搜索系统确定一个稳定标尺">1. 业务位置：如何给不断变化的搜索系统确定一个稳定标尺？</h2>
+<p>搜索结果的相关性既用于训练模型，又用于日常质量监测。网页文档的丰富程度不同，搜索词可能与地域、语言、时间相关；热门网页即使点击高，也可能答非所问；低频 query 又没有足够行为监督。人工逐条打标覆盖有限，通用 LLM 直接判分也可能受提示词措辞、特征缺失影响。</p>
+<p>在排序链路中，RevLLM 是离线教师和评测器。生产输入为 query-document 对，模型输出六级相关性（0 最差，5 最相关），再生成连续分数。训练数据需覆盖长尾场景，最终测的是与人工标签的一致性及发现搜索列表质量变化的能力，不是把 LLM 直接替代 web ranker。论文 §4.8 明确说其生产流量来自内部 Q-D 标注与质量监控。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>生产搜索日志 Q-D + 上下文、文档元数据</span></span>
+<span class="line"><span>   ├─ LLM 自动标签 → 语言/垃圾/行为一致性过滤</span></span>
+<span class="line"><span>   │    235K 易例 → Stage 1 SFT</span></span>
+<span class="line"><span>   └─ 低置信或冲突难例 → 人工 2–3 人独立评估并取多数</span></span>
+<span class="line"><span>        14.8K 难例 → Stage 2 SFT</span></span>
+<span class="line"><span>训练增强：多 prompt + 特征渐进缺失 + 带理由/单 token 混合监督</span></span>
+<span class="line"><span>         ↓</span></span>
+<span class="line"><span>RevLLM → 下一 token 的六级 logits → 连续相关性</span></span>
+<span class="line"><span>         ├─ 下游 ranker 训练标签</span></span>
+<span class="line"><span>         └─ 搜索质量批量监测（不直接向用户排序）</span></span></code></pre>
+<h2 id="2-数据便宜监督覆盖面贵监督处理冲突">2. 数据：便宜监督覆盖面，贵监督处理冲突</h2>
+<p>Query 特征含文本、时间、用户地理位置、语言、区域设置；Doc 特征含标题、摘要、全文、图像元信息、文档新鲜度，以及历史导致点击的 query。把高相关却被语言检测判为不匹配语言的样本剔除，垃圾检测认定的文档标为 0。另用 query–host CTR 与 satisfactory CTR 的阈值（验证集 grid search 优化精度），把信号一致的高置信样本视为易例，其余难例送人工。用 GPT 做保持语义的标题/摘要改写，增强表面形式鲁棒性。这不意味着所有低 CTR 文档都不相关；行为用于过滤训练标签，依然要防位置和历史曝光偏差。</p>
+<ul>
+<li>Stage 1：235,000 个筛选后的 LLM 标注样本。</li>
+<li>Stage 2：14,800 个人工难例；每对 2–3 人独立打分，保留多数一致。</li>
+<li>评估集：10,000 人工 Q-D，每对 5–10 人，保留高一致样本，涵盖多种搜索与用户不满意信号。</li>
+</ul>
+<p>附录 E 披露 11 种语言（英语约 40%、中文约 10%），标签级别 4 在三集合分别占 41.95%、32.40%、36.69%，级别 0 在 Stage 2 仅 1.68%。这不是均匀六分类。训练、评估从搜索日志独立抽样并按 (queryID, location, language, docID) 跨集合去重。未披露完全独立的未来时间窗口或按 query/host 整组隔离；同域名、近义问法仍可能跨集合。高一致评估筛掉了真正模棱两可的情况，所以总体准确率不能当全部生产样本覆盖率，更不能代替分歧率。</p>
+<h2 id="3-核心机制分阶段训练扰动-prompt让输出回归单-token">3. 核心机制：分阶段训练、扰动 prompt、让输出回归单 token</h2>
+<p><strong>课程学习。</strong> 第一阶段对高覆盖、低难度自动标签全参 SFT，使模型建立领域相关性概念；第二阶段用规模小得多的难例修正决策边界。不是简单将所有数据混合。对同样两批数据，附录 I.5 验证了合并训练与顺序训练的差异。仍须注意不同训练步骤及选择 checkpoint 对效果的可能影响，而不是普遍证明课程学习一定更高效。</p>
+<p><strong>MPT（Multi-prompt Training）。</strong> 不只改同义词，而是三种扰动：重述评分任务；要求模型分别从匹配证据或缺陷的角度判断；把 0–5 的语义方向翻转并同步变换标签，检查是否理解规则而非记住特定分值。最终配置每对样本用三个 prompt；表 14 显示增加到五个后反而掉分。线上不是把三个 prompt ensemble 随机投票，而是固定模板单次推理。</p>
+<p><strong>IFM（Incremental Feature Masking）。</strong> 在每个 epoch 内逐步提高随机特征遮挡比例（0、0.2、0.5）。它模拟文档标题或摘要缺失等输入数据问题，区别于隐藏层 Dropout 和固定 mask。系统应在合法请求缺字段时有机会依靠其他证据；但如果关键信息确实不可观测，应有拒判/人工升级，而不是逼模型自信猜测。作者未披露生产缺字段的完整分布。</p>
+<p><strong>推理链混合监督。</strong> GPT-5 根据给定真实等级和详细 rubric 生成理由，训练集混合带 CoT 的样本和只输出等级的样本。标签已知才写理由，因而不能把理由视为独立人工事实或忠实的因果解释。线上仅预测下一个 token。附录 H 采用标准 CE，单等级样本目标为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-\log p_\theta(y\mid x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span>；在比较 Stage 2 时，CE 优于相同初始化的 SimPO 和 AlphaPO（PointACC 52.30% 对 50.38%、49.86%）。这限定该单 token 标签任务，不能推出 SFT 普遍优于 RL。</p>
+<p><strong>从离散到连续。</strong> 对合法等级集合 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">C</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\mathcal C=\{0,\dots,5\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0583em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">5</span><span class="mclose">}</span></span></span></span>，令 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">\ell_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord">ℓ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 是下一 token 的 log probability。附录 C：</p>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>25</mn><mrow><mo fence="true">(</mo><msubsup><mo>∑</mo><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><mn>5</mn></msubsup><mi>c</mi><mfrac><mrow><mi>exp</mi><mo>⁡</mo><msub><mi mathvariant="normal">ℓ</mi><mi>c</mi></msub></mrow><mrow><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>5</mn></msubsup><mi>exp</mi><mo>⁡</mo><msub><mi mathvariant="normal">ℓ</mi><mi>j</mi></msub></mrow></mfrac><mo>−</mo><mn>1</mn><mo fence="true">)</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\hat y=25\left(\sum_{c=0}^5 c\frac{\exp\ell_c}{\sum_{j=0}^5\exp\ell_j}-1\right).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.8824em;vertical-align:-0.7324em;"></span><span class="mord">25</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size2">(</span></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.954em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mrel mtight">=</span><span class="mord mtight">0</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9322em;"><span style="top:-2.5898em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mop op-symbol small-op mtight" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8575em;"><span style="top:-2.1786em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">0</span></span></span></span><span style="top:-2.8971em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4603em;"><span></span></span></span></span></span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mop mtight"><span class="mtight">e</span><span class="mtight">x</span><span class="mtight">p</span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mtight"><span class="mord mtight">ℓ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2819em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.4461em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">e</span><span class="mtight">x</span><span class="mtight">p</span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mtight"><span class="mord mtight">ℓ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1645em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7324em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size2">)</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">.</span></span></span></span></p>
+<p>它将合法标签概率重新归一后算期望，再映射到 [-25,100]。可以区分两个最高等级相同但分布不同的文档。不过，期望分数不能直接当真实点击概率；若合法 token 总概率很低，这步归一也能给出看似确定的分数，实际部署可另外保留合法质量及熵做风险监控。</p>
+<h2 id="4-离线指标训练增益标签一致性和泛化要分开读">4. 离线指标：训练增益、标签一致性和泛化要分开读</h2>
+<p>PointACC 对连续分映射回六档：[-25,0] 为 0、0–20 为 1、20–40 为 2、40–60 为 3、60–90 为 4、90–100 为 5（表 7）。并非简单 argmax；PairACC 按附录 D 在 Q-D 对的组合上比较映射后的等级顺序是否与人工一致，同档一致也计正确，不限同一个 query 内的候选对。Macro F1 关注各等级平均，WF1 按真实类频率加权。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>表 1 人工评估集</th><th align="right">PointACC</th><th align="right">PairACC</th><th align="right">Macro F1</th></tr></thead><tbody><tr><td>DeBERTa-v3-large</td><td align="right">47.42%</td><td align="right">66.42%</td><td align="right">45.34%</td></tr><tr><td>DeepSeek-V3.2 API</td><td align="right">51.62%</td><td align="right">60.95%</td><td align="right">27.06%</td></tr><tr><td>GPT-5.4 API</td><td align="right">49.08%</td><td align="right">66.18%</td><td align="right">37.09%</td></tr><tr><td>Qwen3-30B-A3B 单阶段 SFT</td><td align="right">49.18%</td><td align="right">68.27%</td><td align="right">45.89%</td></tr><tr><td>完整 RevLLM</td><td align="right">57.23%</td><td align="right">71.99%</td><td align="right">53.02%</td></tr></tbody></table>
+<p>相对 GPT-5.4，PointACC +8.15 个百分点，配对 bootstrap 95% CI [6.9815,9.2607]；PairACC +5.81pp，CI [5.2037,6.5339]（表 11，2,000 次重采样）。不要称为相对 8.15%。API 对照的 prompt 与训练模型不完全相同，这是实际任务整体比较，不能归因于某个架构本身。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>表 12 逐项训练增强</th><th align="right">PointACC</th><th align="right">PairACC</th></tr></thead><tbody><tr><td>Stage 1</td><td align="right">49.18%</td><td align="right">68.27%</td></tr><tr><td>两阶段 CE</td><td align="right">52.30%</td><td align="right">69.50%</td></tr><tr><td>+MPT</td><td align="right">53.10%</td><td align="right">69.68%</td></tr><tr><td>+IFM</td><td align="right">55.69%</td><td align="right">70.74%</td></tr><tr><td>+CoT</td><td align="right">57.23%</td><td align="right">71.99%</td></tr></tbody></table>
+<p>仅 Stage 2 的人工难例 SFT 为 46.33%/66.09%，把两批数据合并的单阶段为 49.34%/68.83%，两阶段更强。同一个附录的 IFM 受控实验去除全部标题摘要：无 IFM PointACC 降 0.87pp，带 IFM 降 0.03pp；PairACC 降 0.52pp 对 0.22pp（§I.3）。公开 LLMJudge 零样本四级映射上，RevLLM PointACC 48.18 对 GPT-5.4 45.94，PairACC 51.94 对 52.90，Macro F1 41.50 对 42.52（表 15）；不存在全面胜出。离开训练领域仍需重做标注校准。</p>
+<h2 id="5-生产证据评委要稳定也要识别退化">5. 生产证据：评委要稳定，也要识别退化</h2>
+<p>同配置重复打分两遍，表 4 的 Pearson/Spearman 为 1.0000/1.0000（四位小数）对 GPT-5.4 的 .9726/.9750；MSE .0314 对 7.1102。这不是严格逐样本完全相同，四舍五入相关系数为 1 仍能容纳误差。</p>
+<p>另一组 10,000 个 query 各取网络搜索 top10。将每条 Q-D 分数以 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>k</mi></msub><mo>=</mo><msup><mn>2</mn><mrow><mn>1</mn><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">w_k=2^{1-k}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span></span></span></span></span> 加权平均，原排名归一成 100，再构造十个随机排列、逆序及由评委给出的最差序。表 16–17：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>评委</th><th align="right">原榜平均比退化榜高（归一化分数点）</th><th align="right">Worst 榜</th></tr></thead><tbody><tr><td>DeBERTa-v3-large</td><td align="right">4.24</td><td align="right">80.81</td></tr><tr><td>GPT-5.4</td><td align="right">11.75</td><td align="right">66.00</td></tr><tr><td>RevLLM</td><td align="right">15.21</td><td align="right">57.94</td></tr></tbody></table>
+<p>更大的差值说明在该测试中对原榜与扰动榜有更强区分度。Worst 与 Ideal 本身按相应评委分数确定，分布拉得更开的评委也可能拥有更大 gap；不能单凭该结果证明真实用户更满意，应另用人工逐榜比较或随机实验。实际生产用于标注和监控，论文没有用户侧线上指标。</p>
+<p>服务优化是 TensorRT-LLM 的 prefill-only runner：固定判断模板的下一 token logits 可在一次 engine execution 取得，避免多步 decode 的 KV cache 管理；优化目标是离线稳态批吞吐，不是用户请求 p95。作者明确相同输入及 decoding 配置要求输出等价，未公布实测绝对 QPS、成本、p95。训练为 16 张 A100 的 decoder 全参 SFT（encoder 8 张），8192 最大序列、ZeRO-2 CPU offload，两阶段各 1 epoch；按验证集 PointACC 与 PairACC 均值选 checkpoint（附录 F）。<strong>证据中</strong>：明确工业内部生产使用、人工测试与生产监测分析，无用户侧 A/B、实际吞吐量与成本。</p>
+<h2 id="6-我的判断把评委从自动造标签变成可验证的度量工具">6. 我的判断：把评委从“自动造标签”变成可验证的度量工具</h2>
+<p>如做外卖搜索或首页商品相关性评测，可先从同一地区同一餐段固定候选集合，设计人工 rubric 分开需求匹配、证据缺失和硬资格（营业、配送范围、库存必须真实校验，不能让语言模型猜）。用历史曝光与订单日志构造易例，难例优先采集近义品、描述缺失、新店、跨类目误判和冲突案例，人工多人独立评价；将用户、店铺及时间维度分组留出，避免新旧日志混入。比较现有规则/教师、单阶段、两阶段 +MPT/IFM/CoT，在固定标注预算和延迟资源下评估混淆矩阵、同 query PairACC 与离线 NDCG、人工分歧样本误判、跨场景校准、失配拒判率和每千对标注成本。</p>
+<p>更重要的是固定召回与精排，先只在监控任务替换评委，盲测已知正负扰动及历史真实实验的指标方向。若用评委标签训练新 ranker，另做用户级随机 A/B，主指标为每合格会话成熟完成订单，监控取消、履约时长及 p95；如果评委分上涨却订单无改善，不能把它当业务收益。评委必须定期用未来真实标注重新校准，避免模型优化同一个教师产生自我强化的评估闭环。</p>
+<p><a href="/posts/paper-digest/">返回论文日报归档</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div></div><div><a href="/posts/paper-digest/2026-12-24/alibaba-llm4bid-2612-29837/"><span>更早一篇 →</span><strong>淘宝 LLM4Bid：大模型直接参与广告出价，为什么不是每次曝光都调用？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
