@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="从成对分差、参考查询保持到四面板回放，解读腾讯元宝搜索的定向权重编辑及其线上质量证据。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-26/tencent-scalpel-edit-2612-40698/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="腾讯元宝 Scalpel Edit：只改排序器的一小部分权重，怎样修复垂类而不伤通用搜索？ · Indigo"><meta property="og:description" content="从成对分差、参考查询保持到四面板回放，解读腾讯元宝搜索的定向权重编辑及其线上质量证据。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-26/tencent-scalpel-edit-2612-40698/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-26T00:00:00.000Z"><title>腾讯元宝 Scalpel Edit：只改排序器的一小部分权重，怎样修复垂类而不伤通用搜索？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>腾讯元宝 Scalpel Edit：只改排序器的一小部分权重，怎样修复垂类而不伤通用搜索？</h1><p class="article-description">从成对分差、参考查询保持到四面板回放，解读腾讯元宝搜索的定向权重编辑及其线上质量证据。</p><div class="article-meta"><time datetime="2026-12-26T00:00:00.000Z">2026.12.26</time><span>·</span><span>约 10 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#结论先行">结论先行</a><a href="#1-为什么全量微调存在垂类与全局的冲突">1. 为什么全量微调存在垂类与全局的冲突</a><a href="#2-数据标签与编辑流程">2. 数据、标签与编辑流程</a><a href="#3-关键机制拟合相对分数的变化而不是拟合分值本身">3. 关键机制：拟合相对分数的变化，而不是拟合分值本身</a><a href="#4-实验谁赢了什么没有赢">4. 实验：谁赢了，什么没有赢</a><a href="#5-上线开销与证据边界">5. 上线开销与证据边界</a><a href="#6-我的判断外卖排序的小范围修复实验">6. 我的判断：外卖排序的小范围修复实验</a></nav></details></aside><article class="prose article-body"><h2 id="结论先行">结论先行</h2>
+<p>这篇论文不是让 LLM 生成更好的答案，而是对已经在线服务的 LLM 文档排序器做局部后训练：明确指定哪些文档之间的分差需要改变，哪些分差应该保留。垂类 1 的 13.2 亿参数排序器在 BF16 导出后只有 0.158% 的权重值发生变化；另一次两周线上 A/B 中，专家评估 GSB 相对提升 14.4%，坏例率相对下降 18.2%。两组结果不能直接合成一个实验。建议先看<a href="https://arxiv.org/html/2612.40698v1#S2">图 3 与方法</a>、<a href="https://arxiv.org/html/2612.40698v1#S4">表 2</a>、<a href="https://arxiv.org/html/2612.40698v1#S5">表 3</a> 和附录 F。</p>
+<ul>
+<li>原文：<a href="https://arxiv.org/abs/2612.40698">The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search</a>；<a href="https://arxiv.org/html/2612.40698v1">全文 v1</a></li>
+<li>机构：腾讯元宝团队。arXiv v1 于 2026-12-24 UTC 提交，12 月 25 日列入 cs.IR 公告。</li>
+<li>工业关联：元宝现有搜索检查点、真实查询文档标注及生产流量；业务覆盖普通查询以及金融、医疗、法律等专业意图。未披露服务 DAU 或绝对流量。</li>
+<li>实践可信度：<strong>中</strong>，有生产对照，但线上指标是质量评估而不是用户点击、留存或交易；实验随机化方式、样本量和置信区间未披露。</li>
+</ul>
+<h2 id="1-为什么全量微调存在垂类与全局的冲突">1. 为什么全量微调存在垂类与全局的冲突</h2>
+<p>现有排序器为每个 query-document 独立打分。比如财报搜索可能需要更关注季度、时间，医疗搜索可能更关注权威来源。为每个垂类单建模型，增加路由错误和维护成本；把新垂类样本混入一次全量微调，也可能改变普通查询原有的相对顺序。关键不在于正样本分数绝对值提高多少，而在于它相对竞争候选提高了多少。</p>
+<p>一个例子（自造）：原来的两个文档得分 2.0、2.2；修正后都加分 2.5、2.8，正确文档仍然落后。因此将单文档分数抬高不是排序修复目标。相反，参考查询的所有文档共同加一个常数，排序完全不变；不必惩罚这种无关变化。</p>
+<h2 id="2-数据标签与编辑流程">2. 数据、标签与编辑流程</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>既有 LLM checkpoint</span></span>
+<span class="line"><span>  ├─ 垂类 query-doc 四级满意度 → 不同等级配对 → 目标分差</span></span>
+<span class="line"><span>  └─ 独立参考 query-doc → 原模型候选内中心化响应 → 保持分差</span></span>
+<span class="line"><span>       ↓ 特征提取 / 局部敏感度 → 正则最小二乘</span></span>
+<span class="line"><span>       ↓ 编辑 head / 部分 FFN / V → BF16 导出</span></span>
+<span class="line"><span>       ↓ 完整 checkpoint 重打分 → 垂类收益 + 通用回放门槛</span></span>
+<span class="line"><span>       ↓ 现有单候选打分服务（不加路由）</span></span></code></pre>
+<p>垂类 1 按归一化查询 hash 取名义 30% 作拟合，并剔除通用评估中的查询。8,570 条目标 query-doc 中 6,856 初拟合、1,714 内部验证，最后合并重拟合；另有 2,400 个参考查询的 16,781 条记录，仅用于保留原模型偏好。评估 random/hard 目标样本分别 1,280/4,319 个查询；四级满意度兼顾相关性、质量、时效与权威性，垂类由模型标注，通用由人工标注。hard 是历史坏例类似请求而不是随机难度抽样。公开的是查询级拆分而非严格时间外推；部分此前的组件选择看过汇总评价结果，不能当全新盲测（附录 D）。</p>
+<p>垂类 2 是独立检查点，按问题族把已知改写聚合，主留出集 749 查询、693 个问题族；已知问题族没有跨训练集合。不能把两次垂类试验的标签和样本规模混用。</p>
+<h2 id="3-关键机制拟合相对分数的变化而不是拟合分值本身">3. 关键机制：拟合相对分数的变化，而不是拟合分值本身</h2>
+<p>原模型取最后一个非 padding token 的归一化隐状态 h（2048 维），潜在分数 z = wᵀh，再经过五个固定的 sigmoid 切点映射到输出满意度分数（式 1）。在精确算术中映射单调，因此比较 z 等价于比较输出；有限精度可能产生并列，所以评估 BF16 导出的完整模型。</p>
+<p>对同一查询中满意度等级 g_H > g_L 的两个文档，原始分差 d₀ = z_H − z_L；期望 margin a = min(g_H − g_L, 2)。head 的独立拟合只请求补足缺口 b = max(a − d₀, 0)，已经满足的 pair 仍保留、目标更新为零。</p>
+<p>设 θ 是待拟合的更新系数，φ_i 是文档分数对该更新的局部响应特征。把目标 pair 特征差组成矩阵 F，给参考查询中的每个候选特征减去该查询的平均特征，组成 P。核心式（原文式 2）：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>minθ || Ω^(1/2)(Fθ − b) ||² + μ || Pθ − u ||² + λ || θ ||²</span></span>
+<span class="line"><span>      目标修复                保留相对排序         限制更新幅度</span></span></code></pre>
+<p>Ω 是不同来源和 pair 的权重，μ 控制通用偏好保持程度，λ 是 L2 正则。head 和 attention 的参考目标 u=0；替换 FFN 单元的联合拟合则恢复被移除单元的中心化贡献。P 的构造避免为参考查询显式枚举所有 pair：若有 n 个候选，所有中心化分数变化平方和等于 pair 差变化平方和除以 n。这点也意味着保持原偏好会保留原模型本身的错误。</p>
+<p>冻结 backbone 时 head 的分值变化对权重线性；垂类 1 另外替换最后一层八个低平均贡献的 FFN 单元、用激活导数近似 attention value 投影更新，限制舍入前秩≤32。独立和联合拟合得到的 head 修正取平均，和其他修正一起导出，仅五个张量被替换。局部线性近似不保证组合后完全一致，因此必须重新跑模型，而不是只看方程拟合误差。垂类 2 则只动同一组 2048 个 head 权重。</p>
+<h2 id="4-实验谁赢了什么没有赢">4. 实验：谁赢了，什么没有赢</h2>
+<p>评价 PNR = (正确 pair 数 + 0.5×并列数)/(错误 pair 数 + 0.5×并列数)，只比较同 query 不同满意度等级的 pair。它是 pooled 比值，长候选列表权重更高，不是百分点或 CTR。</p>
+<p><strong>离线：垂类 1，原文表 1。</strong> 全量与 masked FT 从相同检查点和数据池出发，后者只允许动编辑器导出改变的坐标；两者 500 步 AdamW、目标/参考各 16 对每步，三 seed 均值。作者明确指出目标、采样权及内部权重并不完全相同。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>PNR</th><th align="right">Base</th><th align="right">Direct Edit</th><th align="right">Full FT</th><th align="right">Masked FT</th></tr></thead><tbody><tr><td>垂类 Random</td><td align="right">3.3069</td><td align="right">3.4690</td><td align="right">3.2867</td><td align="right">3.2678</td></tr><tr><td>垂类 Hard</td><td align="right">4.7348</td><td align="right">4.8409</td><td align="right">4.7117</td><td align="right">4.7760</td></tr><tr><td>通用 Random</td><td align="right">4.3980</td><td align="right">4.3820</td><td align="right">4.3677</td><td align="right">4.3495</td></tr><tr><td>通用 Hard</td><td align="right">5.0806</td><td align="right">5.1184</td><td align="right">5.0020</td><td align="right">5.1068</td></tr></tbody></table>
+<p>Random 垂类比 Base 高 4.90% 相对，PNR 差 +0.1621，95% 配对查询 bootstrap 区间 [0.0270, 0.3001]；其他三行与 Base 的差区间均跨零。通用 Random 仍下降 0.36% 相对，保留 99.64%。垂类 Hard 的 pooled PNR 提升，却有等权 query 准确率从 84.76% 到 84.72% 的反向结果。不能将一个总体指标当作所有流量切片都改善。</p>
+<p><strong>消融及选择：</strong> 附录 D.2 单独加 V update 的八个区间均跨零；只用 head+FFN 的 changed values 是完整编辑的 2.46%，且另外三面板的点估计反而较高。尚不能证明复杂编辑不可缺少。</p>
+<p>垂类 2 对 140 个配置分别筛选：主集合需改善、次集合不能下降、四个 replay 面板分别保留至少 99.5% 原 PNR。最大垂类收益的两个方法候选都没通过。表 2 是随后重拟合留出集结果，不是开发集峰值。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>方法</th><th align="right">通过配置 /140</th><th align="right">主留出 PNR</th><th align="right">通用 Random</th></tr></thead><tbody><tr><td>Base</td><td align="right">—</td><td align="right">2.7729</td><td align="right">4.3239</td></tr><tr><td>Head FT</td><td align="right">2</td><td align="right">2.7917</td><td align="right">4.3189</td></tr><tr><td>Direct Head Edit</td><td align="right">7</td><td align="right">2.8178</td><td align="right">4.3323</td></tr></tbody></table>
+<p>相同 head 编辑范围下主 PNR 差相对 Base +1.62%，相对 Head FT 的绝对差 0.0262，家族级 95% bootstrap [0.0098, 0.0439]。但两方法均未满足独立业务测评全部四个绝对目标；附录 E.3 更说明在完全相同目标下 Adam 与 Cholesky 产生相同导出 head，不能归因为求解器本身更强。</p>
+<p><strong>线上 A/B：原文第 5 节、表 3。</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>指标</th><th align="right">Edited vs 线上 Control（相对）</th></tr></thead><tbody><tr><td>专家评估 GSB</td><td align="right">+14.4%</td></tr><tr><td>Bad-case rate</td><td align="right">−18.2%</td></tr></tbody></table>
+<p>两周、两组各占 5% 生产流量。论文并未给出专家标注样本量、分桶方式、区间及绝对 GSB/bad-case 基值。专家偏好是结果质量证据，不是点击、DAU、用户满意度调查或交易提升。这里不把垂类 1 资源收益附会到线上分支。</p>
+<h2 id="5-上线开销与证据边界">5. 上线开销与证据边界</h2>
+<p>单候选推理路径不变，不额外接模型、路由器或打分轮次。没有实测请求 p95/p99，因此不能声称线上零延迟变化。</p>
+<p>附录 F 表 13 的垂类 1 资源基于 job log 的分配小时估算：历史全量微调 15.23 GPU-hours，编辑 1.90 GPU-hours，减少 87.5%。但前者目标记录 78,155 条，后者 8,570 条，包含参考总输入 220,029 vs 25,351，且历史 run 600 步不同于表 1 的同池对照。它反映一次历史更新的工程成本，不是等样本、等预算通用加速率。仅同架构局部改动也可能导致长尾回归；reference 类别覆盖不全、标注偏差、BF16 并列、严重跨领域分布变化都可能使回放门槛错判。</p>
+<h2 id="6-我的判断外卖排序的小范围修复实验">6. 我的判断：外卖排序的小范围修复实验</h2>
+<p>优先验证一个可定义的垂类问题，比如在同类候选中对明确规格意图的错排。用历史标注 pair 学 head 分差修复，通用参考按品类、时段、供给和查询类型分层。训练与调参按历史时间，封存未来日期及改写族；原始 head、同数据同目标的梯度训练 head、解析编辑 head、可行的 full FT 比较，固定召回、候选数、资格过滤、其余目标权重及预算。先看每切片 PNR、等查询权重及通用 non-inferiority，限定坏例下降同时最差切片不越界；若好结果仅在修复训练集或 pooled 指标出现，停止。</p>
+<p>进入线上前固定营业、库存、配送区域、预估履约约束；主指标为每个符合资格会话的完成订单数，辅以点击、短期支付、取消、履约时长、p95/p99；独立盲标评估相关性。如果质量提升但订单不增或通用查询/履约恶化，则不能认定迁移成功。这里是可检验假设，不是原论文的业务结论。</p>
+<p><a href="/posts/paper-digest/">返回论文日报目录</a></p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div><a href="/posts/paper-digest/2026-12-26/alimama-rse-2612-39830/"><span>← 更新一篇</span><strong>阿里妈妈 RSE：让广告视频推理链的每一层语义都参与召回</strong></a></div><div><a href="/posts/paper-digest/2026-12-25/microsoft-revllm-2612-37843/"><span>更早一篇 →</span><strong>Microsoft RevLLM：用 1.48 万条人工难例，把大模型训练成可上线的搜索评委</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
