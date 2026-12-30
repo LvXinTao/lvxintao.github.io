@@ -46,7 +46,7 @@
 <p>京东 CoDiA 解决的是广告图像与标题组合优化，而不是广告候选检索或主 pCTR 精排的替换。常见做法分别生成图片与标题，分别过滤后依靠组合排序器配对；但图像突出“轻便”时标题可能只讲“防水”，或两端重复同一个卖点、浪费有限空间。CoDiA 让一个 AR planner 共同规划标题、视觉布局和图内文字，Diffusion renderer 渲染图像，从真实图文对点击率训练奖励模型，同时用它优化两个生成部件。线上相同组合排序器下，CoDiA 的 CTR 是 1.441%，专用解耦 baseline CTOP+AutoPP 为 1.376%（绝对 +.065 pp，相对 +4.72%）。</p>
 <ul>
 <li><a href="https://arxiv.org/abs/2612.44930">论文</a>，<a href="https://arxiv.org/html/2612.44930v1">全文</a>，京东、中山大学实质合作，使用京东实际广告曝光和点击，报告线上投放。</li>
-<li>生产 A/B 证据高（限创意 CTR）。建议先读 Figure 2、4 与 Table 1/2；不要将该论文 CTR 直接同另一篇 ContextAd 的 9.04% 比较，两者实验场景和分母不同。</li>
+<li>生产对照投放证据中（限创意 CTR；随机抽样流量不等于已披露随机分配实验组）。建议先读 Figure 2、4 与 Table 1/2；不要将该论文 CTR 直接同另一篇 ContextAd 的 9.04% 比较，两者实验场景和分母不同。</li>
 </ul>
 <h2 id="二训练样本与业务流程">二、训练样本与业务流程</h2>
 <pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>商品图、商家描述、卖点池</span></span>
