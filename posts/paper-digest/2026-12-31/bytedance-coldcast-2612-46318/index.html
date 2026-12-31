@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="新视频人群生成、小时级索引竞争、固定候选预算与双侧 A/B。"><meta name="theme-color" content="#faf9f6"><link rel="canonical" href="https://lvxintao.github.io/posts/paper-digest/2026-12-31/bytedance-coldcast-2612-46318/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Indigo RSS" href="/rss.xml"><meta property="og:title" content="字节跳动 ColdCast：给冷启动视频找第一批买家，等于给平台增加订单吗？ · Indigo"><meta property="og:description" content="新视频人群生成、小时级索引竞争、固定候选预算与双侧 A/B。"><meta property="og:url" content="https://lvxintao.github.io/posts/paper-digest/2026-12-31/bytedance-coldcast-2612-46318/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Indigo"><meta property="og:image" content="https://lvxintao.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-31T00:00:00.000Z"><title>字节跳动 ColdCast：给冷启动视频找第一批买家，等于给平台增加订单吗？ · Indigo</title><script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('indigo-theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.preference = preference;
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><link rel="stylesheet" href="/_astro/Base.QXRKMsN_.css"><style>[data-astro-transition-scope="astro-gyrtbwwo-1"] { view-transition-name: astro-gyrtbwwo-1; }@layer astro { ::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-gyrtbwwo-1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gyrtbwwo-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gyrtbwwo-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header shell"><a class="wordmark" href="/" aria-label="Indigo 首页"><span class="logo-mark" aria-hidden="true"></span>indigo<span class="logo-period">.</span></a><nav aria-label="主导航" class="main-nav"><a href="/" aria-current="page">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a></nav><div class="header-tools"><button type="button" data-search-open class="icon-button" aria-label="搜索文章" title="搜索文章 (⌘/Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg></button><span class="tool-divider" aria-hidden="true"></span><button type="button" data-theme-toggle class="icon-button" aria-label="切换主题" title="切换主题"><span class="sun-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V1m0 22v-2M3 12H1m22 0h-2M4.22 4.22 2.8 2.8m18.4 18.4-1.42-1.42M4.22 19.78 2.8 21.2M21.2 2.8l-1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"></path></svg></span><span class="moon-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span></button></div></header><main data-astro-transition-scope="astro-gyrtbwwo-1" id="main" class="shell"><header class="article-header"><a class="back-link" href="/"><span>←</span> 所有文章</a><div class="article-kicker">技术<span> / </span>推荐系统 · 论文日报</div><h1>字节跳动 ColdCast：给冷启动视频找第一批买家，等于给平台增加订单吗？</h1><p class="article-description">新视频人群生成、小时级索引竞争、固定候选预算与双侧 A/B。</p><div class="article-meta"><time datetime="2026-12-31T00:00:00.000Z">2026.12.31</time><span>·</span><span>约 13 分钟阅读</span></div></header><div class="article-layout"><aside class="article-toc"><details open><summary>本文目录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="本文目录"><a href="#一结论与阅读路线">一、结论与阅读路线</a><a href="#二从-itemaudience-生成到-useritem-检索">二、从 item→audience 生成到 user→item 检索</a><a href="#三训练任务让模型读懂人群-id而不是生成任意字符串">三、训练任务：让模型读懂人群 ID，而不是生成任意字符串</a><a href="#数据和切分要特别留意" class="nested">数据和切分要特别留意</a><a href="#四离线结果先看单视频预测再看索引内真实竞争">四、离线结果：先看单视频预测，再看索引内真实竞争</a><a href="#1-单视频的目标人群预测table-19" class="nested">1. 单视频的目标人群预测（Table 1、9）</a><a href="#2-写入预算与读取预算不是同一个约束table-45" class="nested">2. 写入预算与读取预算不是同一个约束（Table 4、5）</a><a href="#3-只加候选替换候选效果差别很大" class="nested">3. 只加候选、替换候选，效果差别很大</a><a href="#五索引是否够新决定冷启动预测有没有机会生效">五、索引是否够新，决定冷启动预测有没有机会生效</a><a href="#六线上两个市场侧的变化并不同向">六、线上：两个市场侧的变化并不同向</a><a href="#七我的判断外卖冷启动应把供给首单和全局订单同时列为目标">七、我的判断：外卖冷启动应把供给首单和全局订单同时列为目标</a></nav></details></aside><article class="prose article-body"><h2 id="一结论与阅读路线">一、结论与阅读路线</h2>
+<p>ColdCast 是字节跳动电商短视频的冷启动人群召回系统。与一般从用户生成商品 ID 的生成式推荐相反，它从新视频的文本、商品信息与早期反馈出发，生成可能点击、加购或购买的用户群编码（USID），每小时把结果倒排，用户请求只查索引。</p>
+<p>论文最有价值的不是换成 2B 大模型本身，而是同时检查三个问题：模型能否预测正确的人群、固定索引资源下能否真正召回更多视频、更多创作者获得首单是否也提高平台总成交？在等存储的离线回放下，生成器的点击人群召回比双塔高 0.443 个百分点；将每个小时每个人群的列表长度也配平后，仅剩 0.210 pp。在生产双侧随机实验中，七日内有销售的视频占比相对 +2.40%，初始分发 GMV/用户 +6.25%，但全部推荐电商视频范围的 GMV/用户点估计为 -0.57%。这是三条召回路由共同加入的效果，不能归给单独的生成器，也没有在线置信区间证明广口径下跌显著。</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.46318">原文</a>，<a href="https://arxiv.org/pdf/2612.46318">完整 PDF</a>，12 月 29 日提交、12 月 30 日公告。四位作者均为 ByteDance；正文 §4、§7 明确生产环境与实验。</li>
+<li>业务位置：新电商视频冷启动召回，非最终排序，也不是直接召回商品。证据中：生产双侧随机试验设计扎实，业务效果精度未披露。</li>
+<li>建议顺序：Figure 1、Table 1、4、5、6、7，最后 Figure 8、9 和 Table 8。尤其不要跳过索引约束实验。</li>
+</ul>
+<h2 id="二从-itemaudience-生成到-useritem-检索">二、从 item→audience 生成到 user→item 检索</h2>
+<p>新视频没有可用于协同模型的点击历史，却可能有足够商品文本提示潜在受众。若展示内容是拼图花瓶，潜在买家可能既有拼图玩家，又有家居装饰消费者。ColdCast 的分解不是线上让 LLM 为每位用户挑视频，而是提前决定哪些人群应该看到这个视频。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>用户历史共互动 → 64 维行为向量 → 固定 3 级 USID</span></span>
+<span class="line"><span>                                   ↓ 真点击/加购/购买人群</span></span>
+<span class="line"><span>视频 ASR、描述、首个链接商品的属性、可用早期反馈</span></span>
+<span class="line"><span>                  ↓ Qwen3-VL-2B + action prompt</span></span>
+<span class="line"><span>每个视频生成不同目标的人群 USID list</span></span>
+<span class="line"><span>                  ↓ 小时级生成、倒排、去重、限容</span></span>
+<span class="line"><span>用户请求 → 当前 USID → click/cart/order postings → 历史曝光与群组过滤 → 既有排序</span></span>
+<span class="line"><span>线上冷启动实验：direct lookup + click ANN + order ANN，合并既有路由</span></span></code></pre>
+<p>用户向量 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>u</mi></msub><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mn>64</mn></msup></mrow><annotation encoding="application/x-tex">e_u\in\mathbb R^{64}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6891em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">64</span></span></span></span></span></span></span></span></span></span></span></span> 先 ZCA 白化、L2 归一化，三阶段残差 k-means 按余弦选择质心、扣掉投影。编码 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>u</mi></msub><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false">(</mo><msub><mi>e</mi><mi>u</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s_u=\Phi(e_u)=(a,b,c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Φ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span>，三层码本大小 128、64、32，总组合 262,144。不是每个用户的独立 token，同码用户属于同一行为人群。码本跨视频固定，224 个坐标 token 加结构 token（含动作 token）。由于共享人群粒度，索引表比逐用户逐视频的笛卡尔积更可控；量化碰撞会牺牲细粒度兴趣，也可能使热门群过度拥挤。</p>
+<h2 id="三训练任务让模型读懂人群-id而不是生成任意字符串">三、训练任务：让模型读懂人群 ID，而不是生成任意字符串</h2>
+<p>给定视频输入 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">z_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 与行为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">κ</span></span></span></span>，训练目标为观察窗口内发生该行为的用户码集合 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Y</mi><mi>v</mi><mi>κ</mi></msubsup><mo>=</mo><mo stretchy="false">{</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false">(</mo><msub><mi>e</mi><mi>u</mi></msub><mo stretchy="false">)</mo><mo>:</mo><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>α</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><mo>∈</mo><msub><mi>E</mi><mi>v</mi></msub><mo separator="true">,</mo><mi>α</mi><mo>∈</mo><mi>κ</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">Y_v^\kappa=\{\Phi(e_u):(u,\alpha,t)\in E_v,\alpha\in\kappa\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9303em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-2.453em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">κ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">Φ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">κ</span><span class="mclose">}</span></span></span></span>。生成某个码的概率写为：</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo>∣</mo><msub><mi>z</mi><mi>v</mi></msub><mo separator="true">,</mo><mi>κ</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>l</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>s</mi><mi>l</mi></msub><mo>∣</mo><msub><mi>z</mi><mi>v</mi></msub><mo separator="true">,</mo><mi>κ</mi><mo separator="true">,</mo><msub><mi>s</mi><mrow><mo>&#x3C;</mo><mi>l</mi></mrow></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">p_\theta(s\mid z_v,\kappa)=\prod_{l=1}^3p_\theta(s_l\mid z_v,\kappa,s_{&#x3C;l}).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">κ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.1032em;vertical-align:-1.3021em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8011em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∏</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">κ</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">&#x3C;</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1774em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span>
+<p>三级坐标自身具有顺序，但多个目标 USID 没有必然顺序。训练把同一个上下文共享给各行为、各 USID 的分支，分支之间 attention mask 隔离且重置位置；每枝只读取公共 context 和自身的 causal prefix。属于点击、购买两种行为的同个人群可同时作为两任务的监督；训练两 prompt 模型时 click 包含 cart，三 prompt 回放增设独立 cart 任务且保留 click 中的 cart。</p>
+<p>第一阶段 CPT 用用户画像与行为文本适配新 token 的输入输出 embedding，冻结 Transformer 和原词表，只在三个码位置计算交叉熵。第二阶段 SFT 用视频内容生成这些编码。对于一条视频原始 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">n_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 个目标，码 token 权重 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>n</mi><mi>v</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">n_v^{-1/2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1614em;vertical-align:-0.1166em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0448em;"><span style="top:-2.5834em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span><span style="top:-3.2198em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1/2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1166em;"><span></span></span></span></span></span></span></span></span></span>，行为 token 权重再乘 0.5；最多 16 个原目标扩展至 32 分支。限制头部视频的监督量，同时不完全抹去多个有效受众带来的信号。Natural SFT 保留自然标签构成，学习率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\times10^{-5}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span>，有效 batch 64，输入上限 4096，训练一轮。</p>
+<h3 id="数据和切分要特别留意">数据和切分要特别留意</h3>
+<ul>
+<li>验证表使用约 3465 万自然训练记录（3258 万去重视频）；独立验证 16,226 视频，训练与验证视频 ID 不重叠；神经基线三种子。主要体现已知商品的新视频；没有充分证据证明完全新商品也有效（仅七个未见商品的 Type1 order 样本，两模型均未命中）。</li>
+<li>Type1 仅文本：ASR、视频描述、首个链接商品的标题、品牌、类目、价格、挂链标题、描述、SKU 属性等。Type2 加之前的 click/cart/order 时间序列。原离线 Type2 构造曾删除与未来一小时目标共享完整五级 ID 的历史事件，以防复制；这利用了未来信息，删除行为本身也可能泄漏。正式回放只取预测时可用历史；零反馈首个预测不受此处理影响。</li>
+<li>回放从百万条快照按视频 hash 切分，测试 79,679 条、65,177 视频，包含后来没有观察点击的记录；168 小时内 335,090 有记录点击的 video-hour 用于 next-hour recall。没有后续行为的候选仍占用索引，避免仅给正样本免费容量。标签依赖历史曝光，未做 propensity 校正；未曝光的视频没有真实反事实点击标签。</li>
+</ul>
+<h2 id="四离线结果先看单视频预测再看索引内真实竞争">四、离线结果：先看单视频预测，再看索引内真实竞争</h2>
+<h3 id="1-单视频的目标人群预测table-19">1. 单视频的目标人群预测（Table 1、9）</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Recall@10 (%)</th><th align="right">内容-only 订单</th><th align="right">内容-only 点击/加购</th><th align="right">有历史订单</th><th align="right">有历史点击/加购</th></tr></thead><tbody><tr><td>DSSM</td><td align="right">5.83</td><td align="right">4.25</td><td align="right">7.16</td><td align="right">6.19</td></tr><tr><td>ColdCast natural SFT</td><td align="right">7.04</td><td align="right">5.53</td><td align="right">12.05</td><td align="right">7.40</td></tr></tbody></table>
+<p>订单有历史 +4.89 pp，内容-only +1.21 pp，但后者 DSSM 的 Hit@1 反而略优（3.36% vs 3.26%）。历史条件模型并非纯冷启动能力，且上述 Type2 验证的标签依赖过滤不能被忽略。更公平地看相同生产可得输入的倒排回放。</p>
+<h3 id="2-写入预算与读取预算不是同一个约束table-45">2. 写入预算与读取预算不是同一个约束（Table 4、5）</h3>
+<p>对于视频 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> 的预测集合 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mrow><mi>v</mi><mo separator="true">,</mo><mi>κ</mi></mrow><mrow><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">S_{v,\kappa}^{(K)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2975em;vertical-align:-0.2527em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0448em;"><span style="top:-2.5834em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">κ</span></span></span></span><span style="top:-3.2198em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2527em;"><span></span></span></span></span></span></span></span></span></span>，构建动作倒排 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>κ</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">{</mo><mo stretchy="false">(</mo><mi>v</mi><mo separator="true">,</mo><msub><mi>w</mi><mrow><mi>v</mi><mo separator="true">,</mo><mi>s</mi><mo separator="true">,</mo><mi>κ</mi></mrow></msub><mo stretchy="false">)</mo><mo>:</mo><mi>s</mi><mo>∈</mo><msubsup><mi>S</mi><mrow><mi>v</mi><mo separator="true">,</mo><mi>κ</mi></mrow><mrow><mo stretchy="false">(</mo><mi>K</mi><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">I_\kappa(s)=\{(v,w_{v,s,\kappa}):s\in S_{v,\kappa}^{(K)}\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">κ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mopen">{(</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">s</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">κ</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2975em;vertical-align:-0.2527em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0448em;"><span style="top:-2.5834em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">κ</span></span></span></span><span style="top:-3.2198em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2527em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span>，权重来自预测排序并结合动作权重。在同一小时相同人群中，多个视频争夺有限的 posting 槽位，先保留新批次，再按 rank/score，重复 video-cell 只留最新。即使全局索引条数相同，各人群的局部列表长度仍不同。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Policy（共同小时级存储预算、每 cell 最多五条）</th><th align="right">活跃视频小时有任一 posting (%)</th><th align="right">next-hour 点击人群 recall (%)</th><th align="right">订单人群 recall (%)（同 click index）</th></tr></thead><tbody><tr><td>DSSM</td><td align="right">63.64</td><td align="right">1.63</td><td align="right">1.45</td></tr><tr><td>Copy5（复制近期群，其余双塔填充）</td><td align="right">39.27</td><td align="right">1.36</td><td align="right">1.55</td></tr><tr><td>Base（窗口前的固定生成器）</td><td align="right">51.50</td><td align="right">2.07</td><td align="right">1.81</td></tr><tr><td>Adapted（同时间段其他视频适配）</td><td align="right">48.34</td><td align="right">2.61</td><td align="right">2.49</td></tr></tbody></table>
+<p>有 posting 的覆盖率包含无后续点击的活跃视频小时；归一化 recall 是在有真实观察点击的 video-hour 中，对下一小时不同点击人群求命中比例再平均。Base 比 DSSM 的未四舍五入差 0.443 pp，Adapted +0.98 pp；Adapted 训练与测试时间段重叠但视频隔离，且在生产上线之后生成，因此不能将其增益归给线上模型。</p>
+<p>将每小时每个群两路的列表截至共同较短长度，并在读取结果前完成裁剪（Table 5）：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Base 相对 DSSM</th><th align="right">点击 recall 增量</th></tr></thead><tbody><tr><td>全局等存储</td><td align="right">+0.443 pp</td></tr><tr><td>配平局部 list，读深度 1</td><td align="right">+0.091 pp</td></tr><tr><td>同上，读深度 2</td><td align="right">+0.132 pp</td></tr><tr><td>同上，读深度 5</td><td align="right">+0.210 pp（95% CI [0.184, 0.236]）</td></tr></tbody></table>
+<p>其余 +0.233 pp 来自共同长度以外的位置。匹配局部长度后的差值并非真实线上因果增量，而是同一历史标签下的匹配预算对比。95% 统计置信区间按视频聚类计算，配对估计以已拟合模型和固定竞争者为条件。</p>
+<h3 id="3-只加候选替换候选效果差别很大">3. 只加候选、替换候选，效果差别很大</h3>
+<p>在 incumbent DSSM 之外增加 Base 或第二双塔，按 cell 配平增加量，增量点击 recall 分别 0.542 / 0.413 pp，差 +0.129 pp；保持 incumbent 不动并把合并列表限制为五条后差只剩 +0.042 pp，空历史群 +0.007 pp 的区间跨零。若两路都只能换相同的最后一个 incumbent 槽位（Table 6，仅 15.72% 条目变化），Base 相比第二双塔在全体 +0.067 pp [0.056, 0.078]，空历史 +0.042 pp [0.007, 0.077]。这才检验固定读量下谁能更有效地占用有限位置。</p>
+<h2 id="五索引是否够新决定冷启动预测有没有机会生效">五、索引是否够新，决定冷启动预测有没有机会生效</h2>
+<p>线上不解码视频帧（视觉预处理限制 batch 吞吐），Qwen3-VL-2B 使用文本；同硬件 batch=16、预测十个码的受约束 beam 生成耗时是 DSSM 的 33.4 倍（含输入处理，不含加载预热），因此小时级异步生成是关键。运营估计发布至首次可检索约两小时，涵盖等待、构建输入、解码和发布索引；没有公开请求 P95。这和下表从 input cutoff 起算模拟延迟的时间定义不同。</p>
+<p>Table 7 对 7,235 个进入时没有任何反馈的视频，严格统计首批预测直到第一次真实刷新或 24 小时，含无观察点击的视频为 miss：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>两路相同延迟与过期策略</th><th align="right">DSSM 匹配后续点击人群的视频占比</th><th align="right">Base</th><th>差值/95% CI</th></tr></thead><tbody><tr><td>0h</td><td align="right">.507%</td><td align="right">.783%</td><td>+.28 pp [.11,.44]</td></tr><tr><td>2h，下一输入到达即过期</td><td align="right">.516%</td><td align="right">.617%</td><td>+.10 pp [-.02,.23]</td></tr><tr><td>2h，下一批发布才替换</td><td align="right">.958%</td><td align="right">1.262%</td><td>+.30 pp [.11,.49]</td></tr></tbody></table>
+<p>保留旧批次到新批次可用可能避免断档，但需要去重、过时内容硬过滤。随后把 920,321 背景快照加回百万规模、仅把测试视频由 DSSM 切到 Base、按人群/小时配平列表后，cap=5 即时回放中竞争视频损失抵消测试视频收益的 71%；cap=70 为 31%；两小时延迟下分别 85%、43%。这些是历史曝光下丢失的匹配机会，不是实际取消订单或收入损失。</p>
+<h2 id="六线上两个市场侧的变化并不同向">六、线上：两个市场侧的变化并不同向</h2>
+<p>冷启动状态由年龄、曝光和订单决定，如果只按用户随机，实验组成交可能让视频提前退出冷启动，影响对照组。作者按用户 ID 与创作者 ID 独立随机，冷启动仅同臂用户-创作者配对，实验 20 天，每臂 10% 流量；退出冷启动后普通推荐仍共享，允许溢出。对照既有召回，实验组增加 direct + click ANN + order ANN 整组，离线仅分析 direct，不可做单路线归因。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>线上指标</th><th align="right">初始分发</th><th align="right">全部推荐电商视频</th></tr></thead><tbody><tr><td>每用户曝光</td><td align="right">+3.53%</td><td align="right">未报告</td></tr><tr><td>每用户商品点击</td><td align="right">+2.87%</td><td align="right">未报告</td></tr><tr><td>每用户付费订单</td><td align="right">+3.77%</td><td align="right">-0.33%</td></tr><tr><td>每用户 GMV</td><td align="right">+6.25%</td><td align="right">-0.57%</td></tr><tr><td>每曝光付费订单</td><td align="right">+0.23%</td><td align="right">未报告</td></tr></tbody></table>
+<p>初始分发每曝光商品点击 -0.64%，视频完播率 -2.79%，说明曝光扩张不是效率同幅扩张。创作者侧视频等权：24h 有销售占比 +3.62%，七天 +2.40%，七天零观看占比 -6.45%，超过固定 GMV 阈值的视频占比 +3.39%。均相对对照；未公布绝对比例、在线置信区间和完整成熟 cohort 信息，广口径负点估计不证明显著损害。两范围重叠，不能将百分比相减推导其他路由损失；付费订单也不等于完成履约的订单。</p>
+<h2 id="七我的判断外卖冷启动应把供给首单和全局订单同时列为目标">七、我的判断：外卖冷启动应把供给首单和全局订单同时列为目标</h2>
+<p>可将新上线/重新营业且配送可达的商家当作供给侧 cohort。先封存未来时间段，固定索引更新时间、商圈和餐段、请求资格、每人群候选长度、下游排序与补位预算，比较相同输入的双塔与 audience-code 检索。离线做三层拆解：单商家目标人群 recall、配平后候选 recall、背景商家匹配被替换比例；记录每小时索引构建时延、长尾覆盖与旧 listing 超期。验证只有新增有效匹配而非扩候选带来的收益。商家营业状态、配送覆盖、ETA、库存必须实时硬过滤，不能仅依赖过去的人群码。</p>
+<p>再用满足供给干扰假设的随机设计，区分新商家首个<strong>完成订单</strong>占比和全商家去重后的完成订单/符合资格的会话；设置取消、履约时间、P95/P99、存量优质商家曝光护栏。按冷启动资格及订单成熟时间定义 cohort；如果一次成交会改变资格，先评估消费者和商家共享库存/运力引入的干扰，不机械照搬用户或创作者分桶。若首单商家增加但全局完成订单没有可辨识提升，应明确这是供给分配收益而非整体订单增长，进一步根据成本、长期留存及公平目标判断是否值得。</p><div class="article-end"><span>·</span><span>·</span><span>·</span></div></article></div><nav class="post-pagination" aria-label="相邻文章"><div></div><div><a href="/posts/paper-digest/2026-12-30/jd-codia-2612-44930/"><span>更早一篇 →</span><strong>京东 CoDiA：图片和标题共同优化，为什么不能独立追求高 CTR？</strong></a></div></nav></main><footer class="site-footer shell"><div><a class="footer-name" href="/">Indigo</a><span class="footer-note">保持好奇，慢慢记录。</span></div><div class="footer-links"><span>© 2026 lvxintao</span><a href="https://github.com/LvXinTao" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/rss.xml" data-astro-reload>RSS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01"></path></svg></a></div></footer><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.5-4.5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"></path></svg><label id="search-title" class="sr-only" for="search-input">搜索文章</label><input id="search-input" type="search" placeholder="搜索文章、关键词……" autocomplete="off" spellcheck="false"><button type="button" class="icon-button" data-search-close aria-label="关闭搜索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><div class="search-body"><p id="search-status" class="search-status" role="status" aria-live="polite">输入关键词，寻找一段记录。</p><ul id="search-results" class="search-results"></ul></div><div class="search-bottom"><span>搜索标题与全文</span><span><kbd>esc</kbd> 关闭</span></div></dialog><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7fAu3O0.js"></script></body></html>
